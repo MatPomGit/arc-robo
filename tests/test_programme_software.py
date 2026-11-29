@@ -1,0 +1,25 @@
+"""Offline integrity checks for optional public programme software references."""
+import json
+import unittest
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+
+class ProgrammeSoftwareTests(unittest.TestCase):
+    def test_registered_tools_are_linked_in_software_index(self):
+        manifest = json.loads((ROOT / "config/legacy-dependencies.json").read_text())
+        records = manifest["program_tools"]
+        ids = {x["id"] for x in records}
+        self.assertTrue({"lib-ros", "app-ros-sim", "app-ros-monitor", "robo-vision", "alf-vis"}.issubset(ids))
+        self.assertEqual(len(ids), len(records))
+        docs = (ROOT / "software/README.md").read_text()
+        for record in records:
+            self.assertEqual("public", record["visibility"])
+            self.assertEqual("candidate", record["relation"])
+            self.assertIn(record["url"], docs)
+            self.assertIn(record["snapshot_sha"], docs)
+            self.assertRegex(record["snapshot_sha"], r"^[0-9a-f]{40}$")
+        self.assertEqual([], manifest["tools"], "Do not infer project-level runtime integration")
+
+if __name__ == "__main__":
+    unittest.main()
