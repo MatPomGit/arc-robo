@@ -1,0 +1,51 @@
+# Local prospective summary of main.tex and novelty matrix, source 753819cea967985c765ce66849d87cd8d737e194.
+# External canonical protocol, conditional freezes and approvals remain authoritative; local summary is not frozen.
+# Null = not safely extracted; no numerical assumptions were added.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-RVI-P09",
+  "study_type": "empirical",
+  "research_question": "Operator decisions about mission completion can be tested using inspection reports that either conceal or explicitly expose missing and mismatched visual evidence. Does a structured evidence-and-omissions report reduce false acceptance of incomplete inspection missions compared with a success notification or binary status?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "An explicit evidence-and-omissions report reduces false acceptance among incomplete missions compared with the strongest volume-matched declarative or binary-status control.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Explicit image-to-object provenance particularly reduces wrong-object and misassociated-photo errors beyond a missing-shot list of comparable length.",
+      "status": "proposed"
+    },
+    {
+      "id": "H3",
+      "statement": "The evidence-rich report does not reduce correct acceptance of complete missions by more than a preregistered non-inferiority margin and improves decision-confidence calibration.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Generate independently labelled complete, incomplete and wrong-object cases from versioned offline RVI fixtures. Randomize report presentation across declarative, binary and evidence-explicit formats with balanced information volume.",
+    "unit_of_analysis": "One participant-by-mission decision; participant and case are crossed clustering factors. A mission cannot serve as its own displayed ground truth.",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Marginal difference in false acceptance of objectively incomplete inspection missions between evidence-explicit and information-length-controlled status reports.",
+      "unit": null,
+      "definition": "Marginal difference in false acceptance of objectively incomplete inspection missions between evidence-explicit and information-length-controlled status reports."
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Use a mixed-effects logistic model with participant and mission effects, reporting marginal risk differences. Predefine the primary evidence-rich versus strongest report-control contrast, an information-volume control and a non-inferiority margin for complete missions. When human participants or independent trajectories are needed, their number must follow a documented power simulation or precision calculation after a feasible pilot. Report uncertainty, negative results and sensitivity to failure strata. Thresholds, model configurations and exclusion criteria must be frozen before final testing.",
+      "Marginal difference in false acceptance of objectively incomplete inspection missions between evidence-explicit and information-length-controlled status reports. Use participant/case crossed effects, a prespecified non-inferiority margin for true completion acceptance and an ethics-approved pilot to set precision and sample size. H1 is the primary scientific hypothesis unless the source protocol states a different frozen confirmatory contrast. H2 and H3 are supporting or exploratory until a prospective multiplicity strategy (e.g., Holm adjustment) is selected. Any sample size, quality boundary, non-inferiority margin, effect threshold or confidence limit not grounded in existing evidence is explicitly pending approval before confirmatory evaluation."
+    ],
+    "validation": "Use participant/case crossed effects, a prespecified non-inferiority margin for true completion acceptance and an ethics-approved pilot to set precision and sample size. Requires prior ethics/consent approvals for human decisions. Scenarios remain browser-based offline fixtures and do not imply Unitree G1 motion or physical inspection results. Each study phase will preserve source SHA or release, configuration, labels, independent oracle, random seeds, raw event timing, and an auditable trace from inputs to computed figures. Simulated evidence is distinct from measured hardware outcomes. Participant studies require prior ethical review and consent."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

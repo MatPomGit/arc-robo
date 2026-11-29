@@ -1,0 +1,51 @@
+# Local prospective summary of main.tex and novelty matrix, source 753819cea967985c765ce66849d87cd8d737e194.
+# External canonical protocol, conditional freezes and approvals remain authoritative; local summary is not frozen.
+# Null = not safely extracted; no numerical assumptions were added.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-HRI-P09",
+  "study_type": "simulation",
+  "research_question": "Active scenario search could reveal safety-field counterexamples that uniform random and grid searches miss within the same evaluation budget. Does coverage-guided adversarial search discover independently verified severe violations more efficiently than budget-matched random, grid and conventional scenario searches?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Coverage- and uncertainty-guided adversarial scenario search uncovers more unique independently confirmed severe policy violations per fixed simulator-evaluation budget than random, stratified-grid or library-driven search.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "The search finds its first confirmed severe counterexample in fewer evaluated scenarios than the strongest budget-matched baseline, accounting for runs in which no counterexample is found.",
+      "status": "proposed"
+    },
+    {
+      "id": "H3",
+      "statement": "Counterexample families remain reproducible under fresh replay seeds and retain search value on held-out scenario families rather than only on the development simulator seed.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Execute simulation-only perturbations of crossing patterns, occlusion, payload geometry, stale telemetry and sensor dropout with fixed scenario seeds and independent scenario holdouts.",
+    "unit_of_analysis": "One independent policy-scenario execution; framewise violations are collapsed into unique counterexamples using a frozen equivalence definition.",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Difference in unique independently confirmed severe counterexamples per fixed policy-evaluation budget across independent seed and scenario families.",
+      "unit": null,
+      "definition": "Difference in unique independently confirmed severe counterexamples per fixed policy-evaluation budget across independent seed and scenario families."
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Use paired independent-seed comparisons of discovery rate with confidence intervals. Use censored time-to-first-violation analysis for runs without a detected event. Validate generalization on held-out scenario families and report negative searches. When human participants or independent trajectories are needed, their number must follow a documented power simulation or precision calculation after a feasible pilot. Report uncertainty, negative results and sensitivity to failure strata. Thresholds, model configurations and exclusion criteria must be frozen before final testing.",
+      "Difference in unique independently confirmed severe counterexamples per fixed policy-evaluation budget across independent seed and scenario families. One primary falsification-efficiency test; H2/H3 treated as secondary unless familywise adjustment is preregistered. H1 is the primary scientific hypothesis unless the source protocol states a different frozen confirmatory contrast. H2 and H3 are supporting or exploratory until a prospective multiplicity strategy (e.g., Holm adjustment) is selected. Any sample size, quality boundary, non-inferiority margin, effect threshold or confidence limit not grounded in existing evidence is explicitly pending approval before confirmatory evaluation."
+    ],
+    "validation": "One primary falsification-efficiency test; H2/H3 treated as secondary unless familywise adjustment is preregistered. Offline simulation and telemetry replay only. An adversarially found simulator failure is not physical humanoid safety evidence; require an independently implemented oracle and prior-art differentiation. Each study phase will preserve source SHA or release, configuration, labels, independent oracle, random seeds, raw event timing, and an auditable trace from inputs to computed figures. Simulated evidence is distinct from measured hardware outcomes. Participant studies require prior ethical review and consent."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}
