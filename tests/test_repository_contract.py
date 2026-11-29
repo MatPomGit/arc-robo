@@ -36,19 +36,22 @@ class ARCContractTests(unittest.TestCase):
 
     def test_hri_private_submodule_is_not_public_or_fetched_by_default(self):
         projects=json.loads((ROOT/"config/public-projects.json").read_text())["projects"]
-        hri=next(p for p in projects if p["id"]=="arc-hri-safety")
+        hri=next(p for p in projects if p["id"]=="msc-hri-safety")
         self.assertEqual(hri["visibility"], "private")
         self.assertFalse(hri["public_listing"])
-        self.assertEqual(hri["submodule_path"], "projects/arc-hri-safety")
+        self.assertEqual(hri["submodule_path"], "projects/msc-hri-safety")
         self.assertIsNone(hri["pages_url"])
         self.assertNotIn(hri["url"], render(ROOT))
         with patch("bootstrap.subprocess.run") as run, patch("validate_repository.validate", return_value=[]):
+            run.return_value.returncode=0
             self.assertEqual(bootstrap_main(["--root",str(ROOT),"--mode","reproduce"]), 0)
-            run.assert_not_called()
+            public = [p["submodule_path"] for p in projects if p["visibility"] == "public"]
+            self.assertEqual(run.call_args.args[0][-len(public):], public)
+            self.assertNotIn(hri["submodule_path"], run.call_args.args[0])
             run.return_value.returncode=0
             self.assertEqual(bootstrap_main(["--root",str(ROOT),"--mode","reproduce","--include-private"]), 0)
             args=run.call_args.args[0]
-            self.assertEqual(args[-2:], ["--","projects/arc-hri-safety"])
+            self.assertEqual(args[-len(projects):], [p["submodule_path"] for p in projects])
             self.assertNotIn("--recursive", args)
 
     def test_github_url_forbids_token_and_untrusted_host(self):

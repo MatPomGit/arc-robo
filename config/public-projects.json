@@ -2,10 +2,10 @@
   "schema_version": 1,
   "projects": [
     {
-      "id": "arc-hri-safety",
-      "title": "ARC HRI Safety",
-      "repository": "MatPomGit/arc-hri-safety",
-      "url": "https://github.com/MatPomGit/arc-hri-safety",
+      "id": "msc-hri-safety",
+      "title": "HRI Safety",
+      "repository": "MatPomGit/msc-hri-safety",
+      "url": "https://github.com/MatPomGit/msc-hri-safety",
       "role": "primary",
       "primary_program": "arc-robo",
       "line": "hri-safety",
@@ -15,7 +15,55 @@
       "default_branch": "main",
       "snapshot_sha": "7eec03e32ca642fbc146fb3c8f286aa63e77f8f9",
       "pages_url": null,
-      "submodule_path": "projects/arc-hri-safety"
+      "submodule_path": "projects/msc-hri-safety"
+    },
+    {
+      "id": "msc-rgbt",
+      "title": "RGB/LWIR perception",
+      "repository": "MatPomGit/msc-rgbt",
+      "url": "https://github.com/MatPomGit/msc-rgbt",
+      "role": "primary",
+      "primary_program": "arc-robo",
+      "line": "perception",
+      "status": "active",
+      "visibility": "public",
+      "public_listing": false,
+      "default_branch": "main",
+      "snapshot_sha": "1cb9ea888f1147cfb26f5d24d60c096479565c48",
+      "pages_url": null,
+      "submodule_path": "projects/msc-rgbt"
+    },
+    {
+      "id": "msc-rvi",
+      "title": "Robotic visual inspection",
+      "repository": "MatPomGit/msc-rvi",
+      "url": "https://github.com/MatPomGit/msc-rvi",
+      "role": "primary",
+      "primary_program": "arc-robo",
+      "line": "inspection",
+      "status": "active",
+      "visibility": "public",
+      "public_listing": false,
+      "default_branch": "main",
+      "snapshot_sha": "a90d4f646fae7a50211be1cada176282cdb84768",
+      "pages_url": null,
+      "submodule_path": "projects/msc-rvi"
+    },
+    {
+      "id": "msc-s4d-tam",
+      "title": "S4D-TAM",
+      "repository": "MatPomGit/msc-s4d-tam",
+      "url": "https://github.com/MatPomGit/msc-s4d-tam",
+      "role": "primary",
+      "primary_program": "arc-robo",
+      "line": "navigation",
+      "status": "active",
+      "visibility": "public",
+      "public_listing": false,
+      "default_branch": "main",
+      "snapshot_sha": "82fd3fc3c4fc8d3a6f7eda50b202802a0dcc8fdd",
+      "pages_url": null,
+      "submodule_path": "projects/msc-s4d-tam"
     }
   ]
 }

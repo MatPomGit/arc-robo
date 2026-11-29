@@ -1,0 +1,326 @@
+{
+  "schema_version": 1,
+  "notes": "Current source ownership; research statuses unchanged. Source paths may point to protocols/proposals, not completed manuscripts. Local plans retained until verified migration.",
+  "papers": [
+    {
+      "id": "MSC-AFFECT-P07",
+      "owner_repository": "MatPomGit/arc-robo",
+      "source_path": "manuscripts/MSC-AFFECT-P07/main.tex",
+      "source_kind": "local_plan",
+      "status": "PLANNED",
+      "local_plan_path": "manuscripts/MSC-AFFECT-P07/main.tex",
+      "submodule_path": null,
+      "source_snapshot_sha": null
+    },
+    {
+      "id": "MSC-HRI-P01",
+      "owner_repository": "MatPomGit/msc-hri-safety",
+      "source_path": "manuscripts/01_predictive_risk_fields/main.tex",
+      "source_kind": "existing_manuscript_tex",
+      "status": "PLANNED",
+      "local_plan_path": "manuscripts/MSC-HRI-P01/main.tex",
+      "submodule_path": "projects/msc-hri-safety",
+      "source_snapshot_sha": "7eec03e32ca642fbc146fb3c8f286aa63e77f8f9"
+    },
+    {
+      "id": "MSC-HRI-P02",
+      "owner_repository": "MatPomGit/msc-hri-safety",
+      "source_path": "manuscripts/02_multimodal_awareness_addressee/main.tex",
+      "source_kind": "existing_manuscript_tex",
+      "status": "PLANNED",
+      "local_plan_path": "manuscripts/MSC-HRI-P02/main.tex",
+      "submodule_path": "projects/msc-hri-safety",
+      "source_snapshot_sha": "7eec03e32ca642fbc146fb3c8f286aa63e77f8f9"
+    },
+    {
+      "id": "MSC-HRI-P03",
+      "owner_repository": "MatPomGit/msc-hri-safety",
+      "source_path": "manuscripts/03_payload_aware_dynamic_risk/main.tex",
+      "source_kind": "existing_manuscript_tex",
+      "status": "PLANNED",
+      "local_plan_path": "manuscripts/MSC-HRI-P03/main.tex",
+      "submodule_path": "projects/msc-hri-safety",
+      "source_snapshot_sha": "7eec03e32ca642fbc146fb3c8f286aa63e77f8f9"
+    },
+    {
+      "id": "MSC-HRI-P04",
+      "owner_repository": "MatPomGit/msc-hri-safety",
+      "source_path": "manuscripts/04_online_uncertainty_calibration/main.tex",
+      "source_kind": "existing_manuscript_tex",
+      "status": "PLANNED",
+      "local_plan_path": "manuscripts/MSC-HRI-P04/main.tex",
+      "submodule_path": "projects/msc-hri-safety",
+      "source_snapshot_sha": "7eec03e32ca642fbc146fb3c8f286aa63e77f8f9"
+    },
+    {
+      "id": "MSC-HRI-P05",
+      "owner_repository": "MatPomGit/msc-hri-safety",
+      "source_path": "manuscripts/05_multimodal_safety_benchmark/main.tex",
+      "source_kind": "existing_manuscript_tex",
+      "status": "CONDITIONAL",
+      "local_plan_path": "manuscripts/MSC-HRI-P05/main.tex",
+      "submodule_path": "projects/msc-hri-safety",
+      "source_snapshot_sha": "7eec03e32ca642fbc146fb3c8f286aa63e77f8f9"
+    },
+    {
+      "id": "MSC-HRI-P06",
+      "owner_repository": "MatPomGit/msc-hri-safety",
+      "source_path": "manuscripts/06_real_to_sim_digital_twin/main.tex",
+      "source_kind": "existing_manuscript_tex",
+      "status": "CONDITIONAL",
+      "local_plan_path": "manuscripts/MSC-HRI-P06/main.tex",
+      "submodule_path": "projects/msc-hri-safety",
+      "source_snapshot_sha": "7eec03e32ca642fbc146fb3c8f286aa63e77f8f9"
+    },
+    {
+      "id": "MSC-HRI-P07",
+      "owner_repository": "MatPomGit/msc-hri-safety",
+      "source_path": "manuscripts/07_runtime_assurance/main.tex",
+      "source_kind": "existing_manuscript_tex",
+      "status": "PLANNED",
+      "local_plan_path": "manuscripts/MSC-HRI-P07/main.tex",
+      "submodule_path": "projects/msc-hri-safety",
+      "source_snapshot_sha": "7eec03e32ca642fbc146fb3c8f286aa63e77f8f9"
+    },
+    {
+      "id": "MSC-HRI-P08",
+      "owner_repository": "MatPomGit/msc-hri-safety",
+      "source_path": "manuscripts/08_objective_perceived_safety/main.tex",
+      "source_kind": "existing_manuscript_tex",
+      "status": "PLANNED",
+      "local_plan_path": "manuscripts/MSC-HRI-P08/main.tex",
+      "submodule_path": "projects/msc-hri-safety",
+      "source_snapshot_sha": "7eec03e32ca642fbc146fb3c8f286aa63e77f8f9"
+    },
+    {
+      "id": "MSC-HRI-P09",
+      "owner_repository": "MatPomGit/msc-hri-safety",
+      "source_path": "manuscripts/FUTURE_RESEARCH_PROPOSALS.md",
+      "source_kind": "research_protocol_or_proposal",
+      "status": "IDEA_REVIEW",
+      "local_plan_path": "manuscripts/MSC-HRI-P09/main.tex",
+      "submodule_path": "projects/msc-hri-safety",
+      "source_snapshot_sha": "7eec03e32ca642fbc146fb3c8f286aa63e77f8f9"
+    },
+    {
+      "id": "MSC-HRI-P10",
+      "owner_repository": "MatPomGit/msc-hri-safety",
+      "source_path": "manuscripts/FUTURE_RESEARCH_PROPOSALS.md",
+      "source_kind": "research_protocol_or_proposal",
+      "status": "IDEA_REVIEW",
+      "local_plan_path": "manuscripts/MSC-HRI-P10/main.tex",
+      "submodule_path": "projects/msc-hri-safety",
+      "source_snapshot_sha": "7eec03e32ca642fbc146fb3c8f286aa63e77f8f9"
+    },
+    {
+      "id": "MSC-RGBT-P01",
+      "owner_repository": "MatPomGit/msc-rgbt",
+      "source_path": "publications/P01/protocol/README.md",
+      "source_kind": "research_protocol_or_proposal",
+      "status": "PLANNED",
+      "local_plan_path": "manuscripts/MSC-RGBT-P01/main.tex",
+      "submodule_path": "projects/msc-rgbt",
+      "source_snapshot_sha": "1cb9ea888f1147cfb26f5d24d60c096479565c48"
+    },
+    {
+      "id": "MSC-RGBT-P02",
+      "owner_repository": "MatPomGit/msc-rgbt",
+      "source_path": "publications/P02/protocol/README.md",
+      "source_kind": "research_protocol_or_proposal",
+      "status": "PLANNED",
+      "local_plan_path": "manuscripts/MSC-RGBT-P02/main.tex",
+      "submodule_path": "projects/msc-rgbt",
+      "source_snapshot_sha": "1cb9ea888f1147cfb26f5d24d60c096479565c48"
+    },
+    {
+      "id": "MSC-RGBT-P03",
+      "owner_repository": "MatPomGit/msc-rgbt",
+      "source_path": "publications/P03/protocol/README.md",
+      "source_kind": "research_protocol_or_proposal",
+      "status": "PLANNED",
+      "local_plan_path": "manuscripts/MSC-RGBT-P03/main.tex",
+      "submodule_path": "projects/msc-rgbt",
+      "source_snapshot_sha": "1cb9ea888f1147cfb26f5d24d60c096479565c48"
+    },
+    {
+      "id": "MSC-RGBT-P04",
+      "owner_repository": "MatPomGit/msc-rgbt",
+      "source_path": "publications/P04/protocol/README.md",
+      "source_kind": "research_protocol_or_proposal",
+      "status": "PLANNED",
+      "local_plan_path": "manuscripts/MSC-RGBT-P04/main.tex",
+      "submodule_path": "projects/msc-rgbt",
+      "source_snapshot_sha": "1cb9ea888f1147cfb26f5d24d60c096479565c48"
+    },
+    {
+      "id": "MSC-RGBT-P05",
+      "owner_repository": "MatPomGit/msc-rgbt",
+      "source_path": "publications/P05/protocol/README.md",
+      "source_kind": "research_protocol_or_proposal",
+      "status": "PLANNED",
+      "local_plan_path": "manuscripts/MSC-RGBT-P05/main.tex",
+      "submodule_path": "projects/msc-rgbt",
+      "source_snapshot_sha": "1cb9ea888f1147cfb26f5d24d60c096479565c48"
+    },
+    {
+      "id": "MSC-RGBT-P06",
+      "owner_repository": "MatPomGit/msc-rgbt",
+      "source_path": "publications/P06/protocol/README.md",
+      "source_kind": "research_protocol_or_proposal",
+      "status": "PLANNED",
+      "local_plan_path": "manuscripts/MSC-RGBT-P06/main.tex",
+      "submodule_path": "projects/msc-rgbt",
+      "source_snapshot_sha": "1cb9ea888f1147cfb26f5d24d60c096479565c48"
+    },
+    {
+      "id": "MSC-RGBT-P07",
+      "owner_repository": "MatPomGit/msc-rgbt",
+      "source_path": "publications/P07/protocol/README.md",
+      "source_kind": "research_protocol_or_proposal",
+      "status": "OPTIONAL_HOLD",
+      "local_plan_path": "manuscripts/MSC-RGBT-P07/main.tex",
+      "submodule_path": "projects/msc-rgbt",
+      "source_snapshot_sha": "1cb9ea888f1147cfb26f5d24d60c096479565c48"
+    },
+    {
+      "id": "MSC-RGBT-P08",
+      "owner_repository": "MatPomGit/msc-rgbt",
+      "source_path": "publications/P08/protocol/README.md",
+      "source_kind": "research_protocol_or_proposal",
+      "status": "OPTIONAL_HOLD",
+      "local_plan_path": "manuscripts/MSC-RGBT-P08/main.tex",
+      "submodule_path": "projects/msc-rgbt",
+      "source_snapshot_sha": "1cb9ea888f1147cfb26f5d24d60c096479565c48"
+    },
+    {
+      "id": "MSC-RVI-P01",
+      "owner_repository": "MatPomGit/msc-rvi",
+      "source_path": "papers/paper01/manuscript.tex",
+      "source_kind": "tex_placeholder",
+      "status": "PLANNED",
+      "local_plan_path": "manuscripts/MSC-RVI-P01/main.tex",
+      "submodule_path": "projects/msc-rvi",
+      "source_snapshot_sha": "a90d4f646fae7a50211be1cada176282cdb84768"
+    },
+    {
+      "id": "MSC-RVI-P02",
+      "owner_repository": "MatPomGit/msc-rvi",
+      "source_path": "papers/paper02/manuscript.tex",
+      "source_kind": "tex_placeholder",
+      "status": "PLANNED",
+      "local_plan_path": "manuscripts/MSC-RVI-P02/main.tex",
+      "submodule_path": "projects/msc-rvi",
+      "source_snapshot_sha": "a90d4f646fae7a50211be1cada176282cdb84768"
+    },
+    {
+      "id": "MSC-RVI-P03",
+      "owner_repository": "MatPomGit/msc-rvi",
+      "source_path": "papers/paper03/manuscript.tex",
+      "source_kind": "tex_placeholder",
+      "status": "PLANNED",
+      "local_plan_path": "manuscripts/MSC-RVI-P03/main.tex",
+      "submodule_path": "projects/msc-rvi",
+      "source_snapshot_sha": "a90d4f646fae7a50211be1cada176282cdb84768"
+    },
+    {
+      "id": "MSC-RVI-P04",
+      "owner_repository": "MatPomGit/msc-rvi",
+      "source_path": "papers/paper04/manuscript.tex",
+      "source_kind": "tex_placeholder",
+      "status": "PLANNED",
+      "local_plan_path": "manuscripts/MSC-RVI-P04/main.tex",
+      "submodule_path": "projects/msc-rvi",
+      "source_snapshot_sha": "a90d4f646fae7a50211be1cada176282cdb84768"
+    },
+    {
+      "id": "MSC-RVI-P05",
+      "owner_repository": "MatPomGit/msc-rvi",
+      "source_path": "papers/paper05/manuscript.tex",
+      "source_kind": "tex_placeholder",
+      "status": "PLANNED",
+      "local_plan_path": "manuscripts/MSC-RVI-P05/main.tex",
+      "submodule_path": "projects/msc-rvi",
+      "source_snapshot_sha": "a90d4f646fae7a50211be1cada176282cdb84768"
+    },
+    {
+      "id": "MSC-RVI-P06",
+      "owner_repository": "MatPomGit/msc-rvi",
+      "source_path": "papers/paper06/manuscript.tex",
+      "source_kind": "tex_placeholder",
+      "status": "PLANNED",
+      "local_plan_path": "manuscripts/MSC-RVI-P06/main.tex",
+      "submodule_path": "projects/msc-rvi",
+      "source_snapshot_sha": "a90d4f646fae7a50211be1cada176282cdb84768"
+    },
+    {
+      "id": "MSC-RVI-P07",
+      "owner_repository": "MatPomGit/msc-rvi",
+      "source_path": "papers/paper07/manuscript.tex",
+      "source_kind": "tex_placeholder",
+      "status": "PLANNED",
+      "local_plan_path": "manuscripts/MSC-RVI-P07/main.tex",
+      "submodule_path": "projects/msc-rvi",
+      "source_snapshot_sha": "a90d4f646fae7a50211be1cada176282cdb84768"
+    },
+    {
+      "id": "MSC-RVI-P08",
+      "owner_repository": "MatPomGit/msc-rvi",
+      "source_path": "papers/paper08/manuscript.tex",
+      "source_kind": "tex_placeholder",
+      "status": "PLANNED",
+      "local_plan_path": "manuscripts/MSC-RVI-P08/main.tex",
+      "submodule_path": "projects/msc-rvi",
+      "source_snapshot_sha": "a90d4f646fae7a50211be1cada176282cdb84768"
+    },
+    {
+      "id": "MSC-RVI-P09",
+      "owner_repository": "MatPomGit/arc-robo",
+      "source_path": "manuscripts/MSC-RVI-P09/main.tex",
+      "source_kind": "local_plan",
+      "status": "NEW_CROSS_PROGRAM_IDEA_HOLD",
+      "local_plan_path": "manuscripts/MSC-RVI-P09/main.tex",
+      "submodule_path": null,
+      "source_snapshot_sha": null
+    },
+    {
+      "id": "MSC-S4D-P01",
+      "owner_repository": "MatPomGit/msc-s4d-tam",
+      "source_path": "manuscript/main.tex",
+      "source_kind": "existing_manuscript_tex",
+      "status": "DRAFT",
+      "local_plan_path": "manuscripts/MSC-S4D-P01/main.tex",
+      "submodule_path": "projects/msc-s4d-tam",
+      "source_snapshot_sha": "82fd3fc3c4fc8d3a6f7eda50b202802a0dcc8fdd"
+    },
+    {
+      "id": "MSC-S4D-P02",
+      "owner_repository": "MatPomGit/msc-s4d-tam",
+      "source_path": "manuscripts/FUTURE_RESEARCH_PROPOSALS.md",
+      "source_kind": "research_protocol_or_proposal",
+      "status": "IDEA_HOLD",
+      "local_plan_path": "manuscripts/MSC-S4D-P02/main.tex",
+      "submodule_path": "projects/msc-s4d-tam",
+      "source_snapshot_sha": "82fd3fc3c4fc8d3a6f7eda50b202802a0dcc8fdd"
+    },
+    {
+      "id": "MSC-S4D-P03",
+      "owner_repository": "MatPomGit/msc-s4d-tam",
+      "source_path": "manuscripts/FUTURE_RESEARCH_PROPOSALS.md",
+      "source_kind": "research_protocol_or_proposal",
+      "status": "IDEA_HOLD",
+      "local_plan_path": "manuscripts/MSC-S4D-P03/main.tex",
+      "submodule_path": "projects/msc-s4d-tam",
+      "source_snapshot_sha": "82fd3fc3c4fc8d3a6f7eda50b202802a0dcc8fdd"
+    },
+    {
+      "id": "MSC-ZAH-P05",
+      "owner_repository": "MatPomGit/arc-robo",
+      "source_path": "manuscripts/MSC-ZAH-P05/main.tex",
+      "source_kind": "local_plan",
+      "status": "IDEA_HOLD",
+      "local_plan_path": "manuscripts/MSC-ZAH-P05/main.tex",
+      "submodule_path": null,
+      "source_snapshot_sha": null
+    }
+  ]
+}

@@ -1,3 +1,12 @@
-[submodule "projects/arc-hri-safety"]
-	path = projects/arc-hri-safety
-	url = https://github.com/MatPomGit/arc-hri-safety.git
+[submodule "projects/msc-hri-safety"]
+	path = projects/msc-hri-safety
+	url = https://github.com/MatPomGit/msc-hri-safety.git
+[submodule "projects/msc-rgbt"]
+	path = projects/msc-rgbt
+	url = https://github.com/MatPomGit/msc-rgbt.git
+[submodule "projects/msc-rvi"]
+	path = projects/msc-rvi
+	url = https://github.com/MatPomGit/msc-rvi.git
+[submodule "projects/msc-s4d-tam"]
+	path = projects/msc-s4d-tam
+	url = https://github.com/MatPomGit/msc-s4d-tam.git
