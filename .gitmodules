@@ -1,0 +1,3 @@
+[submodule "projects/arc-hri-safety"]
+	path = projects/arc-hri-safety
+	url = https://github.com/MatPomGit/arc-hri-safety.git

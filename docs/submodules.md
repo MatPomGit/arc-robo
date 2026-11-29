@@ -1,15 +1,27 @@
 # Submoduły, historia i aktualność
 
-Domyślnie program ARC wskazuje projekty przez rejestr/link. Gdy potrzebne wspólne pobranie, można dodać submoduł poleceniem:
+ARC Robo zawiera opcjonalny prywatny submoduł `projects/arc-hri-safety`. Publiczne repozytorium przechowuje tylko adres i gitlink, a dostęp do kodu pozostaje kontrolowany przez GitHub. Nazwa repozytorium i SHA są publiczne; jego treść nie jest kopiowana.
+
+Zwykły klon nie wymaga prywatnego dostępu:
 
 ```bash
-git submodule add https://github.com/OWNER/msc-project.git projects/msc-project
-git commit -m "Add project submodule"
+git clone https://github.com/MatPomGit/arc-robo.git
+cd arc-robo
 python scripts/bootstrap.py --mode reproduce
 ```
 
-W pliku `portfolio/projects.json` ustaw `submodule_path` i **dokładny** `snapshot_sha` zgodny z `gitlink`. Skrypt `bootstrap.py` odtwarza przypięte SHA z historią repo nadrzędnego. Nie używaj `submodule update --remote` w produkcyjnym katalogu eksperymentu.
+Uwierzytelniony współpracownik może pobrać przypięty stan:
 
-Do bieżących ocen użyj `python scripts/bootstrap.py --mode audit-live`: skrypt porównuje `git ls-remote` z `snapshot_sha`, niczego nie checkoutuje i raportuje `STALE`/`CURRENT`/`UNAVAILABLE`. Wymaga własnego uprzednio skonfigurowanego bezpiecznego uwierzytelnienia; nie wpisuj tokenów do adresów URL.
+```bash
+python scripts/bootstrap.py --mode reproduce --include-private
+# albo
+git submodule update --init --checkout -- projects/arc-hri-safety
+```
 
-Git subtree przechowuje kopię historii/kodu i nie synchronizuje się sam. Nie stosować do ciągle aktualizowanych podprojektów. Dostęp do prywatnych repo zapewnia osobno zaakceptowana tożsamość GitHub App/credential helper. Brak uprawnień nie oznacza, że repozytorium jest aktualne.
+Użyj wcześniej skonfigurowanego uwierzytelnienia GitHub z prawem odczytu HRI. Nie wpisuj tokenów do URL. Publiczne CI nie inicjalizuje submodułów, a bootstrap domyślnie pomija prywatne projekty. Zwykłe `git clone --recurse-submodules` będzie próbowało pobrać również prywatne repozytorium i może zakończyć się błędem bez dostępu.
+
+Rejestr `config/public-projects.json` zawiera `submodule_path` i dokładny `snapshot_sha` zgodny z gitlinkiem. Aktualizacja migawki wymaga osobnego commitu obu wartości. Historyczne SHA źródeł poszczególnych manuskryptów pozostają w manifeście i nie są automatycznie nadpisywane. Nie używaj `submodule update --remote` w katalogu eksperymentu.
+
+`python scripts/bootstrap.py --mode audit-live` porównuje aktualny zdalny HEAD z migawką bez zmiany checkoutu. Brak uprawnień jest raportowany jako UNAVAILABLE, nie CURRENT.
+
+Prywatny submoduł nie jest publikowany w katalogu Pages. Danych, wygenerowanych plików ani kodu z niego nie należy kopiować do publicznego repozytorium.

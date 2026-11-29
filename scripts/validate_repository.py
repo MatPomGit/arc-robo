@@ -223,10 +223,23 @@ def validate(root: Path, phase: str = "scaffold") -> list[str]:
         if not gmod.is_file():
             issues.append("Submodule entries exist but .gitmodules is absent")
         else:
-            text = gmod.read_text(encoding="utf-8")
-            for s in subpaths:
-                if not re.search(r"(?m)^\s*path\s*=\s*" + re.escape(s) + r"\s*$", text):
-                    issues.append(f"Submodule missing from .gitmodules: {s}")
+            parser = configparser.ConfigParser(interpolation=None, strict=True)
+            try:
+                parser.read_string(gmod.read_text(encoding="utf-8"))
+                actual_modules = {}
+                for section in parser.sections():
+                    subpath = parser.get(section, "path", fallback="")
+                    url = parser.get(section, "url", fallback="")
+                    if not section.startswith('submodule "') or subpath in actual_modules:
+                        issues.append("Invalid or duplicate .gitmodules entry")
+                    actual_modules[subpath] = url
+                expected_modules = {p["submodule_path"]: p["url"] + ".git"
+                                    for p in registered_projects if isinstance(p, dict)
+                                    and p.get("submodule_path") and isinstance(p.get("url"), str)}
+                if actual_modules != expected_modules:
+                    issues.append("Submodule paths/URLs disagree with registry")
+            except (OSError, configparser.Error):
+                issues.append("Invalid .gitmodules configuration")
     if len(set(subpaths)) != len(subpaths):
         issues.append("Duplicate submodule path")
     if subpaths and (root / ".git").exists():

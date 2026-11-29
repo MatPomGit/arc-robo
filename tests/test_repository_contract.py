@@ -7,6 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from bootstrap import main as bootstrap_main
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
@@ -31,7 +32,24 @@ class ARCContractTests(unittest.TestCase):
     def test_unconfigured_publish_is_blocked(self):
         issues=validate(ROOT,"publish")
         self.assertTrue(issues)
-        self.assertIn("Program publishing requires at least one project and research line", issues)
+        self.assertIn("No reviewed public Pages configuration", issues)
+
+    def test_hri_private_submodule_is_not_public_or_fetched_by_default(self):
+        projects=json.loads((ROOT/"config/public-projects.json").read_text())["projects"]
+        hri=next(p for p in projects if p["id"]=="arc-hri-safety")
+        self.assertEqual(hri["visibility"], "private")
+        self.assertFalse(hri["public_listing"])
+        self.assertEqual(hri["submodule_path"], "projects/arc-hri-safety")
+        self.assertIsNone(hri["pages_url"])
+        self.assertNotIn(hri["url"], render(ROOT))
+        with patch("bootstrap.subprocess.run") as run, patch("validate_repository.validate", return_value=[]):
+            self.assertEqual(bootstrap_main(["--root",str(ROOT),"--mode","reproduce"]), 0)
+            run.assert_not_called()
+            run.return_value.returncode=0
+            self.assertEqual(bootstrap_main(["--root",str(ROOT),"--mode","reproduce","--include-private"]), 0)
+            args=run.call_args.args[0]
+            self.assertEqual(args[-2:], ["--","projects/arc-hri-safety"])
+            self.assertNotIn("--recursive", args)
 
     def test_github_url_forbids_token_and_untrusted_host(self):
         self.assertTrue(github_repo_url("MatPomGit/example","https://github.com/MatPomGit/example"))

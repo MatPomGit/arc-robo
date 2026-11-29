@@ -14,4 +14,4 @@ Powiązane komponenty są rozwijane niezależnie. Poniższe repozytoria stanowi�
 
 Projekt naukowy deklaruje faktycznie wykorzystaną wersję, SHA, konfigurację i dowody integracji. Sama obecność w katalogu nie dowodzi zgodności API, działania na fizycznym robocie ani bezpieczeństwa. Rejestr programu nie zastępuje manifestu eksperymentu. Komponenty z nierozstrzygniętą licencją wymagają decyzji przed redystrybucją. Zależności runtime pozostają w manifestach aplikacji i bibliotek.
 
-Repozytorium HRI jest powiązane przez istniejący [manifest źródeł](../manuscripts/source_manifest.json). Dopóki dostęp publiczny nie zostanie potwierdzony, nie stanowi wymaganej zależności klonowania. Submoduły są opcjonalne i używane wyłącznie, gdy potrzebne jest wspólne odtworzenie kodu. Nie pobiera się ich automatycznie w CI.
+Repozytorium HRI jest powiązane przez [manifest źródeł](../manuscripts/source_manifest.json) oraz opcjonalny prywatny submoduł. [Instrukcja pobrania](../docs/submodules.md) wymaga osobnego dostępu do HRI. Publiczne CI nie pobiera submodułu.
