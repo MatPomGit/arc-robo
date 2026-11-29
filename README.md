@@ -23,7 +23,7 @@ ARC Robo obejmuje badania percepcji multimodalnej robotów, autonomicznej inspek
 
 ## Oprogramowanie badawcze
 
-[Komponenty ARC Robo](software/README.md) obejmują biblioteki integracji ROS 2 i percepcji oraz aplikacje symulacyjne i diagnostyczne. Są powiązane wersjonowanymi migawkami; gotowość poszczególnych integracji podlega odrębnej walidacji.
+[Komponenty ARC Robo](docs/software.md) obejmują biblioteki integracji ROS 2 i percepcji oraz aplikacje symulacyjne i diagnostyczne. Są powiązane wersjonowanymi migawkami; gotowość poszczególnych integracji podlega odrębnej walidacji.
 
 ## Publiczna witryna
 
