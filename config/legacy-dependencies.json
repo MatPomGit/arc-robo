@@ -10,9 +10,9 @@
       "repository": "MatPomGit/lib-ros",
       "url": "https://github.com/MatPomGit/lib-ros",
       "default_branch": "main",
-      "snapshot_sha": "740ec57fd1b878dbdaf020f63894c3527f512d40",
+      "snapshot_sha": "083923ea45c9f7b72b47acb7499ebae8be555c69",
       "declared_version": "0.2.0",
-      "license_spdx": "UNDECIDED",
+      "license_spdx": "Apache-2.0",
       "visibility": "public",
       "research_lines": [
         "perception",
@@ -33,9 +33,9 @@
       "repository": "MatPomGit/app-ros-sim",
       "url": "https://github.com/MatPomGit/app-ros-sim",
       "default_branch": "main",
-      "snapshot_sha": "7f8a9bb693f1f6e228297d90e851dfb235de7059",
+      "snapshot_sha": "d4f07fbca218393ce2103485cec2a37700c8be9b",
       "declared_version": "1.0.0-rc.1",
-      "license_spdx": "UNDECIDED",
+      "license_spdx": "Apache-2.0",
       "visibility": "public",
       "research_lines": [
         "inspection",
@@ -53,9 +53,9 @@
       "repository": "MatPomGit/app-ros-monitor",
       "url": "https://github.com/MatPomGit/app-ros-monitor",
       "default_branch": "main",
-      "snapshot_sha": "f71fdbc3091a0e54572cc708220f0c67f88cc939",
+      "snapshot_sha": "288f5ed82def9ad2fa9bc3ea6467d2ecc441ced3",
       "declared_version": "0.2.0-rc.1",
-      "license_spdx": "UNDECIDED",
+      "license_spdx": "Apache-2.0",
       "visibility": "public",
       "research_lines": [
         "perception",
@@ -74,9 +74,9 @@
       "repository": "MatPomGit/lib-prct",
       "url": "https://github.com/MatPomGit/lib-prct",
       "default_branch": "main",
-      "snapshot_sha": "42b246aeb5d7f95662e377b7071eaa811b6b1d26",
-      "declared_version": "0.1.0",
-      "license_spdx": "UNDECIDED",
+      "snapshot_sha": "8a4a8eea5b6c90bfebed38fcaeaf2bc4a2c91494",
+      "declared_version": "0.2.0",
+      "license_spdx": "Apache-2.0",
       "visibility": "public",
       "research_lines": [
         "perception",
@@ -84,14 +84,14 @@
         "hri-safety",
         "navigation"
       ],
-      "role": "Niezależne kontrakty ramek RGB, głębi i LWIR, statystyki poprawnych próbek oraz parowanie na wspólnym zegarze.",
+      "role": "Niezależne kontrakty ramek RGB, głębi i LWIR, statystyki poprawnych próbek, parowanie czasowe i model kamery otworkowej.",
       "relation": "candidate",
       "declared_consumers": [
         "app-robo-perception"
       ],
       "declared_consumer_evidence": {
         "repository": "MatPomGit/app-robo-perception",
-        "commit": "7fe83a1642f64737ae4917f10daa017dbd70bb67",
+        "commit": "f2c4afdf19d9a03095804c206a3c56afe9aa4672",
         "path": "config/perception-dependencies.json"
       }
     },
@@ -101,9 +101,9 @@
       "repository": "MatPomGit/app-robo-perception",
       "url": "https://github.com/MatPomGit/app-robo-perception",
       "default_branch": "main",
-      "snapshot_sha": "7fe83a1642f64737ae4917f10daa017dbd70bb67",
-      "declared_version": "0.1.0",
-      "license_spdx": "UNDECIDED",
+      "snapshot_sha": "f2c4afdf19d9a03095804c206a3c56afe9aa4672",
+      "declared_version": "0.3.0",
+      "license_spdx": "Apache-2.0",
       "visibility": "public",
       "research_lines": [
         "perception",
@@ -111,7 +111,7 @@
         "hri-safety",
         "navigation"
       ],
-      "role": "Lokalna analiza zarejestrowanych ramek, raport jakości i parowanie z wykorzystaniem lib-prct; ROS 2 i GUI planowane.",
+      "role": "Lokalna analiza ramek, raport jakości, parowanie w CLI i opcjonalne okno Tk do wyboru pliku oraz eksportu; ROS 2 planowany.",
       "relation": "candidate",
       "declared_consumers": []
     }
