@@ -195,7 +195,8 @@ def validate(root: Path, phase: str = "scaffold") -> list[str]:
             issues.append("Invalid or duplicate programme tool id")
             continue
         tool_ids.add(ident)
-        if not github_repo_url(tool.get("repository", ""), tool.get("url", "")):
+        tool_repo = tool.get("repository")
+        if not isinstance(tool_repo, str) or not github_repo_url(tool_repo, tool.get("url", "")):
             issues.append(f"Invalid programme tool repository: {ident}")
         if tool.get("visibility") != "public" or tool.get("relation") != "candidate":
             issues.append(f"Unsafe or unverified programme tool relation: {ident}")

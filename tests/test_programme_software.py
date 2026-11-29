@@ -19,7 +19,8 @@ class ProgrammeSoftwareTests(unittest.TestCase):
             self.assertIn(record["url"], docs)
             self.assertIn(record["snapshot_sha"], docs)
             self.assertRegex(record["snapshot_sha"], r"^[0-9a-f]{40}$")
-        self.assertEqual([], manifest["tools"], "Do not infer project-level runtime integration")
+        for record in records:
+            self.assertNotIn("project_id", record, "Programme candidates are separate from project-level runtime dependencies")
 
 if __name__ == "__main__":
     unittest.main()
