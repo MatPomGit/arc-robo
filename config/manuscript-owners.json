@@ -549,6 +549,12 @@
             "blob_sha": "a823cd6f589c6aed2df313fbd34c3553a62e9a9d"
           }
         ]
+      },
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+        "evidence_status": "research_work_package_not_empirically_confirmed",
+        "next_gate": "independent_labelled_real_data_and_uncertainty"
       }
     },
     {
@@ -598,6 +604,12 @@
             "blob_sha": "731f5eb15014e424660deb4a4141ac717e798983"
           }
         ]
+      },
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+        "evidence_status": "research_work_package_not_empirically_confirmed",
+        "next_gate": "non_oracle_quality_estimator_exposure_timestamps_and_holdout"
       }
     },
     {
@@ -647,6 +659,12 @@
             "blob_sha": "acfd020dd7da15936195d99046fe2bc220eba6bc"
           }
         ]
+      },
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+        "evidence_status": "research_work_package_not_empirically_confirmed",
+        "next_gate": "measured_ram_flash_latency_energy_on_named_device"
       }
     },
     {
@@ -696,6 +714,12 @@
             "blob_sha": "1c6ccf383c63c11d2828b7f049de73b1dc0531fa"
           }
         ]
+      },
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+        "evidence_status": "research_work_package_not_empirically_confirmed",
+        "next_gate": "G04_independent_fault_strata_and_risk_coverage"
       }
     },
     {
@@ -745,6 +769,12 @@
             "blob_sha": "f397fc31f797f8e74b4148cef5cece52bfe1204e"
           }
         ]
+      },
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+        "evidence_status": "research_work_package_not_empirically_confirmed",
+        "next_gate": "G05_two_verified_independent_domains"
       }
     },
     {
@@ -794,6 +824,12 @@
             "blob_sha": "6f2f2121a2280284a942bd6c5b1e90ca6f1dd7d1"
           }
         ]
+      },
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+        "evidence_status": "research_work_package_not_empirically_confirmed",
+        "next_gate": "G06_verified_track_ids_and_temporal_pairing"
       }
     },
     {
@@ -843,6 +879,12 @@
             "blob_sha": "75e48795fc8314915d6f2b3513ea23dfabf9f532"
           }
         ]
+      },
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+        "evidence_status": "optional_hold_no_hardware_energy_evidence",
+        "next_gate": "G07_physical_P03_baseline_adaptive_power_and_novelty"
       }
     },
     {
@@ -892,6 +934,12 @@
             "blob_sha": "f9d03985f01c2637c40b54662bd8a77f9b7ef1d8"
           }
         ]
+      },
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+        "evidence_status": "optional_hold_no_calibration_uncertainty_evidence",
+        "next_gate": "G08_independent_calibration_uncertainty_coverage_and_novelty"
       }
     },
     {
@@ -941,6 +989,14 @@
             "blob_sha": "3942a7a8628999d6c2155434805066e847840313"
           }
         ]
+      },
+      "source_state": {
+        "path": "manuscripts/MSC-RVI-P01/README.md",
+        "commit": "4af30ca459c354359f31df51651abb08468e53cc",
+        "stage": "planned",
+        "target_venue": "ICAISC 2027",
+        "evidence_status": "simulation_only",
+        "next_gate": "conditional_GO"
       }
     },
     {
@@ -1343,6 +1399,13 @@
             "blob_sha": "af74c84abdc4dcaf499cc1fe3bff673e3b1a55bb"
           }
         ]
+      },
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "d8ef40890cc6f92647fbe0889622afc5fcede928",
+        "stage": "writing_pre_results",
+        "target_venue": "Journal of Field Robotics",
+        "next_gate": "frozen_offline_confirmatory_benchmark"
       }
     },
     {

@@ -1,16 +1,586 @@
-schema_version: 1
-repository_type: research_program
-template_version: 1.0.0
-programme: arc-robo
-scientific_owner: Mateusz Pomianek
-updated: '2026-11-21'
-phase: scaffold
-projects_registered: 0
-papers_registered: 0
-public_catalog_status: not_configured
-pages_status: not_configured
-hardware_validation_status: not_run
-last_live_audit: null
-known_blockers:
-  - register_primary_projects_after_scientific_approval
-next_action: inventory_primary_msc_repositories
+{
+  "schema_version": 2,
+  "repository_type": "research_program",
+  "programme": "arc-robo",
+  "scientific_owner": "Mateusz Pomianek",
+  "phase": "integrated_portfolio",
+  "projects_registered": 4,
+  "papers_registered": 32,
+  "local_papers": 3,
+  "external_papers": 29,
+  "applications": 3,
+  "libraries": 2,
+  "public_catalog_status": "not_configured",
+  "pages_status": "not_configured",
+  "hardware_validation_status": "not_run",
+  "state_policy": "Declared portfolio and pinned source metadata only; missing evidence is unknown. Private source details are not copied. Check freshness separately.",
+  "projects": [
+    {
+      "id": "msc-hri-safety",
+      "repository": "MatPomGit/msc-hri-safety",
+      "visibility": "private",
+      "status": "active",
+      "snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
+      "submodule_path": "manuscripts/msc-hri-safety",
+      "source_state": null
+    },
+    {
+      "id": "msc-rgbt",
+      "repository": "MatPomGit/msc-rgbt",
+      "visibility": "public",
+      "status": "active",
+      "snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+      "submodule_path": "manuscripts/msc-rgbt",
+      "source_state": {
+        "commit": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+        "updated": "2026-10-29",
+        "research_phase": "software_reference_and_synthetic_validation",
+        "next_action": "A01_PROTOCOL",
+        "evidence_status": "synthetic_validation_only",
+        "source_path": "PROJECT_STATE.yaml"
+      }
+    },
+    {
+      "id": "msc-rvi",
+      "repository": "MatPomGit/msc-rvi",
+      "visibility": "public",
+      "status": "active",
+      "snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
+      "submodule_path": "manuscripts/msc-rvi",
+      "source_state": {
+        "commit": "4af30ca459c354359f31df51651abb08468e53cc",
+        "updated": "2026-11-02",
+        "research_phase": "exploratory_p01_p02_factorial_simulation",
+        "next_action": null,
+        "evidence_status": "exploratory_simulation_only",
+        "source_path": "PROJECT_STATE.yaml"
+      }
+    },
+    {
+      "id": "msc-s4d-tam",
+      "repository": "MatPomGit/msc-s4d-tam",
+      "visibility": "public",
+      "status": "active",
+      "snapshot_sha": "d8ef40890cc6f92647fbe0889622afc5fcede928",
+      "submodule_path": "manuscripts/msc-s4d-tam",
+      "source_state": {
+        "commit": "d8ef40890cc6f92647fbe0889622afc5fcede928",
+        "updated": "2026-10-01",
+        "research_phase": "benchmark_and_evidence_readiness",
+        "next_action": "freeze-datasets",
+        "evidence_status": "confirmatory_h1_h7_blocked_by_confirmatory_freeze",
+        "source_path": "PROJECT_STATE.yaml"
+      }
+    }
+  ],
+  "papers": [
+    {
+      "id": "MSC-AFFECT-P07",
+      "owner_repository": "MatPomGit/arc-robo",
+      "status": "PLANNED",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": null,
+      "source_path": "manuscripts/MSC-AFFECT-P07/main.tex",
+      "submodule_path": null,
+      "source_state": null
+    },
+    {
+      "id": "MSC-HRI-P01",
+      "owner_repository": "MatPomGit/msc-hri-safety",
+      "status": "PLANNED",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
+      "source_path": "manuscripts/MSC-HRI-P01/main.tex",
+      "submodule_path": "manuscripts/msc-hri-safety",
+      "source_state": null
+    },
+    {
+      "id": "MSC-HRI-P02",
+      "owner_repository": "MatPomGit/msc-hri-safety",
+      "status": "PLANNED",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
+      "source_path": "manuscripts/MSC-HRI-P02/main.tex",
+      "submodule_path": "manuscripts/msc-hri-safety",
+      "source_state": null
+    },
+    {
+      "id": "MSC-HRI-P03",
+      "owner_repository": "MatPomGit/msc-hri-safety",
+      "status": "PLANNED",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
+      "source_path": "manuscripts/MSC-HRI-P03/main.tex",
+      "submodule_path": "manuscripts/msc-hri-safety",
+      "source_state": null
+    },
+    {
+      "id": "MSC-HRI-P04",
+      "owner_repository": "MatPomGit/msc-hri-safety",
+      "status": "PLANNED",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
+      "source_path": "manuscripts/MSC-HRI-P04/main.tex",
+      "submodule_path": "manuscripts/msc-hri-safety",
+      "source_state": null
+    },
+    {
+      "id": "MSC-HRI-P05",
+      "owner_repository": "MatPomGit/msc-hri-safety",
+      "status": "CONDITIONAL",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
+      "source_path": "manuscripts/MSC-HRI-P05/main.tex",
+      "submodule_path": "manuscripts/msc-hri-safety",
+      "source_state": null
+    },
+    {
+      "id": "MSC-HRI-P06",
+      "owner_repository": "MatPomGit/msc-hri-safety",
+      "status": "CONDITIONAL",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
+      "source_path": "manuscripts/MSC-HRI-P06/main.tex",
+      "submodule_path": "manuscripts/msc-hri-safety",
+      "source_state": null
+    },
+    {
+      "id": "MSC-HRI-P07",
+      "owner_repository": "MatPomGit/msc-hri-safety",
+      "status": "PLANNED",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
+      "source_path": "manuscripts/MSC-HRI-P07/main.tex",
+      "submodule_path": "manuscripts/msc-hri-safety",
+      "source_state": null
+    },
+    {
+      "id": "MSC-HRI-P08",
+      "owner_repository": "MatPomGit/msc-hri-safety",
+      "status": "PLANNED",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
+      "source_path": "manuscripts/MSC-HRI-P08/main.tex",
+      "submodule_path": "manuscripts/msc-hri-safety",
+      "source_state": null
+    },
+    {
+      "id": "MSC-HRI-P09",
+      "owner_repository": "MatPomGit/msc-hri-safety",
+      "status": "IDEA_REVIEW",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
+      "source_path": "manuscripts/MSC-HRI-P09/main.tex",
+      "submodule_path": "manuscripts/msc-hri-safety",
+      "source_state": null
+    },
+    {
+      "id": "MSC-HRI-P10",
+      "owner_repository": "MatPomGit/msc-hri-safety",
+      "status": "IDEA_REVIEW",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
+      "source_path": "manuscripts/MSC-HRI-P10/main.tex",
+      "submodule_path": "manuscripts/msc-hri-safety",
+      "source_state": null
+    },
+    {
+      "id": "MSC-RGBT-P01",
+      "owner_repository": "MatPomGit/msc-rgbt",
+      "status": "PLANNED",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+      "source_path": "manuscripts/MSC-RGBT-P01/main.tex",
+      "submodule_path": "manuscripts/msc-rgbt",
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+        "evidence_status": "research_work_package_not_empirically_confirmed",
+        "next_gate": "independent_labelled_real_data_and_uncertainty"
+      }
+    },
+    {
+      "id": "MSC-RGBT-P02",
+      "owner_repository": "MatPomGit/msc-rgbt",
+      "status": "PLANNED",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+      "source_path": "manuscripts/MSC-RGBT-P02/main.tex",
+      "submodule_path": "manuscripts/msc-rgbt",
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+        "evidence_status": "research_work_package_not_empirically_confirmed",
+        "next_gate": "non_oracle_quality_estimator_exposure_timestamps_and_holdout"
+      }
+    },
+    {
+      "id": "MSC-RGBT-P03",
+      "owner_repository": "MatPomGit/msc-rgbt",
+      "status": "PLANNED",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+      "source_path": "manuscripts/MSC-RGBT-P03/main.tex",
+      "submodule_path": "manuscripts/msc-rgbt",
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+        "evidence_status": "research_work_package_not_empirically_confirmed",
+        "next_gate": "measured_ram_flash_latency_energy_on_named_device"
+      }
+    },
+    {
+      "id": "MSC-RGBT-P04",
+      "owner_repository": "MatPomGit/msc-rgbt",
+      "status": "PLANNED",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+      "source_path": "manuscripts/MSC-RGBT-P04/main.tex",
+      "submodule_path": "manuscripts/msc-rgbt",
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+        "evidence_status": "research_work_package_not_empirically_confirmed",
+        "next_gate": "G04_independent_fault_strata_and_risk_coverage"
+      }
+    },
+    {
+      "id": "MSC-RGBT-P05",
+      "owner_repository": "MatPomGit/msc-rgbt",
+      "status": "PLANNED",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+      "source_path": "manuscripts/MSC-RGBT-P05/main.tex",
+      "submodule_path": "manuscripts/msc-rgbt",
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+        "evidence_status": "research_work_package_not_empirically_confirmed",
+        "next_gate": "G05_two_verified_independent_domains"
+      }
+    },
+    {
+      "id": "MSC-RGBT-P06",
+      "owner_repository": "MatPomGit/msc-rgbt",
+      "status": "PLANNED",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+      "source_path": "manuscripts/MSC-RGBT-P06/main.tex",
+      "submodule_path": "manuscripts/msc-rgbt",
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+        "evidence_status": "research_work_package_not_empirically_confirmed",
+        "next_gate": "G06_verified_track_ids_and_temporal_pairing"
+      }
+    },
+    {
+      "id": "MSC-RGBT-P07",
+      "owner_repository": "MatPomGit/msc-rgbt",
+      "status": "OPTIONAL_HOLD",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+      "source_path": "manuscripts/MSC-RGBT-P07/main.tex",
+      "submodule_path": "manuscripts/msc-rgbt",
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+        "evidence_status": "optional_hold_no_hardware_energy_evidence",
+        "next_gate": "G07_physical_P03_baseline_adaptive_power_and_novelty"
+      }
+    },
+    {
+      "id": "MSC-RGBT-P08",
+      "owner_repository": "MatPomGit/msc-rgbt",
+      "status": "OPTIONAL_HOLD",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+      "source_path": "manuscripts/MSC-RGBT-P08/main.tex",
+      "submodule_path": "manuscripts/msc-rgbt",
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+        "evidence_status": "optional_hold_no_calibration_uncertainty_evidence",
+        "next_gate": "G08_independent_calibration_uncertainty_coverage_and_novelty"
+      }
+    },
+    {
+      "id": "MSC-RVI-P01",
+      "owner_repository": "MatPomGit/msc-rvi",
+      "status": "PLANNED",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
+      "source_path": "manuscripts/MSC-RVI-P01/main.tex",
+      "submodule_path": "manuscripts/msc-rvi",
+      "source_state": {
+        "path": "manuscripts/MSC-RVI-P01/README.md",
+        "commit": "4af30ca459c354359f31df51651abb08468e53cc",
+        "stage": "planned",
+        "target_venue": "ICAISC 2027",
+        "evidence_status": "simulation_only",
+        "next_gate": "conditional_GO"
+      }
+    },
+    {
+      "id": "MSC-RVI-P02",
+      "owner_repository": "MatPomGit/msc-rvi",
+      "status": "PLANNED",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
+      "source_path": "manuscripts/MSC-RVI-P02/main.tex",
+      "submodule_path": "manuscripts/msc-rvi",
+      "source_state": null
+    },
+    {
+      "id": "MSC-RVI-P03",
+      "owner_repository": "MatPomGit/msc-rvi",
+      "status": "PLANNED",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
+      "source_path": "manuscripts/MSC-RVI-P03/main.tex",
+      "submodule_path": "manuscripts/msc-rvi",
+      "source_state": null
+    },
+    {
+      "id": "MSC-RVI-P04",
+      "owner_repository": "MatPomGit/msc-rvi",
+      "status": "PLANNED",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
+      "source_path": "manuscripts/MSC-RVI-P04/main.tex",
+      "submodule_path": "manuscripts/msc-rvi",
+      "source_state": null
+    },
+    {
+      "id": "MSC-RVI-P05",
+      "owner_repository": "MatPomGit/msc-rvi",
+      "status": "PLANNED",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
+      "source_path": "manuscripts/MSC-RVI-P05/main.tex",
+      "submodule_path": "manuscripts/msc-rvi",
+      "source_state": null
+    },
+    {
+      "id": "MSC-RVI-P06",
+      "owner_repository": "MatPomGit/msc-rvi",
+      "status": "PLANNED",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
+      "source_path": "manuscripts/MSC-RVI-P06/main.tex",
+      "submodule_path": "manuscripts/msc-rvi",
+      "source_state": null
+    },
+    {
+      "id": "MSC-RVI-P07",
+      "owner_repository": "MatPomGit/msc-rvi",
+      "status": "PLANNED",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
+      "source_path": "manuscripts/MSC-RVI-P07/main.tex",
+      "submodule_path": "manuscripts/msc-rvi",
+      "source_state": null
+    },
+    {
+      "id": "MSC-RVI-P08",
+      "owner_repository": "MatPomGit/msc-rvi",
+      "status": "PLANNED",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
+      "source_path": "manuscripts/MSC-RVI-P08/main.tex",
+      "submodule_path": "manuscripts/msc-rvi",
+      "source_state": null
+    },
+    {
+      "id": "MSC-RVI-P09",
+      "owner_repository": "MatPomGit/arc-robo",
+      "status": "NEW_CROSS_PROGRAM_IDEA_HOLD",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": null,
+      "source_path": "manuscripts/MSC-RVI-P09/main.tex",
+      "submodule_path": null,
+      "source_state": null
+    },
+    {
+      "id": "MSC-S4D-P01",
+      "owner_repository": "MatPomGit/msc-s4d-tam",
+      "status": "DRAFT",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": "d8ef40890cc6f92647fbe0889622afc5fcede928",
+      "source_path": "manuscripts/MSC-S4D-P01/main.tex",
+      "submodule_path": "manuscripts/msc-s4d-tam",
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "d8ef40890cc6f92647fbe0889622afc5fcede928",
+        "stage": "writing_pre_results",
+        "target_venue": "Journal of Field Robotics",
+        "next_gate": "frozen_offline_confirmatory_benchmark"
+      }
+    },
+    {
+      "id": "MSC-S4D-P02",
+      "owner_repository": "MatPomGit/msc-s4d-tam",
+      "status": "IDEA_HOLD",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": "d8ef40890cc6f92647fbe0889622afc5fcede928",
+      "source_path": "manuscripts/MSC-S4D-P02/main.tex",
+      "submodule_path": "manuscripts/msc-s4d-tam",
+      "source_state": null
+    },
+    {
+      "id": "MSC-S4D-P03",
+      "owner_repository": "MatPomGit/msc-s4d-tam",
+      "status": "IDEA_HOLD",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": "d8ef40890cc6f92647fbe0889622afc5fcede928",
+      "source_path": "manuscripts/MSC-S4D-P03/main.tex",
+      "submodule_path": "manuscripts/msc-s4d-tam",
+      "source_state": null
+    },
+    {
+      "id": "MSC-ZAH-P05",
+      "owner_repository": "MatPomGit/arc-robo",
+      "status": "IDEA_HOLD",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": null,
+      "source_path": "manuscripts/MSC-ZAH-P05/main.tex",
+      "submodule_path": null,
+      "source_state": null
+    }
+  ],
+  "software": [
+    {
+      "id": "lib-ros",
+      "kind": "library",
+      "repository": "MatPomGit/lib-ros",
+      "relation": "candidate",
+      "snapshot_sha": "083923ea45c9f7b72b47acb7499ebae8be555c69",
+      "submodule_path": "software/lib-ros",
+      "declared_version": "0.2.0",
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "083923ea45c9f7b72b47acb7499ebae8be555c69",
+        "updated": "2026-11-28",
+        "source_version": "0.2.0",
+        "lifecycle": "development",
+        "evidence_status": "not_run",
+        "device_validation_status": "not_applicable",
+        "release_status": "not_released",
+        "next_action": "verify_release_gates_and_preserve_monitor_consumer_regression",
+        "blockers": [
+          "verify_third_party_rights_before_distribution",
+          "real_environment_e2e_not_run",
+          "new_sha_ci_pending",
+          "dependency_license_audit_pending",
+          "publisher_approval_pending"
+        ]
+      }
+    },
+    {
+      "id": "app-ros-sim",
+      "kind": "application",
+      "repository": "MatPomGit/app-ros-sim",
+      "relation": "candidate",
+      "snapshot_sha": "d4f07fbca218393ce2103485cec2a37700c8be9b",
+      "submodule_path": "software/app-ros-sim",
+      "declared_version": "1.0.0-rc.1",
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "d4f07fbca218393ce2103485cec2a37700c8be9b",
+        "updated": "2026-11-28",
+        "source_version": "1.0.0-rc.1",
+        "lifecycle": "development",
+        "evidence_status": "not_run",
+        "device_validation_status": "not_applicable",
+        "release_status": "not_released",
+        "next_action": "accept_candidate_after_exact_sha_ci_and_independent_review",
+        "blockers": [
+          "candidate_exact_sha_ci_and_artifact_verification_pending",
+          "independent_review_and_release_provenance_pending",
+          "dependency_cve_license_audit_and_security_contact_pending",
+          "manual_browser_and_podman_acceptance_pending",
+          "verify_third_party_rights_and_release_approval"
+        ]
+      }
+    },
+    {
+      "id": "app-ros-monitor",
+      "kind": "application",
+      "repository": "MatPomGit/app-ros-monitor",
+      "relation": "candidate",
+      "snapshot_sha": "288f5ed82def9ad2fa9bc3ea6467d2ecc441ced3",
+      "submodule_path": "software/app-ros-monitor",
+      "declared_version": "0.2.0-rc.1",
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "288f5ed82def9ad2fa9bc3ea6467d2ecc441ced3",
+        "updated": "2026-11-28",
+        "source_version": "0.2.0-rc.1",
+        "lifecycle": "development",
+        "evidence_status": "not_run",
+        "device_validation_status": "not_applicable",
+        "release_status": "not_released",
+        "next_action": "verify_external_ros_sim_consumer_and_extend_stability_benchmark",
+        "blockers": [
+          "exact_sha_tests_pending",
+          "external_ros_sim_ci_pending",
+          "extended_stability_and_benchmark_pending",
+          "independent_review_pending",
+          "verify_licensed_lib_ros_dependency_revision",
+          "dependency_and_privacy_audit_pending",
+          "publisher_approval_pending",
+          "verify_third_party_rights_and_release_approval"
+        ]
+      }
+    },
+    {
+      "id": "lib-prct",
+      "kind": "library",
+      "repository": "MatPomGit/lib-prct",
+      "relation": "candidate",
+      "snapshot_sha": "8a4a8eea5b6c90bfebed38fcaeaf2bc4a2c91494",
+      "submodule_path": "software/lib-prct",
+      "declared_version": "0.2.0",
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "8a4a8eea5b6c90bfebed38fcaeaf2bc4a2c91494",
+        "updated": "2026-11-29",
+        "source_version": "0.2.0",
+        "lifecycle": "development",
+        "evidence_status": "not_run",
+        "device_validation_status": "not_applicable",
+        "release_status": "not_released",
+        "next_action": "validate_reference_frame_api",
+        "blockers": [
+          "run_local_tests",
+          "verify_third_party_rights_and_release_approval"
+        ]
+      }
+    },
+    {
+      "id": "app-robo-perception",
+      "kind": "application",
+      "repository": "MatPomGit/app-robo-perception",
+      "relation": "candidate",
+      "snapshot_sha": "f2c4afdf19d9a03095804c206a3c56afe9aa4672",
+      "submodule_path": "software/app-robo-perception",
+      "declared_version": "0.3.0",
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "f2c4afdf19d9a03095804c206a3c56afe9aa4672",
+        "updated": "2026-11-29",
+        "source_version": "0.3.0",
+        "lifecycle": "development",
+        "evidence_status": "not_run",
+        "device_validation_status": "not_applicable",
+        "release_status": "not_released",
+        "next_action": "validate_desktop_gui_and_offline_replay",
+        "blockers": [
+          "run_local_tests",
+          "verify_third_party_rights_and_release_approval"
+        ]
+      }
+    }
+  ],
+  "next_action": "audit_pinned_sources_and_update_evidence_gates"
+}
