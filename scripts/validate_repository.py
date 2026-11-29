@@ -15,6 +15,7 @@ ALLOWED_VISIBILITY = frozenset(("public", "private"))
 ALLOWED_STAGES = frozenset(("concept", "protocol", "preregistered", "collection", "analysis", "draft", "submitted", "accepted", "published", "archived", "withdrawn"))
 ALLOWED_STATUSES = frozenset(("planned", "active", "paused", "archived"))
 REQUIRED = (
+    "docs/operations/runbook.md",
     ".gitignore", ".gitattributes", ".github/ACTIONS_POLICY.md",
     ".github/PULL_REQUEST_TEMPLATE.md", ".github/ISSUE_TEMPLATE/portfolio-task.md",
     "README.md", "TEMPLATE_SETUP.md", "AGENTS.md", "ARCHITECTURE.md",

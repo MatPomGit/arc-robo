@@ -28,3 +28,6 @@ Przy zmianie przypiętego SHA lub statusu zaktualizuj właściwy rejestr, nastę
 
 ## KISS / DRY / YAGNI
 Twórz wyłącznie potrzebne katalogi. Metody i wyniki przy właściwym manuskrypcie; konfiguracja w `config/`, schematy w `schemas/`, dokumentacja w `docs/`, skrypty w `scripts/`, testy i syntetyczne przykłady w `tests/`. Źródła strony: `site/`; wynik: `build/site/`. Nie duplikuj metadanych. Zachowuj przypięte submoduły w `manuscripts/` i `software/`; katalogi te pełnią funkcję kanonicznych referencji.
+
+## Runbook (obowiązkowy)
+Utrzymuj [runbook](docs/operations/runbook.md) jako kanoniczną instrukcję operacyjną. Aktualizuj go w tym samym PR co zmiana poleceń, środowiska lub procedur awaryjnych. Nie usuwaj ani nie duplikuj.
