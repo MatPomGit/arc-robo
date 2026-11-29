@@ -36,3 +36,5 @@ ARC Robo obejmuje badania percepcji multimodalnej robotów, autonomicznej inspek
 Stan wszystkich artykułów, aplikacji i bibliotek: [PROJECT_STATE.yaml](PROJECT_STATE.yaml). Submoduły źródeł naukowych są w `manuscripts/`, a oprogramowania w `software/`.
 
 [Scenariusze integracyjne](docs/integration.md): test offline i odbiór RGB-D w izolowanym ROS 2 Jazzy/Gazebo Harmonic.
+
+`python run.py` tworzy lokalne `.venv`, pobiera wyłącznie brakujące publiczne submoduły oprogramowania według przypiętych SHA i otwiera panel. `python run.py --cli` wykonuje test offline bez GUI. Zastane checkouty nie są automatycznie nadpisywane; niezgodność SHA lub lokalne zmiany blokują test. Python 3.11+, Git i Tkinter (dla GUI) są wymaganiami systemowymi.
