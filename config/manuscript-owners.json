@@ -19,7 +19,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-hri-safety",
+      "submodule_path": "manuscripts/msc-hri-safety",
       "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
       "study_plan_path": "manuscripts/MSC-HRI-P01/arc-study-plan/main.tex",
       "transfer": {
@@ -68,7 +68,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-hri-safety",
+      "submodule_path": "manuscripts/msc-hri-safety",
       "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
       "study_plan_path": "manuscripts/MSC-HRI-P02/arc-study-plan/main.tex",
       "transfer": {
@@ -117,7 +117,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-hri-safety",
+      "submodule_path": "manuscripts/msc-hri-safety",
       "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
       "study_plan_path": "manuscripts/MSC-HRI-P03/arc-study-plan/main.tex",
       "transfer": {
@@ -166,7 +166,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-hri-safety",
+      "submodule_path": "manuscripts/msc-hri-safety",
       "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
       "study_plan_path": "manuscripts/MSC-HRI-P04/arc-study-plan/main.tex",
       "transfer": {
@@ -215,7 +215,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "CONDITIONAL",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-hri-safety",
+      "submodule_path": "manuscripts/msc-hri-safety",
       "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
       "study_plan_path": "manuscripts/MSC-HRI-P05/arc-study-plan/main.tex",
       "transfer": {
@@ -264,7 +264,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "CONDITIONAL",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-hri-safety",
+      "submodule_path": "manuscripts/msc-hri-safety",
       "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
       "study_plan_path": "manuscripts/MSC-HRI-P06/arc-study-plan/main.tex",
       "transfer": {
@@ -313,7 +313,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-hri-safety",
+      "submodule_path": "manuscripts/msc-hri-safety",
       "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
       "study_plan_path": "manuscripts/MSC-HRI-P07/arc-study-plan/main.tex",
       "transfer": {
@@ -362,7 +362,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-hri-safety",
+      "submodule_path": "manuscripts/msc-hri-safety",
       "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
       "study_plan_path": "manuscripts/MSC-HRI-P08/arc-study-plan/main.tex",
       "transfer": {
@@ -411,7 +411,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "IDEA_REVIEW",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-hri-safety",
+      "submodule_path": "manuscripts/msc-hri-safety",
       "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
       "study_plan_path": "manuscripts/MSC-HRI-P09/main.tex",
       "transfer": {
@@ -460,7 +460,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "IDEA_REVIEW",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-hri-safety",
+      "submodule_path": "manuscripts/msc-hri-safety",
       "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
       "study_plan_path": "manuscripts/MSC-HRI-P10/main.tex",
       "transfer": {
@@ -509,7 +509,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-rgbt",
+      "submodule_path": "manuscripts/msc-rgbt",
       "source_snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
       "study_plan_path": "manuscripts/MSC-RGBT-P01/main.tex",
       "transfer": {
@@ -558,7 +558,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-rgbt",
+      "submodule_path": "manuscripts/msc-rgbt",
       "source_snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
       "study_plan_path": "manuscripts/MSC-RGBT-P02/main.tex",
       "transfer": {
@@ -607,7 +607,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-rgbt",
+      "submodule_path": "manuscripts/msc-rgbt",
       "source_snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
       "study_plan_path": "manuscripts/MSC-RGBT-P03/main.tex",
       "transfer": {
@@ -656,7 +656,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-rgbt",
+      "submodule_path": "manuscripts/msc-rgbt",
       "source_snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
       "study_plan_path": "manuscripts/MSC-RGBT-P04/main.tex",
       "transfer": {
@@ -705,7 +705,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-rgbt",
+      "submodule_path": "manuscripts/msc-rgbt",
       "source_snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
       "study_plan_path": "manuscripts/MSC-RGBT-P05/main.tex",
       "transfer": {
@@ -754,7 +754,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-rgbt",
+      "submodule_path": "manuscripts/msc-rgbt",
       "source_snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
       "study_plan_path": "manuscripts/MSC-RGBT-P06/main.tex",
       "transfer": {
@@ -803,7 +803,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "OPTIONAL_HOLD",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-rgbt",
+      "submodule_path": "manuscripts/msc-rgbt",
       "source_snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
       "study_plan_path": "manuscripts/MSC-RGBT-P07/main.tex",
       "transfer": {
@@ -852,7 +852,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "OPTIONAL_HOLD",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-rgbt",
+      "submodule_path": "manuscripts/msc-rgbt",
       "source_snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
       "study_plan_path": "manuscripts/MSC-RGBT-P08/main.tex",
       "transfer": {
@@ -901,7 +901,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-rvi",
+      "submodule_path": "manuscripts/msc-rvi",
       "source_snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
       "study_plan_path": "manuscripts/MSC-RVI-P01/arc-study-plan/main.tex",
       "transfer": {
@@ -950,7 +950,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-rvi",
+      "submodule_path": "manuscripts/msc-rvi",
       "source_snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
       "study_plan_path": "manuscripts/MSC-RVI-P02/arc-study-plan/main.tex",
       "transfer": {
@@ -999,7 +999,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-rvi",
+      "submodule_path": "manuscripts/msc-rvi",
       "source_snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
       "study_plan_path": "manuscripts/MSC-RVI-P03/arc-study-plan/main.tex",
       "transfer": {
@@ -1048,7 +1048,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-rvi",
+      "submodule_path": "manuscripts/msc-rvi",
       "source_snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
       "study_plan_path": "manuscripts/MSC-RVI-P04/arc-study-plan/main.tex",
       "transfer": {
@@ -1097,7 +1097,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-rvi",
+      "submodule_path": "manuscripts/msc-rvi",
       "source_snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
       "study_plan_path": "manuscripts/MSC-RVI-P05/arc-study-plan/main.tex",
       "transfer": {
@@ -1146,7 +1146,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-rvi",
+      "submodule_path": "manuscripts/msc-rvi",
       "source_snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
       "study_plan_path": "manuscripts/MSC-RVI-P06/arc-study-plan/main.tex",
       "transfer": {
@@ -1195,7 +1195,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-rvi",
+      "submodule_path": "manuscripts/msc-rvi",
       "source_snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
       "study_plan_path": "manuscripts/MSC-RVI-P07/arc-study-plan/main.tex",
       "transfer": {
@@ -1244,7 +1244,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-rvi",
+      "submodule_path": "manuscripts/msc-rvi",
       "source_snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
       "study_plan_path": "manuscripts/MSC-RVI-P08/arc-study-plan/main.tex",
       "transfer": {
@@ -1303,7 +1303,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "DRAFT",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-s4d-tam",
+      "submodule_path": "manuscripts/msc-s4d-tam",
       "source_snapshot_sha": "d8ef40890cc6f92647fbe0889622afc5fcede928",
       "study_plan_path": "manuscripts/MSC-S4D-P01/arc-study-plan/main.tex",
       "transfer": {
@@ -1352,7 +1352,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "IDEA_HOLD",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-s4d-tam",
+      "submodule_path": "manuscripts/msc-s4d-tam",
       "source_snapshot_sha": "d8ef40890cc6f92647fbe0889622afc5fcede928",
       "study_plan_path": "manuscripts/MSC-S4D-P02/main.tex",
       "transfer": {
@@ -1401,7 +1401,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "IDEA_HOLD",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-s4d-tam",
+      "submodule_path": "manuscripts/msc-s4d-tam",
       "source_snapshot_sha": "d8ef40890cc6f92647fbe0889622afc5fcede928",
       "study_plan_path": "manuscripts/MSC-S4D-P03/main.tex",
       "transfer": {

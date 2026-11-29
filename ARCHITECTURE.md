@@ -6,12 +6,13 @@
 ARC (strategia, rejestry, publiczny katalog)
   |-- config/research-lines.json                dziedziny/linie naukowe
   |-- config/public-projects.json         kanoniczne badania i ich SHA
-  |-- config/legacy-papers.json           artykuły i jeden właściciel
+  |-- config/manuscript-owners.json       artykuły i jeden właściciel
   |-- config/legacy-dependencies.json     aparatura, dane, app/lib
   |-- docs/projects.md                tylko publicznie zatwierdzone wpisy
-  +-- [opcjonalne git submodules]     źródła projektów, nie kopie
-          |-- msc-*                  nauka i strony badań
-          +-- starsze repo           migracja kontrolowana
+  |-- PROJECT_STATE.yaml              zbiorczy stan programu (generowany)
+  |-- manuscripts/MSC-*              lokalne artykuły
+  |-- manuscripts/msc-*              submoduły źródeł naukowych
+  +-- software/app-* i lib-*         submoduły oprogramowania
 ```
 
 **Niezmiennik:** jedna pozycja artykułu -> jeden `owner_project_id` -> jedno kanoniczne repozytorium. Wieloprogramowe powiązania to tagi i `related`, nie duplikaty.

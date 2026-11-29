@@ -1,12 +1,27 @@
-[submodule "projects/msc-hri-safety"]
-	path = projects/msc-hri-safety
+[submodule "manuscripts/msc-hri-safety"]
+	path = manuscripts/msc-hri-safety
 	url = https://github.com/MatPomGit/msc-hri-safety.git
-[submodule "projects/msc-rgbt"]
-	path = projects/msc-rgbt
+[submodule "manuscripts/msc-rgbt"]
+	path = manuscripts/msc-rgbt
 	url = https://github.com/MatPomGit/msc-rgbt.git
-[submodule "projects/msc-rvi"]
-	path = projects/msc-rvi
+[submodule "manuscripts/msc-rvi"]
+	path = manuscripts/msc-rvi
 	url = https://github.com/MatPomGit/msc-rvi.git
-[submodule "projects/msc-s4d-tam"]
-	path = projects/msc-s4d-tam
+[submodule "manuscripts/msc-s4d-tam"]
+	path = manuscripts/msc-s4d-tam
 	url = https://github.com/MatPomGit/msc-s4d-tam.git
+[submodule "software/lib-ros"]
+	path = software/lib-ros
+	url = https://github.com/MatPomGit/lib-ros.git
+[submodule "software/app-ros-sim"]
+	path = software/app-ros-sim
+	url = https://github.com/MatPomGit/app-ros-sim.git
+[submodule "software/app-ros-monitor"]
+	path = software/app-ros-monitor
+	url = https://github.com/MatPomGit/app-ros-monitor.git
+[submodule "software/lib-prct"]
+	path = software/lib-prct
+	url = https://github.com/MatPomGit/lib-prct.git
+[submodule "software/app-robo-perception"]
+	path = software/app-robo-perception
+	url = https://github.com/MatPomGit/app-robo-perception.git
