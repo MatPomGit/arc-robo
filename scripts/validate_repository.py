@@ -24,7 +24,7 @@ REQUIRED = (
     "program.json", "config/research-lines.json", "docs/research-lines.md",
     "config/public-projects.json", "config/legacy-papers.json",
     "config/legacy-dependencies.json", "docs/registry.md",
-    "equipment/README.md", "software/README.md",
+    "docs/equipment.md", "software/README.md",
     "docs/index.md", "docs/projects.md", "docs/scientific-scope.md",
     "docs/publication-policy.md", "docs/data-policy.md", "docs/governance.md",
     "docs/submodules.md", "docs/pages.md", "docs/decisions.md",
