@@ -129,12 +129,12 @@
       }
     },
     {
-      "id": "lib-prct",
+      "id": "lib-vis",
       "kind": "library",
-      "repository": "MatPomGit/lib-prct",
-      "url": "https://github.com/MatPomGit/lib-prct",
+      "repository": "MatPomGit/lib-vis",
+      "url": "https://github.com/MatPomGit/lib-vis",
       "default_branch": "main",
-      "snapshot_sha": "8a4a8eea5b6c90bfebed38fcaeaf2bc4a2c91494",
+      "snapshot_sha": "30e2273f36b7e0f0be439af742d45fc54a7bc4a4",
       "declared_version": "0.2.0",
       "license_spdx": "Apache-2.0",
       "visibility": "public",
@@ -151,23 +151,23 @@
       ],
       "declared_consumer_evidence": {
         "repository": "MatPomGit/app-robo-perception",
-        "commit": "f2c4afdf19d9a03095804c206a3c56afe9aa4672",
+        "commit": "3e6165d1f0ae86f3e67961398c9c899129f59e65",
         "path": "config/perception-dependencies.json"
       },
-      "submodule_path": "software/lib-prct",
+      "submodule_path": "software/lib-vis",
       "source_state": {
         "path": "PROJECT_STATE.yaml",
-        "commit": "8a4a8eea5b6c90bfebed38fcaeaf2bc4a2c91494",
+        "commit": "30e2273f36b7e0f0be439af742d45fc54a7bc4a4",
         "updated": "2026-11-29",
         "source_version": "0.2.0",
         "lifecycle": "development",
         "evidence_status": "not_run",
         "device_validation_status": "not_applicable",
         "release_status": "not_released",
-        "next_action": "validate_reference_frame_api",
+        "next_action": "verify_migrated_api_and_consumer_integration",
         "blockers": [
-          "run_local_tests",
-          "verify_third_party_rights_and_release_approval"
+          "verify_third_party_rights_and_release_approval",
+          "real_environment_e2e_not_run"
         ]
       }
     },
@@ -177,7 +177,7 @@
       "repository": "MatPomGit/app-robo-perception",
       "url": "https://github.com/MatPomGit/app-robo-perception",
       "default_branch": "main",
-      "snapshot_sha": "f2c4afdf19d9a03095804c206a3c56afe9aa4672",
+      "snapshot_sha": "3e6165d1f0ae86f3e67961398c9c899129f59e65",
       "declared_version": "0.3.0",
       "license_spdx": "Apache-2.0",
       "visibility": "public",
@@ -193,7 +193,7 @@
       "submodule_path": "software/app-robo-perception",
       "source_state": {
         "path": "PROJECT_STATE.yaml",
-        "commit": "f2c4afdf19d9a03095804c206a3c56afe9aa4672",
+        "commit": "3e6165d1f0ae86f3e67961398c9c899129f59e65",
         "updated": "2026-11-29",
         "source_version": "0.3.0",
         "lifecycle": "development",
