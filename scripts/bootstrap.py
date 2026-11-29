@@ -1,6 +1,7 @@
 """Convenience entrypoint: pinned submodule checkout or read-only live audit."""
 from __future__ import annotations
 import argparse
+import json
 import os
 import subprocess
 import sys
@@ -12,6 +13,7 @@ def main(argv:list[str]|None=None) -> int:
     p.add_argument("--root",type=Path,default=Path(__file__).resolve().parents[1])
     p.add_argument("--mode",choices=("reproduce","audit-live"),required=True)
     p.add_argument("--require-current",action="store_true")
+    p.add_argument("--include-private",action="store_true",help="Fetch private submodules using separately configured credentials")
     a=p.parse_args(argv)
     root=a.root.resolve()
     if a.mode=="audit-live":
@@ -26,10 +28,27 @@ def main(argv:list[str]|None=None) -> int:
     if not (root/".git").exists():
         print("BLOCKED: requires an actual Git checkout for submodules")
         return 2
+    try:
+        from validate_repository import validate
+    except ImportError:
+        from scripts.validate_repository import validate
+    if validate(root, "scaffold"):
+        print("BLOCKED: programme registry or gitlink validation failed")
+        return 2
+    projects=json.loads((root/"config/public-projects.json").read_text(encoding="utf-8"))["projects"]
+    selected=[p["submodule_path"] for p in projects if p.get("submodule_path")
+              and (p["visibility"]=="public" or a.include_private)]
+    skipped=sum(bool(p.get("submodule_path")) and p["visibility"]=="private"
+                and not a.include_private for p in projects)
+    if skipped:
+        print(f"PRIVATE_SKIPPED: {skipped}; use --include-private with authorized credentials")
+    if not selected:
+        print("NO_SELECTED_SUBMODULES: no checkout requested")
+        return 0
     env=os.environ.copy()
     env["GIT_TERMINAL_PROMPT"]="0"
     try:
-        r=subprocess.run(["git","-C",str(root),"submodule","update","--init","--recursive"],
+        r=subprocess.run(["git","-C",str(root),"submodule","update","--init","--checkout","--",*selected],
             env=env,check=False,timeout=120)
     except (FileNotFoundError,OSError,subprocess.TimeoutExpired):
         print("UNAVAILABLE: git or credentials inaccessible")

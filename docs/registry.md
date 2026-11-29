@@ -8,3 +8,5 @@
 **Publiczne strony** powstają wyłącznie z projektów `public_listing=true`, `visibility=public` i potwierdzoną witryną HTTPS. Repo prywatne nie powinny być indeksowane publicznie bez wyraźnej decyzji.
 
 - `config/legacy-dependencies.json` zawiera również `program_tools`: publiczne, opcjonalne komponenty programu z przypiętym `snapshot_sha`, rolą, liniami badawczymi i stanem licencji. Relacja `candidate` nie oznacza zależności wykonawczej. Faktyczne zależności konkretnych projektów pozostają w grupie `tools` i wymagają dowodów integracji. `declared_consumers` odzwierciedla deklarację repozytorium źródłowego, nie wynik testu zgodności.
+
+Rejestr `config/public-projects.json` może zawierać prywatny projekt, jeżeli właściciel wyraził zgodę na ujawnienie jego nazwy, adresu i migawki. `public_listing=false` i `pages_url=null` wykluczają go z publicznego katalogu; sam gitlink nie nadaje uprawnień do źródeł. Szczegóły: [submoduły](submodules.md).

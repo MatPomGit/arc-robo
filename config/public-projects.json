@@ -1,4 +1,21 @@
 {
   "schema_version": 1,
-  "projects": []
+  "projects": [
+    {
+      "id": "arc-hri-safety",
+      "title": "ARC HRI Safety",
+      "repository": "MatPomGit/arc-hri-safety",
+      "url": "https://github.com/MatPomGit/arc-hri-safety",
+      "role": "primary",
+      "primary_program": "arc-robo",
+      "line": "hri-safety",
+      "status": "active",
+      "visibility": "private",
+      "public_listing": false,
+      "default_branch": "main",
+      "snapshot_sha": "7eec03e32ca642fbc146fb3c8f286aa63e77f8f9",
+      "pages_url": null,
+      "submodule_path": "projects/arc-hri-safety"
+    }
+  ]
 }
