@@ -6,6 +6,7 @@ The checks are structural; they do not constitute scientific approval.
 import pathlib
 import re
 import unittest
+from test_project_ownership import plan_path
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 MANUSCRIPTS = ROOT / "manuscripts"
@@ -21,7 +22,10 @@ class ResearchDesignTests(unittest.TestCase):
     def test_every_new_draft_has_three_distinct_hypotheses(self):
         for ident in IDS:
             with self.subTest(ident=ident):
-                tex = (MANUSCRIPTS / ident / "main.tex").read_text(encoding="utf-8")
+                path = plan_path(ident)
+                if path is None:
+                    continue
+                tex = path.read_text(encoding="utf-8")
                 labels = re.findall(r"\\paragraph\{(H[1-3])\.\}", tex)
                 self.assertEqual(labels, ["H1", "H2", "H3"])
                 self.assertIn("Version 0.3.0", tex)
@@ -29,7 +33,10 @@ class ResearchDesignTests(unittest.TestCase):
     def test_every_new_draft_defines_four_study_stages(self):
         for ident in IDS:
             with self.subTest(ident=ident):
-                tex = (MANUSCRIPTS / ident / "main.tex").read_text(encoding="utf-8")
+                path = plan_path(ident)
+                if path is None:
+                    continue
+                tex = path.read_text(encoding="utf-8")
                 labels = re.findall(r"\\subsection\{([A-D])\. [^\}]+\}", tex)
                 self.assertEqual(labels, ["A", "B", "C", "D"])
                 self.assertIn(r"\section{Detailed scientific scope and novelty boundary}", tex)
@@ -41,7 +48,10 @@ class ResearchDesignTests(unittest.TestCase):
     def test_latex_braces_balanced(self):
         for ident in IDS:
             with self.subTest(ident=ident):
-                content = (MANUSCRIPTS / ident / "main.tex").read_text(encoding="utf-8")
+                path = plan_path(ident)
+                if path is None:
+                    continue
+                content = path.read_text(encoding="utf-8")
                 depth = 0
                 for i, char in enumerate(content):
                     if i and content[i - 1] == "\\":
@@ -61,7 +71,10 @@ class ResearchDesignTests(unittest.TestCase):
         ]
         for ident in originals:
             with self.subTest(ident=ident):
-                local = (MANUSCRIPTS / ident / "main.tex")
+                self.assertFalse((MANUSCRIPTS / ident / "main.tex").exists())
+                local = plan_path(ident)
+                if local is None:
+                    continue
                 self.assertTrue(local.is_file())
                 text = local.read_text(encoding="utf-8")
                 self.assertIn("Prospektywny szkic", text)
@@ -75,7 +88,7 @@ class ResearchDesignTests(unittest.TestCase):
             "MSC-S4D-P01",
         }
         tex = {p.parent.name for p in MANUSCRIPTS.glob("*/main.tex")}
-        self.assertEqual(tex, set(IDS) | {"MSC-ZAH-P05"} | set(originals))
+        self.assertEqual(tex, {"MSC-AFFECT-P07", "MSC-RVI-P09", "MSC-ZAH-P05"})
         # MSC-ZAH-P05 is a separate early concept and is not part of the 14\n        # historical four-stage designs covered by IDS.
 
 

@@ -2,6 +2,7 @@
 import pathlib
 import re
 import unittest
+from test_project_ownership import plan_path
 BASE = pathlib.Path(__file__).resolve().parents[1] / "manuscripts"
 IDS = ("MSC-AFFECT-P07", "MSC-HRI-P09", "MSC-HRI-P10",
        *(f"MSC-RGBT-P{i:02d}" for i in range(1,9)), "MSC-RVI-P09",
@@ -10,7 +11,10 @@ class NoveltyCoverageTests(unittest.TestCase):
     def test_each_plan_has_evidence_based_comparison(self):
         for ident in IDS:
             with self.subTest(ident=ident):
-                doc = (BASE/ident/"main.tex").read_text(encoding="utf-8")
+                path = plan_path(ident)
+                if path is None:
+                    continue
+                doc = path.read_text(encoding="utf-8")
                 self.assertIn("Version 0.3.0",doc)
                 for needle in (r"\section{Related research and novelty assessment}",
                                r"\section{Primary estimand and prospective decision rules}",

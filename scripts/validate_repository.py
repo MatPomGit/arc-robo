@@ -243,6 +243,16 @@ def validate(root: Path, phase: str = "scaffold") -> list[str]:
     if len(set(subpaths)) != len(subpaths):
         issues.append("Duplicate submodule path")
     if subpaths and (root / ".git").exists():
+        # Reject unregistered gitlinks anywhere in the committed tree.
+        try:
+            inventory = subprocess.run(["git", "-C", str(root), "ls-tree", "-r", "HEAD"],
+                capture_output=True, text=True, timeout=10, check=False)
+            actual_links = {line.split("\t", 1)[1] for line in inventory.stdout.splitlines()
+                            if line.startswith("160000 commit ") and "\t" in line}
+            if inventory.returncode != 0 or actual_links != set(subpaths):
+                issues.append("Committed gitlink inventory disagrees with registry")
+        except (OSError, subprocess.TimeoutExpired):
+            issues.append("Committed gitlink inventory unavailable")
         # Validate the *committed* gitlinks against registry snapshots (read-only).
         for p in registered_projects:
             if not isinstance(p, dict) or not p.get("submodule_path"):

@@ -1,6 +1,6 @@
 # Submoduły, historia i aktualność
 
-ARC Robo zawiera opcjonalny prywatny submoduł `projects/arc-hri-safety`. Publiczne repozytorium przechowuje tylko adres i gitlink, a dostęp do kodu pozostaje kontrolowany przez GitHub. Nazwa repozytorium i SHA są publiczne; jego treść nie jest kopiowana.
+ARC Robo integruje publiczne projekty `msc-rgbt`, `msc-rvi` i `msc-s4d-tam` oraz opcjonalny prywatny submoduł `projects/msc-hri-safety`. Publiczne repozytorium przechowuje tylko adres i gitlink, a dostęp do kodu pozostaje kontrolowany przez GitHub. Nazwa repozytorium i SHA są publiczne; jego treść nie jest kopiowana.
 
 Zwykły klon nie wymaga prywatnego dostępu:
 
@@ -15,10 +15,10 @@ Uwierzytelniony współpracownik może pobrać przypięty stan:
 ```bash
 python scripts/bootstrap.py --mode reproduce --include-private
 # albo
-git submodule update --init --checkout -- projects/arc-hri-safety
+git submodule update --init --checkout -- projects/msc-hri-safety
 ```
 
-Użyj wcześniej skonfigurowanego uwierzytelnienia GitHub z prawem odczytu HRI. Nie wpisuj tokenów do URL. Publiczne CI nie inicjalizuje submodułów, a bootstrap domyślnie pomija prywatne projekty. Zwykłe `git clone --recurse-submodules` będzie próbowało pobrać również prywatne repozytorium i może zakończyć się błędem bez dostępu.
+Użyj wcześniej skonfigurowanego uwierzytelnienia GitHub z prawem odczytu HRI. Nie wpisuj tokenów do URL. Publiczne CI nie inicjalizuje submodułów. Bootstrap domyślnie pobiera trzy przypięte publiczne projekty i pomija prywatny HRI. Zwykłe `git clone --recurse-submodules` będzie próbowało pobrać również prywatne repozytorium i może zakończyć się błędem bez dostępu.
 
 Rejestr `config/public-projects.json` zawiera `submodule_path` i dokładny `snapshot_sha` zgodny z gitlinkiem. Aktualizacja migawki wymaga osobnego commitu obu wartości. Historyczne SHA źródeł poszczególnych manuskryptów pozostają w manifeście i nie są automatycznie nadpisywane. Nie używaj `submodule update --remote` w katalogu eksperymentu.
 
@@ -26,6 +26,6 @@ Rejestr `config/public-projects.json` zawiera `submodule_path` i dokładny `snap
 
 Prywatny submoduł nie jest publikowany w katalogu Pages. Danych, wygenerowanych plików ani kodu z niego nie należy kopiować do publicznego repozytorium.
 
-## Zmiana nazw repozytoriów
+## Własność manuskryptów
 
-[Rejestr planowanej migracji nazw](../config/repository-renames.json) rozróżnia bieżące i docelowe nazwy. Do potwierdzenia zmiany nazwy na GitHub obowiązują dotychczasowe adresy i ścieżka submodułu. Po zmianie zweryfikować tożsamość repozytorium i dostępność przypiętych commitów. Zmienić adresy bieżących powiązań oraz ścieżkę HRI atomowo, nie zmieniając historycznych SHA w manifeście źródeł.
+`config/manuscript-owners.json` przypisuje 32 pozycje: 29 do submodułów, 3 do ARC. Każdy zewnętrzny manuskrypt ma ścieżkę `manuscripts/MSC-*/main.tex`; pierwotny plan może znajdować się w `arc-study-plan/`. Rejestr zawiera pokwitowania transferu 232 plików według Git blob SHA. Nie kopiuj treści prywatnych do publicznego ARC. Historyczne źródła zachowują dokładne SHA; ścieżka lokalnego planu jest aktualizowana oddzielnie. Nazwa `msc-s4d-tam` jest aktualna, a `msc-s4d` pozostaje niepotwierdzonym celem zmiany nazwy.

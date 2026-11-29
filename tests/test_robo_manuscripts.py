@@ -2,6 +2,7 @@
 import pathlib
 import re
 import unittest
+from test_project_ownership import plan_path
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
 FOLDER = ROOT / "manuscripts"
@@ -20,15 +21,17 @@ TEX_EXTERNAL = {
 }
 
 class RoboManuscriptCatalogTest(unittest.TestCase):
-    def test_32_distinct_manuscript_directories(self):
+    def test_three_local_manuscript_directories(self):
         got = {p.name for p in FOLDER.iterdir() if p.is_dir() and p.name.startswith("MSC-")}
-        self.assertEqual(got, TEX_NEW | TEX_EXTERNAL)
-        self.assertEqual(len(got), 32)
+        self.assertEqual(got, {"MSC-AFFECT-P07", "MSC-RVI-P09", "MSC-ZAH-P05"})
 
     def test_each_has_descriptive_readme(self):
         for ident in TEX_NEW | TEX_EXTERNAL:
             with self.subTest(ident=ident):
-                doc = (FOLDER / ident / "README.md").read_text(encoding="utf-8")
+                plan = plan_path(ident)
+                if plan is None:
+                    continue
+                doc = (plan.parent / "README.md").read_text(encoding="utf-8")
                 self.assertIn(ident, doc)
                 self.assertGreater(len(doc), 240)
 
@@ -36,7 +39,9 @@ class RoboManuscriptCatalogTest(unittest.TestCase):
         titles = []
         for ident in sorted(TEX_NEW):
             with self.subTest(ident=ident):
-                path = FOLDER / ident / "main.tex"
+                path = plan_path(ident)
+                if path is None:
+                    continue
                 self.assertTrue(path.is_file())
                 text = path.read_text(encoding="utf-8")
                 for fragment in (
@@ -53,12 +58,15 @@ class RoboManuscriptCatalogTest(unittest.TestCase):
     def test_existing_tex_remains_canonical_in_source_repositories(self):
         for ident in TEX_EXTERNAL:
             with self.subTest(ident=ident):
-                self.assertTrue((FOLDER / ident / "main.tex").is_file())
-                local_plan = (FOLDER / ident / "main.tex").read_text(encoding="utf-8")
+                self.assertFalse((FOLDER / ident / "main.tex").exists())
+                plan = plan_path(ident)
+                if plan is None:
+                    continue
+                local_plan = plan.read_text(encoding="utf-8")
                 self.assertIn("Prospektywny szkic", local_plan)
                 self.assertIn("Kanoniczny manuskrypt/protokół pozostaje", local_plan)
                 self.assertNotIn("github.com/MatPomGit/arc-hri-safety", local_plan)
-                self.assertTrue((FOLDER / ident / "study.md").is_file())
+                self.assertTrue((plan.parent / "study.md").is_file())
                 doc = (FOLDER / ident / "README.md").read_text(encoding="utf-8")
                 self.assertIn("https://github.com/MatPomGit/", doc)
                 self.assertIn(".tex", doc)
