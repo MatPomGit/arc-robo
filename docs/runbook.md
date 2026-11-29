@@ -1,10 +1,10 @@
 # Runbook ARC Robo
 
 ## Przygotowanie
-Sprawdź `git rev-parse HEAD`, `git status --short`, [instrukcje projektowe](../../AGENTS.md), uprawnienia i aktywne obliczenia. Pracuj w izolacji; nie pobieraj prywatnych submodułów bez zgody.
+Sprawdź `git rev-parse HEAD`, `git status --short`, [instrukcje projektowe](../AGENTS.md), uprawnienia i aktywne obliczenia. Pracuj w izolacji; nie pobieraj prywatnych submodułów bez zgody.
 
 ## Walidacja i odtwarzanie
-Zależności i wersje narzędzi zgodnie z [CI](../../.github/workflows/validate-manuscripts.yml).
+Zależności i wersje narzędzi zgodnie z [CI](../.github/workflows/validate-manuscripts.yml).
 
 ```bash
 python3 scripts/validate_repository.py --phase scaffold
@@ -21,3 +21,5 @@ Przy błędzie zapisz SHA, wersje narzędzi, pierwszy błąd i polecenie; usuń 
 ## Panel lokalny
 
 Po pobraniu submodułów: `python scripts/integration_panel.py`. Wymaga systemowego Tkinter. Uruchamia wyłącznie test offline, pokazuje odsetek poprawnych próbek RGB i głębi oraz liczbę par; raport JSON zapisuje tylko do nowego pliku. Limit wykonania 60 s. Natywny Gazebo pozostaje osobnym trybem CLI w izolowanym środowisku. Brak automatycznej instalacji lub uruchamiania ROS 2.
+
+Rzeczywista aparatura: [kontrakt](equipment.md) i repozytorium Devices, wyłącznie w uprawnionym środowisku. Przed podłączeniem zweryfikuj dostępność i kalibrację; nie wykonuj automatycznego sterowania.

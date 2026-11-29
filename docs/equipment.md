@@ -1,3 +1,3 @@
 # Kontrakty aparatury
 
-Źródło prawdy: prywatny Research Autopilot `catalog/equipment/`, `docs/equipment/`, `scripts/equipment_probes/`. Przechowuj jedynie `equipment_id`, źródłowy kontrakt, konfigurację badania i informację o zweryfikowanej metodzie. Nie przenoś numerów seryjnych ani całych kart do ARC. Osobny rejestr komputerów i sieci: `homeserver-infra/docs/infrastructure/network/`.
+Kanoniczne źródło: repozytorium [Devices](https://github.com/MatPomGit/devices), w szczególności `inventory.yaml`, `devices/<model>/device.yaml`, `catalog/equipment/`, `docs/equipment/` i `scripts/equipment_probes/`. Przy rzeczywistej aparaturze wskazuj identyfikator urządzenia, zatwierdzony kontrakt i przypięty SHA oraz weryfikuj kalibrację i kompatybilność na stanowisku. Nie kopiuj prywatnego katalogu, numerów seryjnych, adresów sieciowych ani wyników sond. Publiczne CI działa offline na danych syntetycznych; brak dostępu lub fizycznej walidacji oznacza NOT_RUN/UNAVAILABLE.
