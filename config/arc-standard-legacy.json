@@ -56,10 +56,6 @@
     ],
     "manuscripts/MSC-RVI-P08": [
       "references.bib"
-    ],
-    "manuscripts/MSC-S4D-P01": [
-      "references.bib",
-      "study.yaml"
     ]
   }
 }
