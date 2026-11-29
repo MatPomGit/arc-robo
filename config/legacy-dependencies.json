@@ -25,7 +25,26 @@
       "relation": "candidate",
       "declared_consumers": [
         "app-ros-monitor"
-      ]
+      ],
+      "submodule_path": "software/lib-ros",
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "083923ea45c9f7b72b47acb7499ebae8be555c69",
+        "updated": "2026-11-28",
+        "source_version": "0.2.0",
+        "lifecycle": "development",
+        "evidence_status": "not_run",
+        "device_validation_status": "not_applicable",
+        "release_status": "not_released",
+        "next_action": "verify_release_gates_and_preserve_monitor_consumer_regression",
+        "blockers": [
+          "verify_third_party_rights_before_distribution",
+          "real_environment_e2e_not_run",
+          "new_sha_ci_pending",
+          "dependency_license_audit_pending",
+          "publisher_approval_pending"
+        ]
+      }
     },
     {
       "id": "app-ros-sim",
@@ -45,7 +64,26 @@
       ],
       "role": "Środowisko testów symulacyjnych ROS 2 Jazzy i Gazebo Harmonic; nie zastępuje walidacji fizycznej.",
       "relation": "candidate",
-      "declared_consumers": []
+      "declared_consumers": [],
+      "submodule_path": "software/app-ros-sim",
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "d4f07fbca218393ce2103485cec2a37700c8be9b",
+        "updated": "2026-11-28",
+        "source_version": "1.0.0-rc.1",
+        "lifecycle": "development",
+        "evidence_status": "not_run",
+        "device_validation_status": "not_applicable",
+        "release_status": "not_released",
+        "next_action": "accept_candidate_after_exact_sha_ci_and_independent_review",
+        "blockers": [
+          "candidate_exact_sha_ci_and_artifact_verification_pending",
+          "independent_review_and_release_provenance_pending",
+          "dependency_cve_license_audit_and_security_contact_pending",
+          "manual_browser_and_podman_acceptance_pending",
+          "verify_third_party_rights_and_release_approval"
+        ]
+      }
     },
     {
       "id": "app-ros-monitor",
@@ -66,7 +104,29 @@
       ],
       "role": "Monitorowanie i diagnostyka telemetrii ROS 2; obowiązuje klasyfikacja danych projektu.",
       "relation": "candidate",
-      "declared_consumers": []
+      "declared_consumers": [],
+      "submodule_path": "software/app-ros-monitor",
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "288f5ed82def9ad2fa9bc3ea6467d2ecc441ced3",
+        "updated": "2026-11-28",
+        "source_version": "0.2.0-rc.1",
+        "lifecycle": "development",
+        "evidence_status": "not_run",
+        "device_validation_status": "not_applicable",
+        "release_status": "not_released",
+        "next_action": "verify_external_ros_sim_consumer_and_extend_stability_benchmark",
+        "blockers": [
+          "exact_sha_tests_pending",
+          "external_ros_sim_ci_pending",
+          "extended_stability_and_benchmark_pending",
+          "independent_review_pending",
+          "verify_licensed_lib_ros_dependency_revision",
+          "dependency_and_privacy_audit_pending",
+          "publisher_approval_pending",
+          "verify_third_party_rights_and_release_approval"
+        ]
+      }
     },
     {
       "id": "lib-prct",
@@ -93,6 +153,22 @@
         "repository": "MatPomGit/app-robo-perception",
         "commit": "f2c4afdf19d9a03095804c206a3c56afe9aa4672",
         "path": "config/perception-dependencies.json"
+      },
+      "submodule_path": "software/lib-prct",
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "8a4a8eea5b6c90bfebed38fcaeaf2bc4a2c91494",
+        "updated": "2026-11-29",
+        "source_version": "0.2.0",
+        "lifecycle": "development",
+        "evidence_status": "not_run",
+        "device_validation_status": "not_applicable",
+        "release_status": "not_released",
+        "next_action": "validate_reference_frame_api",
+        "blockers": [
+          "run_local_tests",
+          "verify_third_party_rights_and_release_approval"
+        ]
       }
     },
     {
@@ -113,7 +189,23 @@
       ],
       "role": "Lokalna analiza ramek, raport jakości, parowanie w CLI i opcjonalne okno Tk do wyboru pliku oraz eksportu; ROS 2 planowany.",
       "relation": "candidate",
-      "declared_consumers": []
+      "declared_consumers": [],
+      "submodule_path": "software/app-robo-perception",
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "f2c4afdf19d9a03095804c206a3c56afe9aa4672",
+        "updated": "2026-11-29",
+        "source_version": "0.3.0",
+        "lifecycle": "development",
+        "evidence_status": "not_run",
+        "device_validation_status": "not_applicable",
+        "release_status": "not_released",
+        "next_action": "validate_desktop_gui_and_offline_replay",
+        "blockers": [
+          "run_local_tests",
+          "verify_third_party_rights_and_release_approval"
+        ]
+      }
     }
   ],
   "program_tools_snapshot_date": "2026-11-29",

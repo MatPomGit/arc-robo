@@ -1,6 +1,6 @@
 # Obowiązujące zasady agentów dla programu ARC
 
-Czytaj po kolei: `program.json`, `PROJECT_STATE.yaml`, `RESEARCH.md`, `ARCHITECTURE.md`, `config/public-projects.json`, `config/legacy-papers.json`, `config/legacy-dependencies.json`, `docs/governance.md`.
+Czytaj po kolei: `program.json`, `PROJECT_STATE.yaml`, `RESEARCH.md`, `ARCHITECTURE.md`, `config/public-projects.json`, `config/manuscript-owners.json`, `config/legacy-papers.json`, `config/legacy-dependencies.json`, `docs/governance.md`.
 
 1. To repozytorium **indeksuje** badania; może przechowywać oznaczone, prospektywne szkice planów naukowych w `manuscripts/`, lecz nie kopiuje źródłowych manuskryptów, wyników pomiarów, kodu `app-*` ani `lib-*`. Kanoniczny właściciel protokołu pozostaje w repozytorium źródłowym.
 2. Każdy manuskrypt ma jedno repozytorium kanoniczne i jedno `project_id`; odnośniki między programami są `related`, nie drugą kopią.
@@ -24,5 +24,7 @@ Każda publikacja, szkic manuskryptu i pozycja portfolio przygotowywana w ramach
 
 Stosuj [standard ARC](docs/arc-standard.md) i sprawdzaj `python scripts/validate_arc_standard.py --report` oraz `python scripts/validate_documentation.py`. Własne nowe prace muszą spełniać wspólny kontrakt; zastane braki usuwać bez wymyślania dowodów.
 
+Przy zmianie przypiętego SHA lub statusu zaktualizuj właściwy rejestr, następnie wygeneruj `PROJECT_STATE.yaml` przez `python scripts/update_programme_state.py`. Nie podnoś gotowości na podstawie samego commitu. Nie ujawniaj prywatnych danych źródłowych w publicznym stanie.
+
 ## KISS / DRY / YAGNI
-Twórz wyłącznie potrzebne katalogi. Metody i wyniki przy właściwym manuskrypcie; konfiguracja w `config/`, schematy w `schemas/`, dokumentacja w `docs/`, skrypty w `scripts/`, testy i syntetyczne przykłady w `tests/`. Źródła strony: `site/`; wynik: `build/site/`. Nie duplikuj metadanych, aparatury ani oprogramowania. Zachowuj kanoniczne repozytoria i istniejące gitlinki `projects/`.
+Twórz wyłącznie potrzebne katalogi. Metody i wyniki przy właściwym manuskrypcie; konfiguracja w `config/`, schematy w `schemas/`, dokumentacja w `docs/`, skrypty w `scripts/`, testy i syntetyczne przykłady w `tests/`. Źródła strony: `site/`; wynik: `build/site/`. Nie duplikuj metadanych. Zachowuj przypięte submoduły w `manuscripts/` i `software/`; katalogi te pełnią funkcję kanonicznych referencji.

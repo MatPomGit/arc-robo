@@ -4,4 +4,4 @@ Ten portal przedstawia jawnie zatwierdzone projekty i publikacje programu ARC. N
 
 [Publiczny katalog projektów](projects.md) · [Zakres programu](scientific-scope.md) · [Zasady publikacji](publication-policy.md) · [Otwarte dane i ochrona uczestników](data-policy.md)
 
-[Kontrakty aparatury](equipment.md) · [Zależności oprogramowania](software.md)
+[Kontrakty aparatury](equipment.md) · [Komponenty programu](../software/README.md)

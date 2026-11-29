@@ -15,7 +15,7 @@
       "default_branch": "main",
       "snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
       "pages_url": null,
-      "submodule_path": "projects/msc-hri-safety"
+      "submodule_path": "manuscripts/msc-hri-safety"
     },
     {
       "id": "msc-rgbt",
@@ -31,7 +31,15 @@
       "default_branch": "main",
       "snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
       "pages_url": null,
-      "submodule_path": "projects/msc-rgbt"
+      "submodule_path": "manuscripts/msc-rgbt",
+      "source_state": {
+        "commit": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+        "updated": "2026-10-29",
+        "research_phase": "software_reference_and_synthetic_validation",
+        "next_action": "A01_PROTOCOL",
+        "evidence_status": "synthetic_validation_only",
+        "source_path": "PROJECT_STATE.yaml"
+      }
     },
     {
       "id": "msc-rvi",
@@ -47,7 +55,15 @@
       "default_branch": "main",
       "snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
       "pages_url": null,
-      "submodule_path": "projects/msc-rvi"
+      "submodule_path": "manuscripts/msc-rvi",
+      "source_state": {
+        "commit": "4af30ca459c354359f31df51651abb08468e53cc",
+        "updated": "2026-11-02",
+        "research_phase": "exploratory_p01_p02_factorial_simulation",
+        "next_action": null,
+        "evidence_status": "exploratory_simulation_only",
+        "source_path": "PROJECT_STATE.yaml"
+      }
     },
     {
       "id": "msc-s4d-tam",
@@ -63,7 +79,15 @@
       "default_branch": "main",
       "snapshot_sha": "d8ef40890cc6f92647fbe0889622afc5fcede928",
       "pages_url": null,
-      "submodule_path": "projects/msc-s4d-tam"
+      "submodule_path": "manuscripts/msc-s4d-tam",
+      "source_state": {
+        "commit": "d8ef40890cc6f92647fbe0889622afc5fcede928",
+        "updated": "2026-10-01",
+        "research_phase": "benchmark_and_evidence_readiness",
+        "next_action": "freeze-datasets",
+        "evidence_status": "confirmatory_h1_h7_blocked_by_confirmatory_freeze",
+        "source_path": "PROJECT_STATE.yaml"
+      }
     }
   ]
 }

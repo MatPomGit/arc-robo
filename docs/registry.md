@@ -12,3 +12,5 @@
 Rejestr `config/public-projects.json` może zawierać prywatny projekt, jeżeli właściciel wyraził zgodę na ujawnienie jego nazwy, adresu i migawki. `public_listing=false` i `pages_url=null` wykluczają go z publicznego katalogu; sam gitlink nie nadaje uprawnień do źródeł. Szczegóły: [submoduły](submodules.md).
 
 Planowane komponenty oprogramowania są zapisywane osobno jako `planned_components`. Nie mają potwierdzonego SHA i nie są aktywnymi zależnościami. Zmiany nazw repozytoriów naukowych opisuje [rejestr migracji](../config/repository-renames.json); bieżące identyfikatory nie są zmieniane przed potwierdzeniem na GitHub.
+
+`config/manuscript-owners.json` jest bieżącym rejestrem 32 artykułów. `PROJECT_STATE.yaml` jest deterministycznym widokiem rejestrów, nie niezależnym źródłem decyzji. `source_state` komponentu oprogramowania odnosi się do jego `PROJECT_STATE.yaml` w dokładnym przypiętym commicie; stan publikacji i dowodów nie wynika z samej obecności gitlinku. Audyt aktualności obejmuje projekty MSC, app i lib.

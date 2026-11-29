@@ -36,6 +36,7 @@ def main(argv:list[str]|None=None) -> int:
         print("BLOCKED: programme registry or gitlink validation failed")
         return 2
     projects=json.loads((root/"config/public-projects.json").read_text(encoding="utf-8"))["projects"]
+    projects += json.loads((root/"config/legacy-dependencies.json").read_text(encoding="utf-8")).get("program_tools", [])
     selected=[p["submodule_path"] for p in projects if p.get("submodule_path")
               and (p["visibility"]=="public" or a.include_private)]
     skipped=sum(bool(p.get("submodule_path")) and p["visibility"]=="private"

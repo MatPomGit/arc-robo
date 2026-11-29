@@ -24,7 +24,7 @@ REQUIRED = (
     "program.json", "config/research-lines.json", "docs/research-lines.md",
     "config/public-projects.json", "config/legacy-papers.json",
     "config/legacy-dependencies.json", "docs/registry.md",
-    "docs/equipment.md", "docs/software.md",
+    "docs/equipment.md", "software/README.md",
     "docs/index.md", "docs/projects.md", "docs/scientific-scope.md",
     "docs/publication-policy.md", "docs/data-policy.md", "docs/governance.md",
     "docs/submodules.md", "docs/pages.md", "docs/decisions.md",
@@ -70,10 +70,7 @@ def load_json(root: Path, relative: str, issues: list[str]):
 
 
 def safe_submodule_path(v: str) -> bool:
-    if not isinstance(v, str) or not v.startswith("projects/"):
-        return False
-    p = Path(v)
-    return v == p.as_posix() and not p.is_absolute() and len(p.parts) >= 2 and all(x not in ("..", ".", "") for x in p.parts)
+    return isinstance(v, str) and re.fullmatch(r"(?:manuscripts/msc-[a-z0-9-]+|software/(?:app|lib)-[a-z0-9-]+)", v) is not None
 
 
 def validate(root: Path, phase: str = "scaffold") -> list[str]:
@@ -155,7 +152,7 @@ def validate(root: Path, phase: str = "scaffold") -> list[str]:
         if not isinstance(branch, str) or not re.fullmatch(r"[A-Za-z0-9._/-]{1,100}", branch) or ".." in branch or branch.startswith("-"):
             issues.append(f"Invalid default branch: {ident}")
         subpath = p.get("submodule_path")
-        if subpath is not None and (not safe_submodule_path(subpath) or sha is None):
+        if subpath is not None and (not safe_submodule_path(subpath) or subpath != "manuscripts/" + str(ident) or sha is None):
             issues.append(f"Invalid submodule path or missing SHA: {ident}")
 
     paper_ids = set()
@@ -204,6 +201,12 @@ def validate(root: Path, phase: str = "scaffold") -> list[str]:
             issues.append(f"Invalid programme tool kind/role: {ident}")
         if not SHA40.fullmatch(str(tool.get("snapshot_sha", ""))):
             issues.append(f"Invalid programme tool snapshot: {ident}")
+        subpath = tool.get("submodule_path")
+        if not safe_submodule_path(subpath) or subpath != "software/" + ident:
+            issues.append(f"Invalid programme tool submodule: {ident}")
+        source_state = tool.get("source_state")
+        if not isinstance(source_state, dict) or source_state.get("commit") != tool.get("snapshot_sha") or source_state.get("source_version") != tool.get("declared_version"):
+            issues.append(f"Programme tool state not pinned to source: {ident}")
         tool_lines = tool.get("research_lines")
         if not isinstance(tool_lines, list) or not tool_lines or any(not isinstance(x, str) or x not in lines for x in tool_lines):
             issues.append(f"Invalid programme tool research lines: {ident}")
@@ -217,7 +220,8 @@ def validate(root: Path, phase: str = "scaffold") -> list[str]:
                 if isinstance(consumer, str) and consumer not in tool_ids:
                     issues.append(f"Unknown declared consumer: {consumer}")
 
-    subpaths = [p.get("submodule_path") for p in registered_projects if isinstance(p, dict) and p.get("submodule_path")]
+    registered_modules = registered_projects + program_tools
+    subpaths = [p.get("submodule_path") for p in registered_modules if isinstance(p, dict) and p.get("submodule_path")]
     if subpaths:
         gmod = root / ".gitmodules"
         if not gmod.is_file():
@@ -234,7 +238,7 @@ def validate(root: Path, phase: str = "scaffold") -> list[str]:
                         issues.append("Invalid or duplicate .gitmodules entry")
                     actual_modules[subpath] = url
                 expected_modules = {p["submodule_path"]: p["url"] + ".git"
-                                    for p in registered_projects if isinstance(p, dict)
+                                    for p in registered_modules if isinstance(p, dict)
                                     and p.get("submodule_path") and isinstance(p.get("url"), str)}
                 if actual_modules != expected_modules:
                     issues.append("Submodule paths/URLs disagree with registry")
@@ -254,7 +258,7 @@ def validate(root: Path, phase: str = "scaffold") -> list[str]:
         except (OSError, subprocess.TimeoutExpired):
             issues.append("Committed gitlink inventory unavailable")
         # Validate the *committed* gitlinks against registry snapshots (read-only).
-        for p in registered_projects:
+        for p in registered_modules:
             if not isinstance(p, dict) or not p.get("submodule_path"):
                 continue
             subpath = p["submodule_path"]

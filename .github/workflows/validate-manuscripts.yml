@@ -29,6 +29,8 @@ jobs:
           python -m venv "$RUNNER_TEMP/arc-v3-schema"
           "$RUNNER_TEMP/arc-v3-schema/bin/python" -m pip install -r config/schema-requirements.txt
           "$RUNNER_TEMP/arc-v3-schema/bin/python" scripts/validate_v3_metadata.py
+      - name: Check generated programme state
+        run: python3 scripts/update_programme_state.py --check
       - name: Run Python unit tests
         run: python3 -m unittest discover -s tests -v
       - name: Audit v2 migration inventory without modifying registries

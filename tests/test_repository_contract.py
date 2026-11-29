@@ -37,9 +37,10 @@ class ARCContractTests(unittest.TestCase):
     def test_hri_private_submodule_is_not_public_or_fetched_by_default(self):
         projects=json.loads((ROOT/"config/public-projects.json").read_text())["projects"]
         hri=next(p for p in projects if p["id"]=="msc-hri-safety")
+        projects += json.loads((ROOT/"config/legacy-dependencies.json").read_text())["program_tools"]
         self.assertEqual(hri["visibility"], "private")
         self.assertFalse(hri["public_listing"])
-        self.assertEqual(hri["submodule_path"], "projects/msc-hri-safety")
+        self.assertEqual(hri["submodule_path"], "manuscripts/msc-hri-safety")
         self.assertIsNone(hri["pages_url"])
         self.assertNotIn(hri["url"], render(ROOT))
         with patch("bootstrap.subprocess.run") as run, patch("validate_repository.validate", return_value=[]):
