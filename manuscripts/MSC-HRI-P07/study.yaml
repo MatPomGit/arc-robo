@@ -1,0 +1,29 @@
+# Public concept only; no private submodule content copied.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-HRI-P07",
+  "study_type": "methods",
+  "research_question": "Jak niezależna warstwa runtime assurance wpływa na odporność systemu na awarie w HRI?",
+  "hypotheses": [],
+  "design": {
+    "type": "Ocena offline w scenariuszach z kontrolowanymi awariami i niezależną warstwą bezpieczeństwa.",
+    "unit_of_analysis": null,
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": null,
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Miara główna i kryterium gwarancji wymagają zatwierdzenia; brak deklaracji certyfikacji.",
+      "Przed zamrożeniem określić jednostkę niezależną, referencję, miary, reguły wykluczenia, sposób podziału danych, niepewność i analizę wrażliwości."
+    ],
+    "validation": "Publiczny rekord planistyczny na podstawie lokalnego main.tex i study.md. Kanoniczny protokół pozostaje w prywatnym repozytorium. Próby fizyczne tylko po osobnej kwalifikacji bezpieczeństwa. Nie potwierdzono wyników ani zamrożenia protokołu."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

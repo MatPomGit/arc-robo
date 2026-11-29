@@ -1,0 +1,29 @@
+# Public concept only; no private submodule content copied.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-HRI-P02",
+  "study_type": "methods",
+  "research_question": "Czy można wiarygodnie rozróżniać świadomość, intencję i adresata interakcji człowieka z humanoidem?",
+  "hypotheses": [],
+  "design": {
+    "type": "Porównanie estymatorów offline na scenariuszach interakcji; określić niezależne etykiety i sposób rozdzielenia zbiorów.",
+    "unit_of_analysis": null,
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": null,
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Endpoint, liczebność i kryteria akceptacji nieustalone w publicznym szkicu.",
+      "Przed zamrożeniem określić jednostkę niezależną, referencję, miary, reguły wykluczenia, sposób podziału danych, niepewność i analizę wrażliwości."
+    ],
+    "validation": "Publiczny rekord planistyczny na podstawie lokalnego main.tex i study.md. Kanoniczny protokół pozostaje w prywatnym repozytorium. Próby fizyczne tylko po osobnej kwalifikacji bezpieczeństwa. Nie potwierdzono wyników ani zamrożenia protokołu."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}
