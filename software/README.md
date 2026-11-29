@@ -21,3 +21,5 @@ Projekt naukowy deklaruje faktycznie wykorzystaną wersję, SHA, konfigurację i
 Repozytorium HRI jest powiązane przez [manifest źródeł](../manuscripts/source_manifest.json) oraz opcjonalny prywatny submoduł. [Instrukcja pobrania](../docs/submodules.md) wymaga osobnego dostępu do HRI. Publiczne CI nie pobiera submodułu.
 
 Każdy z pięciu komponentów jest również przypiętym submodułem w `software/`. Stan rozwoju, wersji, walidacji i wydania jest przechowywany w `PROJECT_STATE.yaml`, z odniesieniem do dokładnego SHA źródła. Nie oznacza to automatycznej instalacji lub uruchomienia oprogramowania.
+
+[Scenariusze integracyjne](../docs/integration.md) opisują uruchomienie przypiętego zestawu i granice dowodów.

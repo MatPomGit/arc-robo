@@ -26,3 +26,5 @@ Niezależne komponenty związane z kierunkami badań:
 - [app-robo-perception](https://github.com/MatPomGit/app-robo-perception): Lokalna analiza ramek, raport jakości, parowanie w CLI i opcjonalne okno Tk do wyboru pliku oraz eksportu; ROS 2 planowany.
 
 Są to kandydaci do integracji, nie potwierdzone wyniki eksperymentów ani certyfikowane systemy bezpieczeństwa.
+
+Program przygotowuje testy integracji diagnostyki ROS 2 i percepcji RGB-D w symulacji. Dane syntetyczne i odbiór symulatora nie zastępują pomiarów fizycznych ani walidacji naukowej.
