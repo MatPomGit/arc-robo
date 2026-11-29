@@ -134,7 +134,7 @@
       "repository": "MatPomGit/lib-prct",
       "url": "https://github.com/MatPomGit/lib-prct",
       "default_branch": "main",
-      "snapshot_sha": "8a4a8eea5b6c90bfebed38fcaeaf2bc4a2c91494",
+      "snapshot_sha": "52a194eb352f718a422eb9a3e0e300809f903193",
       "declared_version": "0.2.0",
       "license_spdx": "Apache-2.0",
       "visibility": "public",
@@ -157,7 +157,7 @@
       "submodule_path": "software/lib-prct",
       "source_state": {
         "path": "PROJECT_STATE.yaml",
-        "commit": "8a4a8eea5b6c90bfebed38fcaeaf2bc4a2c91494",
+        "commit": "52a194eb352f718a422eb9a3e0e300809f903193",
         "updated": "2026-11-29",
         "source_version": "0.2.0",
         "lifecycle": "development",
