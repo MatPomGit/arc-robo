@@ -1,0 +1,19 @@
+# Runbook ARC Robo
+
+## Przygotowanie
+Sprawdź `git rev-parse HEAD`, `git status --short`, [instrukcje projektowe](../../AGENTS.md), uprawnienia i aktywne obliczenia. Pracuj w izolacji; nie pobieraj prywatnych submodułów bez zgody.
+
+## Walidacja i odtwarzanie
+Zależności i wersje narzędzi zgodnie z [CI](../../.github/workflows/validate-manuscripts.yml).
+
+```bash
+python3 scripts/validate_repository.py --phase scaffold
+python3 scripts/update_programme_state.py --check
+python3 -m unittest discover -s tests -v
+python3 -B scripts/migration_preflight.py
+```
+
+Kontroluj przypięte gitlinki `manuscripts/` i `software/`. Walidację v3 wykonaj w izolowanym środowisku z `config/schema-requirements.txt`. Kompiluj lokalne plany LaTeX zgodnie z CI; sprawdź wygenerowany `build/site/`, nie publikuj bez odrębnej zgody. Test symulacyjny nie jest potwierdzeniem działania fizycznego robota.
+
+## Diagnostyka, zatrzymanie i rollback
+Przy błędzie zapisz SHA, wersje narzędzi, pierwszy błąd i polecenie; usuń przyczynę, powtórz kontrolę. Zatrzymuj wyłącznie własne procesy. Zabezpiecz wyniki, odtwórz poprzedni zweryfikowany SHA i przypięte zależności w osobnym katalogu. Nie usuwaj danych i nie wykonuj force-push. W PR zapisz PASS/FAIL/NOT_RUN/UNAVAILABLE oraz decyzję właściciela. Nie zapisuj sekretów i danych uczestników.
