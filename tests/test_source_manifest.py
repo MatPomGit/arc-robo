@@ -13,7 +13,7 @@ class SourceManifestContract(unittest.TestCase):
         local_only = manifest["local_only_plans"]
         self.assertEqual(len(records), 31)
         self.assertEqual(len({p["id"] for p in records}), 31)
-        self.assertEqual({p["id"] for p in records},
+        self.assertEqual({p["id"] for p in records if p["local_plan_path"]},
                          {p.name for p in BASE.iterdir() if p.is_dir() and p.name.startswith("MSC-")} - {p["id"] for p in local_only})
         self.assertEqual({p["id"] for p in local_only}, {"MSC-ZAH-P05"})
         self.assertEqual({p["local_plan_path"] for p in local_only}, {"manuscripts/MSC-ZAH-P05/main.tex"})
@@ -25,7 +25,10 @@ class SourceManifestContract(unittest.TestCase):
                 self.assertRegex(p["source_blob_sha"],r"^[0-9a-f]{40}$")
                 url = "https://github.com/{}/blob/{}/{}".format(p["source_repository"],p["source_commit_sha"],p["source_path"])
                 self.assertEqual(p["source_reference_url"],url)
-                self.assertIn(url,(BASE/p["id"]/"README.md").read_text(encoding="utf-8"))
+                if p["local_plan_path"]:
+                    self.assertIn(url,(BASE/p["id"]/"README.md").read_text(encoding="utf-8"))
+                else:
+                    self.assertEqual(p["historical_local_plan_path"], "manuscripts/"+p["id"]+"/main.tex")
                 roles[p["source_role"]] = roles.get(p["source_role"],0)+1
                 if p["local_plan_path"]:
                     self.assertEqual(p["local_plan_path"],"manuscripts/"+p["id"]+"/main.tex")

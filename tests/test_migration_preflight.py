@@ -12,18 +12,18 @@ from migration_preflight import audit, local_plan_inventory
 
 
 class MigrationPreflightTests(unittest.TestCase):
-    def test_existing_inventory_is_valid_but_not_migrated(self):
+    def test_integrated_inventory_is_valid(self):
         result = audit(ROOT)
         self.assertEqual(result["inventory_status"], "PASS", result["findings"])
-        self.assertEqual(result["migration_status"], "BLOCKED")
-        self.assertFalse(result["migration_ready"])
+        self.assertEqual(result["migration_status"], "INTEGRATED")
+        self.assertTrue(result["migration_ready"])
         self.assertEqual(result["record_count"], 31)
-        self.assertEqual(result["local_plan_count"], 32)
+        self.assertEqual(result["local_plan_count"], 3)
         self.assertEqual(result["local_only_plan_count"], 1)
         self.assertEqual(result["pinned_source_count"], 31)
-        self.assertEqual(result["external_reference_count"], 0)
+        self.assertEqual(result["external_reference_count"], 29)
         self.assertEqual(sum(result["research_lines"].values()), 31)
-        self.assertIn("canonical_owner_for_each_msc", result["unresolved_decisions"])
+        self.assertNotIn("canonical_owner_for_each_msc", result["unresolved_decisions"])
 
     def test_missing_source_does_not_pass(self):
         original = json.loads((ROOT / "manuscripts/source_manifest.json").read_text())
