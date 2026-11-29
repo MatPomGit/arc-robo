@@ -17,3 +17,7 @@ Kontroluj przypięte gitlinki `manuscripts/` i `software/`. Walidację v3 wykona
 
 ## Diagnostyka, zatrzymanie i rollback
 Przy błędzie zapisz SHA, wersje narzędzi, pierwszy błąd i polecenie; usuń przyczynę, powtórz kontrolę. Zatrzymuj wyłącznie własne procesy. Zabezpiecz wyniki, odtwórz poprzedni zweryfikowany SHA i przypięte zależności w osobnym katalogu. Nie usuwaj danych i nie wykonuj force-push. W PR zapisz PASS/FAIL/NOT_RUN/UNAVAILABLE oraz decyzję właściciela. Nie zapisuj sekretów i danych uczestników.
+
+## Panel lokalny
+
+Po pobraniu submodułów: `python scripts/integration_panel.py`. Wymaga systemowego Tkinter. Uruchamia wyłącznie test offline, pokazuje odsetek poprawnych próbek RGB i głębi oraz liczbę par; raport JSON zapisuje tylko do nowego pliku. Limit wykonania 60 s. Natywny Gazebo pozostaje osobnym trybem CLI w izolowanym środowisku. Brak automatycznej instalacji lub uruchamiania ROS 2.

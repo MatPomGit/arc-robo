@@ -30,3 +30,7 @@ Zmienne nie tworzą izolacji; administrator musi ją zapewnić niezależnie. Sce
 | Interakcje HRI | bezpieczeństwo | brak walidacji scenariusza |
 
 Przypięte wersje ARC różnią się od niektórych deklaracji zależności w aplikacjach. Test jest odbiorem zestawu ARC, nie zastępuje walidacji własnych manifestów aplikacji ani zgody na wydanie. Nie zmieniaj statusu naukowego bez dowodów.
+
+## Panel lokalny
+
+Po pobraniu submodułów: `python scripts/integration_panel.py`. Wymaga systemowego Tkinter. Uruchamia wyłącznie test offline, pokazuje odsetek poprawnych próbek RGB i głębi oraz liczbę par; raport JSON zapisuje tylko do nowego pliku. Limit wykonania 60 s. Natywny Gazebo pozostaje osobnym trybem CLI w izolowanym środowisku. Brak automatycznej instalacji lub uruchamiania ROS 2.
