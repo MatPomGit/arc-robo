@@ -7,8 +7,8 @@ Powiązane komponenty są rozwijane niezależnie. Poniższe repozytoria stanowi�
 | [lib-ros](https://github.com/MatPomGit/lib-ros) | Biblioteka | Wspólny adapter integracji i telemetrii ROS 2; transport komunikatów i kontrakty danych. | [083923ea](https://github.com/MatPomGit/lib-ros/commit/083923ea45c9f7b72b47acb7499ebae8be555c69) |
 | [app-ros-sim](https://github.com/MatPomGit/app-ros-sim) | Aplikacja | Środowisko testów symulacyjnych ROS 2 Jazzy i Gazebo Harmonic; nie zastępuje walidacji fizycznej. | [d4f07fbc](https://github.com/MatPomGit/app-ros-sim/commit/d4f07fbca218393ce2103485cec2a37700c8be9b) |
 | [app-ros-monitor](https://github.com/MatPomGit/app-ros-monitor) | Aplikacja | Monitorowanie i diagnostyka telemetrii ROS 2; obowiązuje klasyfikacja danych projektu. | [288f5ed8](https://github.com/MatPomGit/app-ros-monitor/commit/288f5ed82def9ad2fa9bc3ea6467d2ecc441ced3) |
-| [lib-prct](https://github.com/MatPomGit/lib-prct) | Biblioteka | Niezależne kontrakty ramek RGB, głębi i LWIR, statystyki poprawnych próbek, parowanie czasowe i model kamery otworkowej. | [8a4a8eea](https://github.com/MatPomGit/lib-prct/commit/8a4a8eea5b6c90bfebed38fcaeaf2bc4a2c91494) |
-| [app-robo-perception](https://github.com/MatPomGit/app-robo-perception) | Aplikacja | Lokalna analiza ramek, raport jakości, parowanie w CLI i opcjonalne okno Tk do wyboru pliku oraz eksportu; ROS 2 planowany. | [f2c4afdf](https://github.com/MatPomGit/app-robo-perception/commit/f2c4afdf19d9a03095804c206a3c56afe9aa4672) |
+| [lib-vis](https://github.com/MatPomGit/lib-vis) | Biblioteka | Niezależne kontrakty ramek RGB, głębi i LWIR, statystyki poprawnych próbek, parowanie czasowe i model kamery otworkowej. | [30e2273f](https://github.com/MatPomGit/lib-vis/commit/30e2273f36b7e0f0be439af742d45fc54a7bc4a4) |
+| [app-robo-perception](https://github.com/MatPomGit/app-robo-perception) | Aplikacja | Lokalna analiza ramek, raport jakości, parowanie w CLI i opcjonalne okno Tk do wyboru pliku oraz eksportu; ROS 2 planowany. | [3e6165d1](https://github.com/MatPomGit/app-robo-perception/commit/3e6165d1f0ae86f3e67961398c9c899129f59e65) |
 
 ## Warstwy percepcji
 

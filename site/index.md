@@ -21,7 +21,7 @@ Niezależne komponenty związane z kierunkami badań:
 - [app-ros-sim](https://github.com/MatPomGit/app-ros-sim): Środowisko testów symulacyjnych ROS 2 Jazzy i Gazebo Harmonic; nie zastępuje walidacji fizycznej.
 - [app-ros-monitor](https://github.com/MatPomGit/app-ros-monitor): Monitorowanie i diagnostyka telemetrii ROS 2; obowiązuje klasyfikacja danych projektu.
 
-- [lib-prct](https://github.com/MatPomGit/lib-prct): Niezależne kontrakty ramek RGB, głębi i LWIR, statystyki poprawnych próbek, parowanie czasowe i model kamery otworkowej.
+- [lib-vis](https://github.com/MatPomGit/lib-vis): Niezależne kontrakty ramek RGB, głębi i LWIR, statystyki poprawnych próbek, parowanie czasowe i model kamery otworkowej.
 
 - [app-robo-perception](https://github.com/MatPomGit/app-robo-perception): Lokalna analiza ramek, raport jakości, parowanie w CLI i opcjonalne okno Tk do wyboru pliku oraz eksportu; ROS 2 planowany.
 
