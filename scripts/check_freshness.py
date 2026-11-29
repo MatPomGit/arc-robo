@@ -53,7 +53,8 @@ def inspect_project(project: dict, timeout: int = 15) -> dict:
 
 def run(root:Path,require_current:bool=False,timeout:int=15) -> int:
     manifest=json.loads((root/"config/public-projects.json").read_text(encoding="utf-8"))
-    items=manifest.get("projects",[])
+    tools=json.loads((root/"config/legacy-dependencies.json").read_text(encoding="utf-8"))
+    items=manifest.get("projects",[])+tools.get("program_tools",[])
     if not items:
         print("NO_PROJECTS: registry contains no projects; this is not a complete live audit")
         return 2 if require_current else 0

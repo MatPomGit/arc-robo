@@ -8,7 +8,7 @@
       "target": "MatPomGit/msc-hri-safety",
       "visibility": "private",
       "submodule_current": "projects/arc-hri-safety",
-      "submodule_target": "projects/msc-hri-safety",
+      "submodule_target": "manuscripts/msc-hri-safety",
       "resolved_repository": "MatPomGit/msc-hri-safety",
       "state": "confirmed"
     },

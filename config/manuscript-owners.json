@@ -19,7 +19,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-hri-safety",
+      "submodule_path": "manuscripts/msc-hri-safety",
       "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
       "study_plan_path": "manuscripts/MSC-HRI-P01/arc-study-plan/main.tex",
       "transfer": {
@@ -68,7 +68,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-hri-safety",
+      "submodule_path": "manuscripts/msc-hri-safety",
       "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
       "study_plan_path": "manuscripts/MSC-HRI-P02/arc-study-plan/main.tex",
       "transfer": {
@@ -117,7 +117,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-hri-safety",
+      "submodule_path": "manuscripts/msc-hri-safety",
       "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
       "study_plan_path": "manuscripts/MSC-HRI-P03/arc-study-plan/main.tex",
       "transfer": {
@@ -166,7 +166,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-hri-safety",
+      "submodule_path": "manuscripts/msc-hri-safety",
       "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
       "study_plan_path": "manuscripts/MSC-HRI-P04/arc-study-plan/main.tex",
       "transfer": {
@@ -215,7 +215,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "CONDITIONAL",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-hri-safety",
+      "submodule_path": "manuscripts/msc-hri-safety",
       "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
       "study_plan_path": "manuscripts/MSC-HRI-P05/arc-study-plan/main.tex",
       "transfer": {
@@ -264,7 +264,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "CONDITIONAL",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-hri-safety",
+      "submodule_path": "manuscripts/msc-hri-safety",
       "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
       "study_plan_path": "manuscripts/MSC-HRI-P06/arc-study-plan/main.tex",
       "transfer": {
@@ -313,7 +313,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-hri-safety",
+      "submodule_path": "manuscripts/msc-hri-safety",
       "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
       "study_plan_path": "manuscripts/MSC-HRI-P07/arc-study-plan/main.tex",
       "transfer": {
@@ -362,7 +362,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-hri-safety",
+      "submodule_path": "manuscripts/msc-hri-safety",
       "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
       "study_plan_path": "manuscripts/MSC-HRI-P08/arc-study-plan/main.tex",
       "transfer": {
@@ -411,7 +411,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "IDEA_REVIEW",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-hri-safety",
+      "submodule_path": "manuscripts/msc-hri-safety",
       "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
       "study_plan_path": "manuscripts/MSC-HRI-P09/main.tex",
       "transfer": {
@@ -460,7 +460,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "IDEA_REVIEW",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-hri-safety",
+      "submodule_path": "manuscripts/msc-hri-safety",
       "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
       "study_plan_path": "manuscripts/MSC-HRI-P10/main.tex",
       "transfer": {
@@ -509,7 +509,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-rgbt",
+      "submodule_path": "manuscripts/msc-rgbt",
       "source_snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
       "study_plan_path": "manuscripts/MSC-RGBT-P01/main.tex",
       "transfer": {
@@ -549,6 +549,12 @@
             "blob_sha": "a823cd6f589c6aed2df313fbd34c3553a62e9a9d"
           }
         ]
+      },
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+        "evidence_status": "research_work_package_not_empirically_confirmed",
+        "next_gate": "independent_labelled_real_data_and_uncertainty"
       }
     },
     {
@@ -558,7 +564,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-rgbt",
+      "submodule_path": "manuscripts/msc-rgbt",
       "source_snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
       "study_plan_path": "manuscripts/MSC-RGBT-P02/main.tex",
       "transfer": {
@@ -598,6 +604,12 @@
             "blob_sha": "731f5eb15014e424660deb4a4141ac717e798983"
           }
         ]
+      },
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+        "evidence_status": "research_work_package_not_empirically_confirmed",
+        "next_gate": "non_oracle_quality_estimator_exposure_timestamps_and_holdout"
       }
     },
     {
@@ -607,7 +619,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-rgbt",
+      "submodule_path": "manuscripts/msc-rgbt",
       "source_snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
       "study_plan_path": "manuscripts/MSC-RGBT-P03/main.tex",
       "transfer": {
@@ -647,6 +659,12 @@
             "blob_sha": "acfd020dd7da15936195d99046fe2bc220eba6bc"
           }
         ]
+      },
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+        "evidence_status": "research_work_package_not_empirically_confirmed",
+        "next_gate": "measured_ram_flash_latency_energy_on_named_device"
       }
     },
     {
@@ -656,7 +674,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-rgbt",
+      "submodule_path": "manuscripts/msc-rgbt",
       "source_snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
       "study_plan_path": "manuscripts/MSC-RGBT-P04/main.tex",
       "transfer": {
@@ -696,6 +714,12 @@
             "blob_sha": "1c6ccf383c63c11d2828b7f049de73b1dc0531fa"
           }
         ]
+      },
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+        "evidence_status": "research_work_package_not_empirically_confirmed",
+        "next_gate": "G04_independent_fault_strata_and_risk_coverage"
       }
     },
     {
@@ -705,7 +729,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-rgbt",
+      "submodule_path": "manuscripts/msc-rgbt",
       "source_snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
       "study_plan_path": "manuscripts/MSC-RGBT-P05/main.tex",
       "transfer": {
@@ -745,6 +769,12 @@
             "blob_sha": "f397fc31f797f8e74b4148cef5cece52bfe1204e"
           }
         ]
+      },
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+        "evidence_status": "research_work_package_not_empirically_confirmed",
+        "next_gate": "G05_two_verified_independent_domains"
       }
     },
     {
@@ -754,7 +784,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-rgbt",
+      "submodule_path": "manuscripts/msc-rgbt",
       "source_snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
       "study_plan_path": "manuscripts/MSC-RGBT-P06/main.tex",
       "transfer": {
@@ -794,6 +824,12 @@
             "blob_sha": "6f2f2121a2280284a942bd6c5b1e90ca6f1dd7d1"
           }
         ]
+      },
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+        "evidence_status": "research_work_package_not_empirically_confirmed",
+        "next_gate": "G06_verified_track_ids_and_temporal_pairing"
       }
     },
     {
@@ -803,7 +839,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "OPTIONAL_HOLD",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-rgbt",
+      "submodule_path": "manuscripts/msc-rgbt",
       "source_snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
       "study_plan_path": "manuscripts/MSC-RGBT-P07/main.tex",
       "transfer": {
@@ -843,6 +879,12 @@
             "blob_sha": "75e48795fc8314915d6f2b3513ea23dfabf9f532"
           }
         ]
+      },
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+        "evidence_status": "optional_hold_no_hardware_energy_evidence",
+        "next_gate": "G07_physical_P03_baseline_adaptive_power_and_novelty"
       }
     },
     {
@@ -852,7 +894,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "OPTIONAL_HOLD",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-rgbt",
+      "submodule_path": "manuscripts/msc-rgbt",
       "source_snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
       "study_plan_path": "manuscripts/MSC-RGBT-P08/main.tex",
       "transfer": {
@@ -892,6 +934,12 @@
             "blob_sha": "f9d03985f01c2637c40b54662bd8a77f9b7ef1d8"
           }
         ]
+      },
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+        "evidence_status": "optional_hold_no_calibration_uncertainty_evidence",
+        "next_gate": "G08_independent_calibration_uncertainty_coverage_and_novelty"
       }
     },
     {
@@ -901,7 +949,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-rvi",
+      "submodule_path": "manuscripts/msc-rvi",
       "source_snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
       "study_plan_path": "manuscripts/MSC-RVI-P01/arc-study-plan/main.tex",
       "transfer": {
@@ -941,6 +989,14 @@
             "blob_sha": "3942a7a8628999d6c2155434805066e847840313"
           }
         ]
+      },
+      "source_state": {
+        "path": "manuscripts/MSC-RVI-P01/README.md",
+        "commit": "4af30ca459c354359f31df51651abb08468e53cc",
+        "stage": "planned",
+        "target_venue": "ICAISC 2027",
+        "evidence_status": "simulation_only",
+        "next_gate": "conditional_GO"
       }
     },
     {
@@ -950,7 +1006,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-rvi",
+      "submodule_path": "manuscripts/msc-rvi",
       "source_snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
       "study_plan_path": "manuscripts/MSC-RVI-P02/arc-study-plan/main.tex",
       "transfer": {
@@ -999,7 +1055,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-rvi",
+      "submodule_path": "manuscripts/msc-rvi",
       "source_snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
       "study_plan_path": "manuscripts/MSC-RVI-P03/arc-study-plan/main.tex",
       "transfer": {
@@ -1048,7 +1104,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-rvi",
+      "submodule_path": "manuscripts/msc-rvi",
       "source_snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
       "study_plan_path": "manuscripts/MSC-RVI-P04/arc-study-plan/main.tex",
       "transfer": {
@@ -1097,7 +1153,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-rvi",
+      "submodule_path": "manuscripts/msc-rvi",
       "source_snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
       "study_plan_path": "manuscripts/MSC-RVI-P05/arc-study-plan/main.tex",
       "transfer": {
@@ -1146,7 +1202,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-rvi",
+      "submodule_path": "manuscripts/msc-rvi",
       "source_snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
       "study_plan_path": "manuscripts/MSC-RVI-P06/arc-study-plan/main.tex",
       "transfer": {
@@ -1195,7 +1251,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-rvi",
+      "submodule_path": "manuscripts/msc-rvi",
       "source_snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
       "study_plan_path": "manuscripts/MSC-RVI-P07/arc-study-plan/main.tex",
       "transfer": {
@@ -1244,7 +1300,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-rvi",
+      "submodule_path": "manuscripts/msc-rvi",
       "source_snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
       "study_plan_path": "manuscripts/MSC-RVI-P08/arc-study-plan/main.tex",
       "transfer": {
@@ -1303,7 +1359,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "DRAFT",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-s4d-tam",
+      "submodule_path": "manuscripts/msc-s4d-tam",
       "source_snapshot_sha": "d8ef40890cc6f92647fbe0889622afc5fcede928",
       "study_plan_path": "manuscripts/MSC-S4D-P01/arc-study-plan/main.tex",
       "transfer": {
@@ -1343,6 +1399,13 @@
             "blob_sha": "af74c84abdc4dcaf499cc1fe3bff673e3b1a55bb"
           }
         ]
+      },
+      "source_state": {
+        "path": "PROJECT_STATE.yaml",
+        "commit": "d8ef40890cc6f92647fbe0889622afc5fcede928",
+        "stage": "writing_pre_results",
+        "target_venue": "Journal of Field Robotics",
+        "next_gate": "frozen_offline_confirmatory_benchmark"
       }
     },
     {
@@ -1352,7 +1415,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "IDEA_HOLD",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-s4d-tam",
+      "submodule_path": "manuscripts/msc-s4d-tam",
       "source_snapshot_sha": "d8ef40890cc6f92647fbe0889622afc5fcede928",
       "study_plan_path": "manuscripts/MSC-S4D-P02/main.tex",
       "transfer": {
@@ -1401,7 +1464,7 @@
       "source_kind": "canonical_manuscript_tex",
       "status": "IDEA_HOLD",
       "local_plan_path": null,
-      "submodule_path": "projects/msc-s4d-tam",
+      "submodule_path": "manuscripts/msc-s4d-tam",
       "source_snapshot_sha": "d8ef40890cc6f92647fbe0889622afc5fcede928",
       "study_plan_path": "manuscripts/MSC-S4D-P03/main.tex",
       "transfer": {

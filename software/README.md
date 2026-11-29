@@ -19,3 +19,5 @@ Biblioteka nie zależy od GUI, ROS 2 ani aparatury. Aplikacja korzysta z jej pub
 Projekt naukowy deklaruje faktycznie wykorzystaną wersję, SHA, konfigurację i dowody integracji. Sama obecność w katalogu nie dowodzi zgodności API, działania na fizycznym robocie ani bezpieczeństwa. Rejestr programu nie zastępuje manifestu eksperymentu. Własny kod wskazanych komponentów jest licencjonowany na Apache-2.0; zależności, modele, dane i kompletne obrazy kontenerów wymagają odrębnego audytu. Zależności runtime pozostają w manifestach aplikacji i bibliotek.
 
 Repozytorium HRI jest powiązane przez [manifest źródeł](../manuscripts/source_manifest.json) oraz opcjonalny prywatny submoduł. [Instrukcja pobrania](../docs/submodules.md) wymaga osobnego dostępu do HRI. Publiczne CI nie pobiera submodułu.
+
+Każdy z pięciu komponentów jest również przypiętym submodułem w `software/`. Stan rozwoju, wersji, walidacji i wydania jest przechowywany w `PROJECT_STATE.yaml`, z odniesieniem do dokładnego SHA źródła. Nie oznacza to automatycznej instalacji lub uruchomienia oprogramowania.

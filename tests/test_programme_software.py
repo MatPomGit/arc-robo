@@ -29,6 +29,8 @@ class ProgrammeSoftwareTests(unittest.TestCase):
             self.assertEqual("public", record["visibility"])
             self.assertEqual("Apache-2.0", record["license_spdx"])
             self.assertEqual("candidate", record["relation"])
+            self.assertEqual(record["submodule_path"], "software/" + record["id"])
+            self.assertEqual(record["source_state"]["commit"], record["snapshot_sha"])
             self.assertIn(record["url"], docs)
             self.assertIn(record["snapshot_sha"], docs)
             self.assertRegex(record["snapshot_sha"], r"^[0-9a-f]{40}$")
