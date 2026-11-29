@@ -23,6 +23,6 @@ Niezależne komponenty związane z kierunkami badań:
 
 - [lib-prct](https://github.com/MatPomGit/lib-prct): Niezależne kontrakty ramek RGB, głębi i LWIR, statystyki poprawnych próbek oraz parowanie na wspólnym zegarze.
 
-Dedykowana aplikacja [app-robo-perception](https://github.com/MatPomGit/app-robo-perception) jest w rozwoju.
+- [app-robo-perception](https://github.com/MatPomGit/app-robo-perception): Lokalna analiza zarejestrowanych ramek, raport jakości i parowanie z wykorzystaniem lib-prct; ROS 2 i GUI planowane.
 
 Są to kandydaci do integracji, nie potwierdzone wyniki eksperymentów ani certyfikowane systemy bezpieczeństwa.

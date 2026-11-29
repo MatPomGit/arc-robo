@@ -86,30 +86,36 @@
       ],
       "role": "Niezależne kontrakty ramek RGB, głębi i LWIR, statystyki poprawnych próbek oraz parowanie na wspólnym zegarze.",
       "relation": "candidate",
-      "declared_consumers": []
-    }
-  ],
-  "program_tools_snapshot_date": "2026-11-29",
-  "planned_components": [
+      "declared_consumers": [
+        "app-robo-perception"
+      ],
+      "declared_consumer_evidence": {
+        "repository": "MatPomGit/app-robo-perception",
+        "commit": "7fe83a1642f64737ae4917f10daa017dbd70bb67",
+        "path": "config/perception-dependencies.json"
+      }
+    },
     {
       "id": "app-robo-perception",
       "kind": "application",
-      "state": "development_pr_pending",
-      "snapshot_sha": null,
-      "dependencies": [
-        "lib-prct",
-        "lib-ros"
-      ],
+      "repository": "MatPomGit/app-robo-perception",
+      "url": "https://github.com/MatPomGit/app-robo-perception",
+      "default_branch": "main",
+      "snapshot_sha": "7fe83a1642f64737ae4917f10daa017dbd70bb67",
+      "declared_version": "0.1.0",
+      "license_spdx": "UNDECIDED",
+      "visibility": "public",
       "research_lines": [
         "perception",
         "inspection",
         "hri-safety",
         "navigation"
       ],
-      "scope": "Akwizycja, podgląd, zapis i analiza danych sensorycznych; obsługa nagrań oraz opcjonalna integracja ROS 2. Bez sterowania ruchem robota.",
-      "repository": "MatPomGit/app-robo-perception",
-      "url": "https://github.com/MatPomGit/app-robo-perception",
-      "pull_request": "https://github.com/MatPomGit/app-robo-perception/pull/1"
+      "role": "Lokalna analiza zarejestrowanych ramek, raport jakości i parowanie z wykorzystaniem lib-prct; ROS 2 i GUI planowane.",
+      "relation": "candidate",
+      "declared_consumers": []
     }
-  ]
+  ],
+  "program_tools_snapshot_date": "2026-11-29",
+  "planned_components": []
 }
