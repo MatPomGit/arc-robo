@@ -27,6 +27,7 @@ class ProgrammeSoftwareTests(unittest.TestCase):
         docs = (ROOT / "software/README.md").read_text()
         for record in records:
             self.assertEqual("public", record["visibility"])
+            self.assertEqual("Apache-2.0", record["license_spdx"])
             self.assertEqual("candidate", record["relation"])
             self.assertIn(record["url"], docs)
             self.assertIn(record["snapshot_sha"], docs)
