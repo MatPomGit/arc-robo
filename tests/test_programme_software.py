@@ -10,8 +10,20 @@ class ProgrammeSoftwareTests(unittest.TestCase):
         manifest = json.loads((ROOT / "config/legacy-dependencies.json").read_text())
         records = manifest["program_tools"]
         ids = {x["id"] for x in records}
-        self.assertTrue({"lib-ros", "app-ros-sim", "app-ros-monitor", "robo-vision", "alf-vis"}.issubset(ids))
+        self.assertTrue({"lib-ros", "app-ros-sim", "app-ros-monitor", "lib-prct", "app-robo-perception"}.issubset(ids))
         self.assertEqual(len(ids), len(records))
+        excluded = {"robo-vision", "alf-vis"}
+        self.assertFalse(ids & excluded)
+        for record in records:
+            self.assertFalse(set(record["declared_consumers"]) & excluded)
+        planned = manifest["planned_components"]
+        self.assertFalse(planned)
+        self.assertFalse(ids & {x["id"] for x in planned})
+        for item in planned:
+            self.assertEqual(item["state"], "repository_pending")
+            self.assertIsNone(item["snapshot_sha"])
+            self.assertFalse(set(item["dependencies"]) & excluded)
+
         docs = (ROOT / "software/README.md").read_text()
         for record in records:
             self.assertEqual("public", record["visibility"])

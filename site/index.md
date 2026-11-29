@@ -20,7 +20,9 @@ Niezależne komponenty związane z kierunkami badań:
 - [lib-ros](https://github.com/MatPomGit/lib-ros): Wspólny adapter integracji i telemetrii ROS 2; transport komunikatów i kontrakty danych.
 - [app-ros-sim](https://github.com/MatPomGit/app-ros-sim): Środowisko testów symulacyjnych ROS 2 Jazzy i Gazebo Harmonic; nie zastępuje walidacji fizycznej.
 - [app-ros-monitor](https://github.com/MatPomGit/app-ros-monitor): Monitorowanie i diagnostyka telemetrii ROS 2; obowiązuje klasyfikacja danych projektu.
-- [robo-vision](https://github.com/MatPomGit/robo-vision): Detekcja i śledzenie markerów, estymacja pozy oraz integracja z ROS 2.
-- [alf-vis](https://github.com/MatPomGit/alf-vis): Percepcja RGB-D, detekcja, śledzenie, kalibracja i analiza jakości obrazów.
+
+- [lib-prct](https://github.com/MatPomGit/lib-prct): Niezależne kontrakty ramek RGB, głębi i LWIR, statystyki poprawnych próbek oraz parowanie na wspólnym zegarze.
+
+- [app-robo-perception](https://github.com/MatPomGit/app-robo-perception): Lokalna analiza zarejestrowanych ramek, raport jakości i parowanie z wykorzystaniem lib-prct; ROS 2 i GUI planowane.
 
 Są to kandydaci do integracji, nie potwierdzone wyniki eksperymentów ani certyfikowane systemy bezpieczeństwa.

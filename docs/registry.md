@@ -10,3 +10,5 @@
 - `config/legacy-dependencies.json` zawiera również `program_tools`: publiczne, opcjonalne komponenty programu z przypiętym `snapshot_sha`, rolą, liniami badawczymi i stanem licencji. Relacja `candidate` nie oznacza zależności wykonawczej. Faktyczne zależności konkretnych projektów pozostają w grupie `tools` i wymagają dowodów integracji. `declared_consumers` odzwierciedla deklarację repozytorium źródłowego, nie wynik testu zgodności.
 
 Rejestr `config/public-projects.json` może zawierać prywatny projekt, jeżeli właściciel wyraził zgodę na ujawnienie jego nazwy, adresu i migawki. `public_listing=false` i `pages_url=null` wykluczają go z publicznego katalogu; sam gitlink nie nadaje uprawnień do źródeł. Szczegóły: [submoduły](submodules.md).
+
+Planowane komponenty oprogramowania są zapisywane osobno jako `planned_components`. Nie mają potwierdzonego SHA i nie są aktywnymi zależnościami. Zmiany nazw repozytoriów naukowych opisuje [rejestr migracji](../config/repository-renames.json); bieżące identyfikatory nie są zmieniane przed potwierdzeniem na GitHub.
