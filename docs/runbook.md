@@ -23,3 +23,6 @@ Przy błędzie zapisz SHA, wersje narzędzi, pierwszy błąd i polecenie; usuń 
 `python run.py` tworzy lokalne `.venv`, pobiera wyłącznie brakujące publiczne submoduły oprogramowania według przypiętych SHA i otwiera panel. `python run.py --cli` wykonuje test offline bez GUI. Zastane checkouty nie są automatycznie nadpisywane; niezgodność SHA lub lokalne zmiany blokują test. Python 3.11+, Git i Tkinter (dla GUI) są wymaganiami systemowymi. Wymaga systemowego Tkinter. Uruchamia wyłącznie test offline, pokazuje odsetek poprawnych próbek RGB i głębi oraz liczbę par; raport JSON zapisuje tylko do nowego pliku. Limit wykonania 60 s. Natywny Gazebo pozostaje osobnym trybem CLI w izolowanym środowisku. Brak automatycznej instalacji lub uruchamiania ROS 2.
 
 Rzeczywista aparatura: [kontrakt](equipment.md) i repozytorium Devices, wyłącznie w uprawnionym środowisku. Przed podłączeniem zweryfikuj dostępność i kalibrację; nie wykonuj automatycznego sterowania.
+
+
+Linux: uruchom `run.sh` dwuklikiem (jeśli menedżer plików wykonuje skrypty) albo `./run.sh` w terminalu. Skrypt jest wykonywalny, deleguje do launchera `.venv` i domyślnie otwiera panel offline. Argument `--cli` zachowuje tryb terminalowy. Jeśli menedżer otwiera tekst, wybierz Uruchom lub uruchom w terminalu.

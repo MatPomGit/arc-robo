@@ -38,3 +38,6 @@ Stan wszystkich artykułów, aplikacji i bibliotek: [PROJECT_STATE.yaml](PROJECT
 [Scenariusze integracyjne](docs/integration.md): test offline i odbiór RGB-D w izolowanym ROS 2 Jazzy/Gazebo Harmonic.
 
 `python run.py` tworzy lokalne `.venv`, pobiera wyłącznie brakujące publiczne submoduły oprogramowania według przypiętych SHA i otwiera panel. `python run.py --cli` wykonuje test offline bez GUI. Zastane checkouty nie są automatycznie nadpisywane; niezgodność SHA lub lokalne zmiany blokują test. Python 3.11+, Git i Tkinter (dla GUI) są wymaganiami systemowymi.
+
+
+Linux: uruchom `run.sh` dwuklikiem (jeśli menedżer plików wykonuje skrypty) albo `./run.sh` w terminalu. Skrypt jest wykonywalny, deleguje do launchera `.venv` i domyślnie otwiera panel offline. Argument `--cli` zachowuje tryb terminalowy. Jeśli menedżer otwiera tekst, wybierz Uruchom lub uruchom w terminalu.

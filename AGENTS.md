@@ -35,3 +35,5 @@ Utrzymuj [runbook](docs/runbook.md) jako kanoniczną instrukcję operacyjną. Ak
 Aplikacje korzystające z rzeczywistej aparatury odwołują się do `MatPomGit/devices` jako jedynego źródła kontraktów urządzeń, kalibracji i diagnostyki. Nie powielaj kart, nie uzależniaj instalacji offline od prywatnego repo; nie publikuj jego zawartości ani danych inwentarzowych.
 
 Aplikacje Python uruchamiaj przez lokalne `.venv` z automatycznym przygotowaniem przypiętych zależności runtime; bez globalnego pip i sudo. Launcher panelu pobiera tylko brakujące publiczne komponenty.
+
+Dostarcz wykonywalny `run.sh` do dwukliku; deleguje do launchera `.venv` i domyślnie otwiera GUI.
