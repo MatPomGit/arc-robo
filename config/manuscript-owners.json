@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "notes": "Current source ownership; research statuses unchanged. Source paths may point to protocols/proposals, not completed manuscripts. Local plans retained until verified migration.",
+  "notes": "Exactly one canonical owner per position. External plans are stored in the owning project; archived prospective designs are not competing canonical manuscripts. Transfer receipts record the original Git blob SHA, verified against merged source main. Private source access remains optional. Publication/research approval unchanged.",
   "papers": [
     {
       "id": "MSC-AFFECT-P07",
@@ -15,262 +15,1276 @@
     {
       "id": "MSC-HRI-P01",
       "owner_repository": "MatPomGit/msc-hri-safety",
-      "source_path": "manuscripts/01_predictive_risk_fields/main.tex",
-      "source_kind": "existing_manuscript_tex",
+      "source_path": "manuscripts/MSC-HRI-P01/main.tex",
+      "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
-      "local_plan_path": "manuscripts/MSC-HRI-P01/main.tex",
+      "local_plan_path": null,
       "submodule_path": "projects/msc-hri-safety",
-      "source_snapshot_sha": "7eec03e32ca642fbc146fb3c8f286aa63e77f8f9"
+      "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
+      "study_plan_path": "manuscripts/MSC-HRI-P01/arc-study-plan/main.tex",
+      "transfer": {
+        "origin_repository": "MatPomGit/arc-robo",
+        "origin_commit_sha": "38964459c83223910f9eb83316e35f15294e3238",
+        "files": [
+          {
+            "path": "manuscripts/MSC-HRI-P01/arc-study-plan/CHANGELOG.md",
+            "blob_sha": "6dcf4a7137edabb0daf8e3acfed914e35d6a777e"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P01/arc-study-plan/README.md",
+            "blob_sha": "f40da4e6404a49ee0b4da3d3866a8b90fc9a419e"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P01/arc-study-plan/journal-targets.md",
+            "blob_sha": "62f0083c77258473dafcd740c23ac16d67e38966"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P01/arc-study-plan/main.tex",
+            "blob_sha": "f1f284c3d50d50de51f6a6386f1618de780c63b5"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P01/arc-study-plan/paper.json",
+            "blob_sha": "ffb7dc463ebf42de16edc484c8ae114293e464fe"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P01/arc-study-plan/references.bib",
+            "blob_sha": "29fbeb87f871e7d156b9ae404e355f3a6455860a"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P01/arc-study-plan/study.md",
+            "blob_sha": "e62e4ecb410d17bc5029c14b647925ab9f80ec39"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P01/arc-study-plan/study.yaml",
+            "blob_sha": "7f42461e1a31ad1e66a8ece93b28bd9e627e50c4"
+          }
+        ]
+      }
     },
     {
       "id": "MSC-HRI-P02",
       "owner_repository": "MatPomGit/msc-hri-safety",
-      "source_path": "manuscripts/02_multimodal_awareness_addressee/main.tex",
-      "source_kind": "existing_manuscript_tex",
+      "source_path": "manuscripts/MSC-HRI-P02/main.tex",
+      "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
-      "local_plan_path": "manuscripts/MSC-HRI-P02/main.tex",
+      "local_plan_path": null,
       "submodule_path": "projects/msc-hri-safety",
-      "source_snapshot_sha": "7eec03e32ca642fbc146fb3c8f286aa63e77f8f9"
+      "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
+      "study_plan_path": "manuscripts/MSC-HRI-P02/arc-study-plan/main.tex",
+      "transfer": {
+        "origin_repository": "MatPomGit/arc-robo",
+        "origin_commit_sha": "38964459c83223910f9eb83316e35f15294e3238",
+        "files": [
+          {
+            "path": "manuscripts/MSC-HRI-P02/arc-study-plan/CHANGELOG.md",
+            "blob_sha": "7121458e013dd9663b216a0890d176163cd7c05f"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P02/arc-study-plan/README.md",
+            "blob_sha": "5a00a90421c396776c16208a698694371c5256ce"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P02/arc-study-plan/journal-targets.md",
+            "blob_sha": "6c31febdf2ac74ab13c6b2cc07cbfca16487907d"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P02/arc-study-plan/main.tex",
+            "blob_sha": "b4b130c41609b7ff9cf8a1ca6c4f676d8a911507"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P02/arc-study-plan/paper.json",
+            "blob_sha": "eff28412c5ed49da192ddbbc1689734c2eb35397"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P02/arc-study-plan/references.bib",
+            "blob_sha": "0786ae77c080bde23498fed4c4647f0f9f1fc318"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P02/arc-study-plan/study.md",
+            "blob_sha": "3534d42fca697b375d1d0c947df1f6267fd5dea9"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P02/arc-study-plan/study.yaml",
+            "blob_sha": "b046acde6fa5b17e4abc8c9e09b1c25d2a7d6ef7"
+          }
+        ]
+      }
     },
     {
       "id": "MSC-HRI-P03",
       "owner_repository": "MatPomGit/msc-hri-safety",
-      "source_path": "manuscripts/03_payload_aware_dynamic_risk/main.tex",
-      "source_kind": "existing_manuscript_tex",
+      "source_path": "manuscripts/MSC-HRI-P03/main.tex",
+      "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
-      "local_plan_path": "manuscripts/MSC-HRI-P03/main.tex",
+      "local_plan_path": null,
       "submodule_path": "projects/msc-hri-safety",
-      "source_snapshot_sha": "7eec03e32ca642fbc146fb3c8f286aa63e77f8f9"
+      "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
+      "study_plan_path": "manuscripts/MSC-HRI-P03/arc-study-plan/main.tex",
+      "transfer": {
+        "origin_repository": "MatPomGit/arc-robo",
+        "origin_commit_sha": "38964459c83223910f9eb83316e35f15294e3238",
+        "files": [
+          {
+            "path": "manuscripts/MSC-HRI-P03/arc-study-plan/CHANGELOG.md",
+            "blob_sha": "6574b868444a9cdadb2a56aa0bcd7edcb4e6858b"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P03/arc-study-plan/README.md",
+            "blob_sha": "cdfa7eb33caafdd43b0fa3f9296999678d31810f"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P03/arc-study-plan/journal-targets.md",
+            "blob_sha": "a57507f1f2892a9016ff3093a24ca435d01549ec"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P03/arc-study-plan/main.tex",
+            "blob_sha": "6f17e9af1a954e1c141dd30cd7840e377649dd1d"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P03/arc-study-plan/paper.json",
+            "blob_sha": "933cfdc92f99c37940ce5af25bd7b479fe92ee1c"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P03/arc-study-plan/references.bib",
+            "blob_sha": "b54908178f204d3695f2d33eee66b8be85e9e9b1"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P03/arc-study-plan/study.md",
+            "blob_sha": "7db1b7f58a05b5a78ae0fb5ba30f9213dfca3278"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P03/arc-study-plan/study.yaml",
+            "blob_sha": "6bad4a55e953fb750aaa788b5cef49ee1da643d1"
+          }
+        ]
+      }
     },
     {
       "id": "MSC-HRI-P04",
       "owner_repository": "MatPomGit/msc-hri-safety",
-      "source_path": "manuscripts/04_online_uncertainty_calibration/main.tex",
-      "source_kind": "existing_manuscript_tex",
+      "source_path": "manuscripts/MSC-HRI-P04/main.tex",
+      "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
-      "local_plan_path": "manuscripts/MSC-HRI-P04/main.tex",
+      "local_plan_path": null,
       "submodule_path": "projects/msc-hri-safety",
-      "source_snapshot_sha": "7eec03e32ca642fbc146fb3c8f286aa63e77f8f9"
+      "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
+      "study_plan_path": "manuscripts/MSC-HRI-P04/arc-study-plan/main.tex",
+      "transfer": {
+        "origin_repository": "MatPomGit/arc-robo",
+        "origin_commit_sha": "38964459c83223910f9eb83316e35f15294e3238",
+        "files": [
+          {
+            "path": "manuscripts/MSC-HRI-P04/arc-study-plan/CHANGELOG.md",
+            "blob_sha": "eb8d58c9fd229ca1ad9679148ca791fe89ac4e4e"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P04/arc-study-plan/README.md",
+            "blob_sha": "4809834ac584ff3a1eb9ec524e11a9bf54a032a1"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P04/arc-study-plan/journal-targets.md",
+            "blob_sha": "defd2b6291a4e7f995b3c8b5142a2d6732b48ae8"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P04/arc-study-plan/main.tex",
+            "blob_sha": "20dfa49bc1f5cbfc6227686c1078a9cdd2f8bf75"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P04/arc-study-plan/paper.json",
+            "blob_sha": "467959ddd71ceb34634fef78df18671c996d6dc5"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P04/arc-study-plan/references.bib",
+            "blob_sha": "1f88969fbff441ce814a8f2193983a1580aa36c2"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P04/arc-study-plan/study.md",
+            "blob_sha": "2339b09986a37d0abed20d89109f7b6440a0f6e3"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P04/arc-study-plan/study.yaml",
+            "blob_sha": "39f8eae614d858b42e229c49607b86bb681bb7d4"
+          }
+        ]
+      }
     },
     {
       "id": "MSC-HRI-P05",
       "owner_repository": "MatPomGit/msc-hri-safety",
-      "source_path": "manuscripts/05_multimodal_safety_benchmark/main.tex",
-      "source_kind": "existing_manuscript_tex",
+      "source_path": "manuscripts/MSC-HRI-P05/main.tex",
+      "source_kind": "canonical_manuscript_tex",
       "status": "CONDITIONAL",
-      "local_plan_path": "manuscripts/MSC-HRI-P05/main.tex",
+      "local_plan_path": null,
       "submodule_path": "projects/msc-hri-safety",
-      "source_snapshot_sha": "7eec03e32ca642fbc146fb3c8f286aa63e77f8f9"
+      "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
+      "study_plan_path": "manuscripts/MSC-HRI-P05/arc-study-plan/main.tex",
+      "transfer": {
+        "origin_repository": "MatPomGit/arc-robo",
+        "origin_commit_sha": "38964459c83223910f9eb83316e35f15294e3238",
+        "files": [
+          {
+            "path": "manuscripts/MSC-HRI-P05/arc-study-plan/CHANGELOG.md",
+            "blob_sha": "6795d5bb9cd529e5c2cde91e21ad7f12b9436305"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P05/arc-study-plan/README.md",
+            "blob_sha": "81fec7938fb468b4977c2963c76bff759dccdca2"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P05/arc-study-plan/journal-targets.md",
+            "blob_sha": "8bbf6c3a4f9e9d880e3e9cd3fd56d8d5aafc1ade"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P05/arc-study-plan/main.tex",
+            "blob_sha": "550c97f2dde2d31687a636c5ddfd18d411fc5d17"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P05/arc-study-plan/paper.json",
+            "blob_sha": "76e26418f104543b0a81664aad6ae02ad993991e"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P05/arc-study-plan/references.bib",
+            "blob_sha": "82b6150e5536cfe14f9ecfe476bac159e55d197f"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P05/arc-study-plan/study.md",
+            "blob_sha": "1fdee5223824146b4506770268d462a41f129c1c"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P05/arc-study-plan/study.yaml",
+            "blob_sha": "f22ee5bb6aa0e84a6fb6166bc988ec9578feb637"
+          }
+        ]
+      }
     },
     {
       "id": "MSC-HRI-P06",
       "owner_repository": "MatPomGit/msc-hri-safety",
-      "source_path": "manuscripts/06_real_to_sim_digital_twin/main.tex",
-      "source_kind": "existing_manuscript_tex",
+      "source_path": "manuscripts/MSC-HRI-P06/main.tex",
+      "source_kind": "canonical_manuscript_tex",
       "status": "CONDITIONAL",
-      "local_plan_path": "manuscripts/MSC-HRI-P06/main.tex",
+      "local_plan_path": null,
       "submodule_path": "projects/msc-hri-safety",
-      "source_snapshot_sha": "7eec03e32ca642fbc146fb3c8f286aa63e77f8f9"
+      "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
+      "study_plan_path": "manuscripts/MSC-HRI-P06/arc-study-plan/main.tex",
+      "transfer": {
+        "origin_repository": "MatPomGit/arc-robo",
+        "origin_commit_sha": "38964459c83223910f9eb83316e35f15294e3238",
+        "files": [
+          {
+            "path": "manuscripts/MSC-HRI-P06/arc-study-plan/CHANGELOG.md",
+            "blob_sha": "ee8eef73baf77d77776d3b48d45600d18dc35c69"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P06/arc-study-plan/README.md",
+            "blob_sha": "20fad6f104a482b728673c7972cd41f78d88b198"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P06/arc-study-plan/journal-targets.md",
+            "blob_sha": "54a376689ca467fd22795b3209bc52155342f751"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P06/arc-study-plan/main.tex",
+            "blob_sha": "6a58f3db6bcdb95f88ce7dafcaae13d6ebdf8a12"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P06/arc-study-plan/paper.json",
+            "blob_sha": "52829ebfb3309715d3d7d28549f619f3ceb5f873"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P06/arc-study-plan/references.bib",
+            "blob_sha": "c993fa534cf12cf2fb4ab3f90ee44e872920062b"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P06/arc-study-plan/study.md",
+            "blob_sha": "36286e10d06a03c721cf82966a9697e9cded404c"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P06/arc-study-plan/study.yaml",
+            "blob_sha": "af6c609dd729b589c6f1594c679c91f99bf7dc01"
+          }
+        ]
+      }
     },
     {
       "id": "MSC-HRI-P07",
       "owner_repository": "MatPomGit/msc-hri-safety",
-      "source_path": "manuscripts/07_runtime_assurance/main.tex",
-      "source_kind": "existing_manuscript_tex",
+      "source_path": "manuscripts/MSC-HRI-P07/main.tex",
+      "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
-      "local_plan_path": "manuscripts/MSC-HRI-P07/main.tex",
+      "local_plan_path": null,
       "submodule_path": "projects/msc-hri-safety",
-      "source_snapshot_sha": "7eec03e32ca642fbc146fb3c8f286aa63e77f8f9"
+      "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
+      "study_plan_path": "manuscripts/MSC-HRI-P07/arc-study-plan/main.tex",
+      "transfer": {
+        "origin_repository": "MatPomGit/arc-robo",
+        "origin_commit_sha": "38964459c83223910f9eb83316e35f15294e3238",
+        "files": [
+          {
+            "path": "manuscripts/MSC-HRI-P07/arc-study-plan/CHANGELOG.md",
+            "blob_sha": "ef361f1deab30f7e29c3d939c851756c28293636"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P07/arc-study-plan/README.md",
+            "blob_sha": "6715def8e6bd7973eebe833d279104afe715bc1d"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P07/arc-study-plan/journal-targets.md",
+            "blob_sha": "72035b52678245e344ee85749d1b3e93de7fb939"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P07/arc-study-plan/main.tex",
+            "blob_sha": "04b9d39588e5d4eabb168992f94e0889acef47d3"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P07/arc-study-plan/paper.json",
+            "blob_sha": "de07e0aaac418b663c25ff84dd9f07e52b3d6ee5"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P07/arc-study-plan/references.bib",
+            "blob_sha": "651726faa254c01d3d3b35d2320a2caf4c4ea866"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P07/arc-study-plan/study.md",
+            "blob_sha": "381391bab9aeb0274b2694cec9bf46107635e48a"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P07/arc-study-plan/study.yaml",
+            "blob_sha": "7e65dc62fc916693df211b2aad6be7b04ff60f4a"
+          }
+        ]
+      }
     },
     {
       "id": "MSC-HRI-P08",
       "owner_repository": "MatPomGit/msc-hri-safety",
-      "source_path": "manuscripts/08_objective_perceived_safety/main.tex",
-      "source_kind": "existing_manuscript_tex",
+      "source_path": "manuscripts/MSC-HRI-P08/main.tex",
+      "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
-      "local_plan_path": "manuscripts/MSC-HRI-P08/main.tex",
+      "local_plan_path": null,
       "submodule_path": "projects/msc-hri-safety",
-      "source_snapshot_sha": "7eec03e32ca642fbc146fb3c8f286aa63e77f8f9"
+      "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
+      "study_plan_path": "manuscripts/MSC-HRI-P08/arc-study-plan/main.tex",
+      "transfer": {
+        "origin_repository": "MatPomGit/arc-robo",
+        "origin_commit_sha": "38964459c83223910f9eb83316e35f15294e3238",
+        "files": [
+          {
+            "path": "manuscripts/MSC-HRI-P08/arc-study-plan/CHANGELOG.md",
+            "blob_sha": "53f162e3df1d4e10f0bef6d46d979bf8a1479568"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P08/arc-study-plan/README.md",
+            "blob_sha": "788cfe25e65eca2c26d662d7714ff2bb19b61240"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P08/arc-study-plan/journal-targets.md",
+            "blob_sha": "e4452903e6805ea85cd17a554ebdc9e1886734ad"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P08/arc-study-plan/main.tex",
+            "blob_sha": "ab27d6ac70056c2fbe8d969602a5b32dbd02bcfb"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P08/arc-study-plan/paper.json",
+            "blob_sha": "61f13a25fa7592df849e3a0f2ac0b9bd2caf8047"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P08/arc-study-plan/references.bib",
+            "blob_sha": "4b59ce500feb092a67495543d720ab54a04bb8c4"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P08/arc-study-plan/study.md",
+            "blob_sha": "aadd2fcf18e39515ee9e93de8dde2dccd4d8c3a3"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P08/arc-study-plan/study.yaml",
+            "blob_sha": "e6ba041747b5c815698a9df039b25d3b6f8d8852"
+          }
+        ]
+      }
     },
     {
       "id": "MSC-HRI-P09",
       "owner_repository": "MatPomGit/msc-hri-safety",
-      "source_path": "manuscripts/FUTURE_RESEARCH_PROPOSALS.md",
-      "source_kind": "research_protocol_or_proposal",
+      "source_path": "manuscripts/MSC-HRI-P09/main.tex",
+      "source_kind": "canonical_manuscript_tex",
       "status": "IDEA_REVIEW",
-      "local_plan_path": "manuscripts/MSC-HRI-P09/main.tex",
+      "local_plan_path": null,
       "submodule_path": "projects/msc-hri-safety",
-      "source_snapshot_sha": "7eec03e32ca642fbc146fb3c8f286aa63e77f8f9"
+      "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
+      "study_plan_path": "manuscripts/MSC-HRI-P09/main.tex",
+      "transfer": {
+        "origin_repository": "MatPomGit/arc-robo",
+        "origin_commit_sha": "38964459c83223910f9eb83316e35f15294e3238",
+        "files": [
+          {
+            "path": "manuscripts/MSC-HRI-P09/CHANGELOG.md",
+            "blob_sha": "b81f1b955699a6a0aa0dd0b47e914729a3b9f8c1"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P09/README.md",
+            "blob_sha": "a2b452554d96909c308402dd395d75b123ab4319"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P09/journal-targets.md",
+            "blob_sha": "74893762e9802ea83e19f19923e7e646c2cb6bab"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P09/main.tex",
+            "blob_sha": "c41a91eff4eb99fc812ca1e178fc9b726df0176e"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P09/paper.json",
+            "blob_sha": "9417c123f0a733515fb032c1daa0dec48396053a"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P09/references.bib",
+            "blob_sha": "4c958ef23daf9829d5739b32be210b02222f5503"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P09/study.md",
+            "blob_sha": "29739a604c910df7f4116b77ff3c696c2ff2d2fb"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P09/study.yaml",
+            "blob_sha": "1662171a4ceefe3e462971ef374968528963b036"
+          }
+        ]
+      }
     },
     {
       "id": "MSC-HRI-P10",
       "owner_repository": "MatPomGit/msc-hri-safety",
-      "source_path": "manuscripts/FUTURE_RESEARCH_PROPOSALS.md",
-      "source_kind": "research_protocol_or_proposal",
+      "source_path": "manuscripts/MSC-HRI-P10/main.tex",
+      "source_kind": "canonical_manuscript_tex",
       "status": "IDEA_REVIEW",
-      "local_plan_path": "manuscripts/MSC-HRI-P10/main.tex",
+      "local_plan_path": null,
       "submodule_path": "projects/msc-hri-safety",
-      "source_snapshot_sha": "7eec03e32ca642fbc146fb3c8f286aa63e77f8f9"
+      "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
+      "study_plan_path": "manuscripts/MSC-HRI-P10/main.tex",
+      "transfer": {
+        "origin_repository": "MatPomGit/arc-robo",
+        "origin_commit_sha": "38964459c83223910f9eb83316e35f15294e3238",
+        "files": [
+          {
+            "path": "manuscripts/MSC-HRI-P10/CHANGELOG.md",
+            "blob_sha": "058debd2c253c228ed375a8ae0bf0bdb07f1c355"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P10/README.md",
+            "blob_sha": "97d0dd8c50bf948246fd168a42fc3d4a12b8371d"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P10/journal-targets.md",
+            "blob_sha": "e17c0d731b61c89e244cd879ee0fc99da9f79083"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P10/main.tex",
+            "blob_sha": "e2e8cb428ed17459c414db65b34dbd036dbcf567"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P10/paper.json",
+            "blob_sha": "75525978111d28d54ce8c80fef19e83a19ca60e5"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P10/references.bib",
+            "blob_sha": "7acaa19ef7aaef19b0b16d028ab435786e9b8c0e"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P10/study.md",
+            "blob_sha": "f8029cea2fa44df68cc1e6e98eb0a3f5ad498ad2"
+          },
+          {
+            "path": "manuscripts/MSC-HRI-P10/study.yaml",
+            "blob_sha": "44ad8ea092cca3ba02ab2f348cc918c9f3fc8a11"
+          }
+        ]
+      }
     },
     {
       "id": "MSC-RGBT-P01",
       "owner_repository": "MatPomGit/msc-rgbt",
-      "source_path": "publications/P01/protocol/README.md",
-      "source_kind": "research_protocol_or_proposal",
+      "source_path": "manuscripts/MSC-RGBT-P01/main.tex",
+      "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
-      "local_plan_path": "manuscripts/MSC-RGBT-P01/main.tex",
+      "local_plan_path": null,
       "submodule_path": "projects/msc-rgbt",
-      "source_snapshot_sha": "1cb9ea888f1147cfb26f5d24d60c096479565c48"
+      "source_snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+      "study_plan_path": "manuscripts/MSC-RGBT-P01/main.tex",
+      "transfer": {
+        "origin_repository": "MatPomGit/arc-robo",
+        "origin_commit_sha": "38964459c83223910f9eb83316e35f15294e3238",
+        "files": [
+          {
+            "path": "manuscripts/MSC-RGBT-P01/CHANGELOG.md",
+            "blob_sha": "bb915b16e29db83f54a8e9d6de5d620476382e61"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P01/README.md",
+            "blob_sha": "b62a492f9523f840e62f05e7446ee3cbec3ae720"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P01/journal-targets.md",
+            "blob_sha": "23b561b9c65f819ea5459709b5dec3255b110c06"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P01/main.tex",
+            "blob_sha": "c72ddc2543d2c501b5d98440c48129447e93a2ff"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P01/paper.json",
+            "blob_sha": "98e973031cc322e3dbd6a279709f38d9e5d33bb1"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P01/references.bib",
+            "blob_sha": "6cb7e91d28543334d08c57b451e70b7db3cdb7da"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P01/study.md",
+            "blob_sha": "aaa13aa7c32cc3482155b7d22a0116b7c824aa7c"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P01/study.yaml",
+            "blob_sha": "a823cd6f589c6aed2df313fbd34c3553a62e9a9d"
+          }
+        ]
+      }
     },
     {
       "id": "MSC-RGBT-P02",
       "owner_repository": "MatPomGit/msc-rgbt",
-      "source_path": "publications/P02/protocol/README.md",
-      "source_kind": "research_protocol_or_proposal",
+      "source_path": "manuscripts/MSC-RGBT-P02/main.tex",
+      "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
-      "local_plan_path": "manuscripts/MSC-RGBT-P02/main.tex",
+      "local_plan_path": null,
       "submodule_path": "projects/msc-rgbt",
-      "source_snapshot_sha": "1cb9ea888f1147cfb26f5d24d60c096479565c48"
+      "source_snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+      "study_plan_path": "manuscripts/MSC-RGBT-P02/main.tex",
+      "transfer": {
+        "origin_repository": "MatPomGit/arc-robo",
+        "origin_commit_sha": "38964459c83223910f9eb83316e35f15294e3238",
+        "files": [
+          {
+            "path": "manuscripts/MSC-RGBT-P02/CHANGELOG.md",
+            "blob_sha": "cf0cb6cc87c42fcb107cac3450e2de7974145aa7"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P02/README.md",
+            "blob_sha": "e6f87ac3f6824c4ccb5f6be0f1cf6d22e8eaada7"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P02/journal-targets.md",
+            "blob_sha": "df7b70a703a2bde703a33e0ade06c0d6b60d7026"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P02/main.tex",
+            "blob_sha": "31c1a8b2ac7c01da7b017b0ee249ec8f9f5f241b"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P02/paper.json",
+            "blob_sha": "55b437e73b3e367d79bb1319a42cda3e045028e1"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P02/references.bib",
+            "blob_sha": "1529378ae315934131c448e86a3571e6a8bc9e9a"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P02/study.md",
+            "blob_sha": "957be78f1d71743936f9a764335694febc443758"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P02/study.yaml",
+            "blob_sha": "731f5eb15014e424660deb4a4141ac717e798983"
+          }
+        ]
+      }
     },
     {
       "id": "MSC-RGBT-P03",
       "owner_repository": "MatPomGit/msc-rgbt",
-      "source_path": "publications/P03/protocol/README.md",
-      "source_kind": "research_protocol_or_proposal",
+      "source_path": "manuscripts/MSC-RGBT-P03/main.tex",
+      "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
-      "local_plan_path": "manuscripts/MSC-RGBT-P03/main.tex",
+      "local_plan_path": null,
       "submodule_path": "projects/msc-rgbt",
-      "source_snapshot_sha": "1cb9ea888f1147cfb26f5d24d60c096479565c48"
+      "source_snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+      "study_plan_path": "manuscripts/MSC-RGBT-P03/main.tex",
+      "transfer": {
+        "origin_repository": "MatPomGit/arc-robo",
+        "origin_commit_sha": "38964459c83223910f9eb83316e35f15294e3238",
+        "files": [
+          {
+            "path": "manuscripts/MSC-RGBT-P03/CHANGELOG.md",
+            "blob_sha": "9bd99dba2df083195d6703356f7547dde86d1a1a"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P03/README.md",
+            "blob_sha": "a644f6cedffb1e4655569deea5d035d4d604135b"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P03/journal-targets.md",
+            "blob_sha": "a4be85f1e9c5d7d7269d1ecabe961210e94767d7"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P03/main.tex",
+            "blob_sha": "1011e4aa0f053f5aef6333a93b42a648c6ea43e1"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P03/paper.json",
+            "blob_sha": "7c9038eb17d94fe7d20a65e62893d006a7c17694"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P03/references.bib",
+            "blob_sha": "4c66eeeb71a52ae5f61b194609c718c10654c00e"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P03/study.md",
+            "blob_sha": "2030d8fea9cc06622ac73b9775493a37bc0ab059"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P03/study.yaml",
+            "blob_sha": "acfd020dd7da15936195d99046fe2bc220eba6bc"
+          }
+        ]
+      }
     },
     {
       "id": "MSC-RGBT-P04",
       "owner_repository": "MatPomGit/msc-rgbt",
-      "source_path": "publications/P04/protocol/README.md",
-      "source_kind": "research_protocol_or_proposal",
+      "source_path": "manuscripts/MSC-RGBT-P04/main.tex",
+      "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
-      "local_plan_path": "manuscripts/MSC-RGBT-P04/main.tex",
+      "local_plan_path": null,
       "submodule_path": "projects/msc-rgbt",
-      "source_snapshot_sha": "1cb9ea888f1147cfb26f5d24d60c096479565c48"
+      "source_snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+      "study_plan_path": "manuscripts/MSC-RGBT-P04/main.tex",
+      "transfer": {
+        "origin_repository": "MatPomGit/arc-robo",
+        "origin_commit_sha": "38964459c83223910f9eb83316e35f15294e3238",
+        "files": [
+          {
+            "path": "manuscripts/MSC-RGBT-P04/CHANGELOG.md",
+            "blob_sha": "fb16e84c2cdfc9945533a567811f194b3768cee7"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P04/README.md",
+            "blob_sha": "51a43cff4c30cddc6e94e086a2a7e43c0ffb6d02"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P04/journal-targets.md",
+            "blob_sha": "7b25059776a9a131b8a7d9ab1829a9913994f42d"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P04/main.tex",
+            "blob_sha": "d15a3875f1d263691cd2683f9d71d37c30a7490e"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P04/paper.json",
+            "blob_sha": "21a794a72cd463a14c20e9527630335c80167e6f"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P04/references.bib",
+            "blob_sha": "b3c4da3cfcf6e4c3770b4ab10bafdb24ec1a95de"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P04/study.md",
+            "blob_sha": "6e1970411e5929109cadc3d17a9d697b5eb85e87"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P04/study.yaml",
+            "blob_sha": "1c6ccf383c63c11d2828b7f049de73b1dc0531fa"
+          }
+        ]
+      }
     },
     {
       "id": "MSC-RGBT-P05",
       "owner_repository": "MatPomGit/msc-rgbt",
-      "source_path": "publications/P05/protocol/README.md",
-      "source_kind": "research_protocol_or_proposal",
+      "source_path": "manuscripts/MSC-RGBT-P05/main.tex",
+      "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
-      "local_plan_path": "manuscripts/MSC-RGBT-P05/main.tex",
+      "local_plan_path": null,
       "submodule_path": "projects/msc-rgbt",
-      "source_snapshot_sha": "1cb9ea888f1147cfb26f5d24d60c096479565c48"
+      "source_snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+      "study_plan_path": "manuscripts/MSC-RGBT-P05/main.tex",
+      "transfer": {
+        "origin_repository": "MatPomGit/arc-robo",
+        "origin_commit_sha": "38964459c83223910f9eb83316e35f15294e3238",
+        "files": [
+          {
+            "path": "manuscripts/MSC-RGBT-P05/CHANGELOG.md",
+            "blob_sha": "ab31e5188d517a437843e86d0c01774645861c33"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P05/README.md",
+            "blob_sha": "16ddfc29ac77370b029267645adc83d3f0c2693c"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P05/journal-targets.md",
+            "blob_sha": "571579dad76fa6a291fddc2cd1b0c4663b1ed64a"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P05/main.tex",
+            "blob_sha": "493fbe105b3282b5e4070cc7c50a41a35533fa94"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P05/paper.json",
+            "blob_sha": "df7d4a327682431979d378d2f64bac9f2b802f82"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P05/references.bib",
+            "blob_sha": "73ec7b32df2fea392d5f345d92a4d92f04025b7d"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P05/study.md",
+            "blob_sha": "33609c4b923df7e0a7912a5ca3ee94fdd802893a"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P05/study.yaml",
+            "blob_sha": "f397fc31f797f8e74b4148cef5cece52bfe1204e"
+          }
+        ]
+      }
     },
     {
       "id": "MSC-RGBT-P06",
       "owner_repository": "MatPomGit/msc-rgbt",
-      "source_path": "publications/P06/protocol/README.md",
-      "source_kind": "research_protocol_or_proposal",
+      "source_path": "manuscripts/MSC-RGBT-P06/main.tex",
+      "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
-      "local_plan_path": "manuscripts/MSC-RGBT-P06/main.tex",
+      "local_plan_path": null,
       "submodule_path": "projects/msc-rgbt",
-      "source_snapshot_sha": "1cb9ea888f1147cfb26f5d24d60c096479565c48"
+      "source_snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+      "study_plan_path": "manuscripts/MSC-RGBT-P06/main.tex",
+      "transfer": {
+        "origin_repository": "MatPomGit/arc-robo",
+        "origin_commit_sha": "38964459c83223910f9eb83316e35f15294e3238",
+        "files": [
+          {
+            "path": "manuscripts/MSC-RGBT-P06/CHANGELOG.md",
+            "blob_sha": "2f2224cb4d7222bc9e1bfb7b0b865b756c485399"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P06/README.md",
+            "blob_sha": "a4d31c57a18e8482e7f91a43885ea80508cd97f0"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P06/journal-targets.md",
+            "blob_sha": "482fd47f0819fa6d6b1aaa6cca588836866db1cd"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P06/main.tex",
+            "blob_sha": "69d7659cf12c15e0ee8344a32283de45a2aca7e0"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P06/paper.json",
+            "blob_sha": "c427543985dc173522216e4382662f77aa7e9e13"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P06/references.bib",
+            "blob_sha": "6825a0e40482e0bcd11ff6c54ebf2bd9f4f3058f"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P06/study.md",
+            "blob_sha": "99a3a0c857a69179cce1e31e2bd0597fdcd5e6d7"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P06/study.yaml",
+            "blob_sha": "6f2f2121a2280284a942bd6c5b1e90ca6f1dd7d1"
+          }
+        ]
+      }
     },
     {
       "id": "MSC-RGBT-P07",
       "owner_repository": "MatPomGit/msc-rgbt",
-      "source_path": "publications/P07/protocol/README.md",
-      "source_kind": "research_protocol_or_proposal",
+      "source_path": "manuscripts/MSC-RGBT-P07/main.tex",
+      "source_kind": "canonical_manuscript_tex",
       "status": "OPTIONAL_HOLD",
-      "local_plan_path": "manuscripts/MSC-RGBT-P07/main.tex",
+      "local_plan_path": null,
       "submodule_path": "projects/msc-rgbt",
-      "source_snapshot_sha": "1cb9ea888f1147cfb26f5d24d60c096479565c48"
+      "source_snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+      "study_plan_path": "manuscripts/MSC-RGBT-P07/main.tex",
+      "transfer": {
+        "origin_repository": "MatPomGit/arc-robo",
+        "origin_commit_sha": "38964459c83223910f9eb83316e35f15294e3238",
+        "files": [
+          {
+            "path": "manuscripts/MSC-RGBT-P07/CHANGELOG.md",
+            "blob_sha": "462f68446917303ce9f020bc1aede2f3b592d1bc"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P07/README.md",
+            "blob_sha": "77098fd090b9494ec666d8a15f3394876184482e"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P07/journal-targets.md",
+            "blob_sha": "0a15bdf71b06ada3e7d44f3cb24d56ad0cbb223c"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P07/main.tex",
+            "blob_sha": "fd22e9103de4e31cfb8d281e669c75952a15907c"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P07/paper.json",
+            "blob_sha": "025d7cbb27e53ea9f790c9d476dcc493c86eeb60"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P07/references.bib",
+            "blob_sha": "02e309694e24ea4a79326ff4a5311d35199c6fc3"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P07/study.md",
+            "blob_sha": "516473f8fe9f570a7bd2a46e23b40ce3b9cef2fb"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P07/study.yaml",
+            "blob_sha": "75e48795fc8314915d6f2b3513ea23dfabf9f532"
+          }
+        ]
+      }
     },
     {
       "id": "MSC-RGBT-P08",
       "owner_repository": "MatPomGit/msc-rgbt",
-      "source_path": "publications/P08/protocol/README.md",
-      "source_kind": "research_protocol_or_proposal",
+      "source_path": "manuscripts/MSC-RGBT-P08/main.tex",
+      "source_kind": "canonical_manuscript_tex",
       "status": "OPTIONAL_HOLD",
-      "local_plan_path": "manuscripts/MSC-RGBT-P08/main.tex",
+      "local_plan_path": null,
       "submodule_path": "projects/msc-rgbt",
-      "source_snapshot_sha": "1cb9ea888f1147cfb26f5d24d60c096479565c48"
+      "source_snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
+      "study_plan_path": "manuscripts/MSC-RGBT-P08/main.tex",
+      "transfer": {
+        "origin_repository": "MatPomGit/arc-robo",
+        "origin_commit_sha": "38964459c83223910f9eb83316e35f15294e3238",
+        "files": [
+          {
+            "path": "manuscripts/MSC-RGBT-P08/CHANGELOG.md",
+            "blob_sha": "b898b15a8654580ae964b7cae9dc23609e365588"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P08/README.md",
+            "blob_sha": "7fe23a55528bdd7ea7d14ca731116e4c0ccc7694"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P08/journal-targets.md",
+            "blob_sha": "1ee36c1723d8545d438d42c96ec20d0d63c91eb1"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P08/main.tex",
+            "blob_sha": "1f04866226073f3217aa0478dc61c4e912fc7d20"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P08/paper.json",
+            "blob_sha": "2fb082007c3bca2a40ce9f7685b6f96aba20ba13"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P08/references.bib",
+            "blob_sha": "1529378ae315934131c448e86a3571e6a8bc9e9a"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P08/study.md",
+            "blob_sha": "fcefebe38fe040784da16a68e1975c0d3245df38"
+          },
+          {
+            "path": "manuscripts/MSC-RGBT-P08/study.yaml",
+            "blob_sha": "f9d03985f01c2637c40b54662bd8a77f9b7ef1d8"
+          }
+        ]
+      }
     },
     {
       "id": "MSC-RVI-P01",
       "owner_repository": "MatPomGit/msc-rvi",
-      "source_path": "papers/paper01/manuscript.tex",
-      "source_kind": "tex_placeholder",
+      "source_path": "manuscripts/MSC-RVI-P01/main.tex",
+      "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
-      "local_plan_path": "manuscripts/MSC-RVI-P01/main.tex",
+      "local_plan_path": null,
       "submodule_path": "projects/msc-rvi",
-      "source_snapshot_sha": "a90d4f646fae7a50211be1cada176282cdb84768"
+      "source_snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
+      "study_plan_path": "manuscripts/MSC-RVI-P01/arc-study-plan/main.tex",
+      "transfer": {
+        "origin_repository": "MatPomGit/arc-robo",
+        "origin_commit_sha": "38964459c83223910f9eb83316e35f15294e3238",
+        "files": [
+          {
+            "path": "manuscripts/MSC-RVI-P01/arc-study-plan/CHANGELOG.md",
+            "blob_sha": "db7e4f6b7e3978c03884649cac5dfe2bb77d4810"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P01/arc-study-plan/README.md",
+            "blob_sha": "0d7f751ff639fdabee938fc4f349090bfd457828"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P01/arc-study-plan/journal-targets.md",
+            "blob_sha": "e5931b3edf34f47e889d128bdbe973170313f082"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P01/arc-study-plan/main.tex",
+            "blob_sha": "1e32a5034d3e24f0ab510294952c07a72a77f70e"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P01/arc-study-plan/paper.json",
+            "blob_sha": "8c7319822d38444d5edc9dce8da47ff66c445bed"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P01/arc-study-plan/references.bib",
+            "blob_sha": "2f15a4e47f29c5690c48c1bdb24344ccbe53452e"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P01/arc-study-plan/study.md",
+            "blob_sha": "17f72385f945b3facc947d14d7496dbf86304676"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P01/arc-study-plan/study.yaml",
+            "blob_sha": "3942a7a8628999d6c2155434805066e847840313"
+          }
+        ]
+      }
     },
     {
       "id": "MSC-RVI-P02",
       "owner_repository": "MatPomGit/msc-rvi",
-      "source_path": "papers/paper02/manuscript.tex",
-      "source_kind": "tex_placeholder",
+      "source_path": "manuscripts/MSC-RVI-P02/main.tex",
+      "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
-      "local_plan_path": "manuscripts/MSC-RVI-P02/main.tex",
+      "local_plan_path": null,
       "submodule_path": "projects/msc-rvi",
-      "source_snapshot_sha": "a90d4f646fae7a50211be1cada176282cdb84768"
+      "source_snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
+      "study_plan_path": "manuscripts/MSC-RVI-P02/arc-study-plan/main.tex",
+      "transfer": {
+        "origin_repository": "MatPomGit/arc-robo",
+        "origin_commit_sha": "38964459c83223910f9eb83316e35f15294e3238",
+        "files": [
+          {
+            "path": "manuscripts/MSC-RVI-P02/arc-study-plan/CHANGELOG.md",
+            "blob_sha": "b037aecc174ed01307582d0d1fef8280c581cf7d"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P02/arc-study-plan/README.md",
+            "blob_sha": "cd47dd13826e7e8b3d0de97b198c6378cb14963a"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P02/arc-study-plan/journal-targets.md",
+            "blob_sha": "fb10aa4067706616da94fb2bbfb9b6415812578b"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P02/arc-study-plan/main.tex",
+            "blob_sha": "b139a5176d1c3792e3ec2f2249679b94d19cd52d"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P02/arc-study-plan/paper.json",
+            "blob_sha": "4d39b22c9855c350f93414abc08dccb33f9c501d"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P02/arc-study-plan/references.bib",
+            "blob_sha": "737c2b7e0a545af5abbf9475232687fe00e2aa12"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P02/arc-study-plan/study.md",
+            "blob_sha": "eb5f95c787c4bf1f6e898419a3f396a1af61e929"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P02/arc-study-plan/study.yaml",
+            "blob_sha": "f11c02b2cc4d1bbe0b0ed41af710a32373cc3717"
+          }
+        ]
+      }
     },
     {
       "id": "MSC-RVI-P03",
       "owner_repository": "MatPomGit/msc-rvi",
-      "source_path": "papers/paper03/manuscript.tex",
-      "source_kind": "tex_placeholder",
+      "source_path": "manuscripts/MSC-RVI-P03/main.tex",
+      "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
-      "local_plan_path": "manuscripts/MSC-RVI-P03/main.tex",
+      "local_plan_path": null,
       "submodule_path": "projects/msc-rvi",
-      "source_snapshot_sha": "a90d4f646fae7a50211be1cada176282cdb84768"
+      "source_snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
+      "study_plan_path": "manuscripts/MSC-RVI-P03/arc-study-plan/main.tex",
+      "transfer": {
+        "origin_repository": "MatPomGit/arc-robo",
+        "origin_commit_sha": "38964459c83223910f9eb83316e35f15294e3238",
+        "files": [
+          {
+            "path": "manuscripts/MSC-RVI-P03/arc-study-plan/CHANGELOG.md",
+            "blob_sha": "95ab92d574e8067be8d74a6558d2a1f09b07fc41"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P03/arc-study-plan/README.md",
+            "blob_sha": "700947b23f8832a5b1b69abffe49b6c98ae61ea1"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P03/arc-study-plan/journal-targets.md",
+            "blob_sha": "afad0c64d44ec00221bb3e2f83d5ca016faf0f58"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P03/arc-study-plan/main.tex",
+            "blob_sha": "6e608539e2fdd1ff52037214dc805bc7e1136f6d"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P03/arc-study-plan/paper.json",
+            "blob_sha": "e5287e81dcd7556363437ef26f102f0734d3d13a"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P03/arc-study-plan/references.bib",
+            "blob_sha": "5327f1ca8dec61aeede25ebc7a3dce7666b3832e"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P03/arc-study-plan/study.md",
+            "blob_sha": "7a22d9383313fa6d6e6106b0217e0747ade24ca1"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P03/arc-study-plan/study.yaml",
+            "blob_sha": "dda1e5cd36f695d69ef9de945e4b1bc1e787c96f"
+          }
+        ]
+      }
     },
     {
       "id": "MSC-RVI-P04",
       "owner_repository": "MatPomGit/msc-rvi",
-      "source_path": "papers/paper04/manuscript.tex",
-      "source_kind": "tex_placeholder",
+      "source_path": "manuscripts/MSC-RVI-P04/main.tex",
+      "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
-      "local_plan_path": "manuscripts/MSC-RVI-P04/main.tex",
+      "local_plan_path": null,
       "submodule_path": "projects/msc-rvi",
-      "source_snapshot_sha": "a90d4f646fae7a50211be1cada176282cdb84768"
+      "source_snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
+      "study_plan_path": "manuscripts/MSC-RVI-P04/arc-study-plan/main.tex",
+      "transfer": {
+        "origin_repository": "MatPomGit/arc-robo",
+        "origin_commit_sha": "38964459c83223910f9eb83316e35f15294e3238",
+        "files": [
+          {
+            "path": "manuscripts/MSC-RVI-P04/arc-study-plan/CHANGELOG.md",
+            "blob_sha": "b97eecab36545307b0068f7fcb76b776e9cc49d1"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P04/arc-study-plan/README.md",
+            "blob_sha": "8e972a5e36d88017ba0acb672a6668ab1e68ee83"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P04/arc-study-plan/journal-targets.md",
+            "blob_sha": "cce15c8b93ecc42a6a07450329a9bc8e6b928fe1"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P04/arc-study-plan/main.tex",
+            "blob_sha": "000d0d3ab078b924eb1940723eed034d1fab17d5"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P04/arc-study-plan/paper.json",
+            "blob_sha": "12587603b553ce6aa085addfe3fe30c7452e9ab8"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P04/arc-study-plan/references.bib",
+            "blob_sha": "e4fa1dda3fc8952c44e929587ccde54e2bed9bc8"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P04/arc-study-plan/study.md",
+            "blob_sha": "07acc6d1d31251db481d302c0b5c7fe4c66f85e2"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P04/arc-study-plan/study.yaml",
+            "blob_sha": "a1ce984ebcd6e7847f920df2d5931e9f1e78189a"
+          }
+        ]
+      }
     },
     {
       "id": "MSC-RVI-P05",
       "owner_repository": "MatPomGit/msc-rvi",
-      "source_path": "papers/paper05/manuscript.tex",
-      "source_kind": "tex_placeholder",
+      "source_path": "manuscripts/MSC-RVI-P05/main.tex",
+      "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
-      "local_plan_path": "manuscripts/MSC-RVI-P05/main.tex",
+      "local_plan_path": null,
       "submodule_path": "projects/msc-rvi",
-      "source_snapshot_sha": "a90d4f646fae7a50211be1cada176282cdb84768"
+      "source_snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
+      "study_plan_path": "manuscripts/MSC-RVI-P05/arc-study-plan/main.tex",
+      "transfer": {
+        "origin_repository": "MatPomGit/arc-robo",
+        "origin_commit_sha": "38964459c83223910f9eb83316e35f15294e3238",
+        "files": [
+          {
+            "path": "manuscripts/MSC-RVI-P05/arc-study-plan/CHANGELOG.md",
+            "blob_sha": "43e557282d981cc835b170d2fa7b0598e546fada"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P05/arc-study-plan/README.md",
+            "blob_sha": "94ae97c8b8fc85ee48c12a752f6095b93b01db78"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P05/arc-study-plan/journal-targets.md",
+            "blob_sha": "de3fe2e6bf9876773eacecf9c70ae5e9f3f7770d"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P05/arc-study-plan/main.tex",
+            "blob_sha": "8b9b364fce08bafc3b9deacad39f968deda4a300"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P05/arc-study-plan/paper.json",
+            "blob_sha": "e250dba50b92e24b76303a6fa5be21133e5df94a"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P05/arc-study-plan/references.bib",
+            "blob_sha": "3679c738a3ce765e8c95a19ae442d5ada57f2030"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P05/arc-study-plan/study.md",
+            "blob_sha": "40ee353325746887c26885997c5bf686ba1bb4e6"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P05/arc-study-plan/study.yaml",
+            "blob_sha": "15691163a741eb7acae0c6319c7344e327a93b0e"
+          }
+        ]
+      }
     },
     {
       "id": "MSC-RVI-P06",
       "owner_repository": "MatPomGit/msc-rvi",
-      "source_path": "papers/paper06/manuscript.tex",
-      "source_kind": "tex_placeholder",
+      "source_path": "manuscripts/MSC-RVI-P06/main.tex",
+      "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
-      "local_plan_path": "manuscripts/MSC-RVI-P06/main.tex",
+      "local_plan_path": null,
       "submodule_path": "projects/msc-rvi",
-      "source_snapshot_sha": "a90d4f646fae7a50211be1cada176282cdb84768"
+      "source_snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
+      "study_plan_path": "manuscripts/MSC-RVI-P06/arc-study-plan/main.tex",
+      "transfer": {
+        "origin_repository": "MatPomGit/arc-robo",
+        "origin_commit_sha": "38964459c83223910f9eb83316e35f15294e3238",
+        "files": [
+          {
+            "path": "manuscripts/MSC-RVI-P06/arc-study-plan/CHANGELOG.md",
+            "blob_sha": "4d00bafd2e0effc8d83c0e8ab452e0d1e1579ca4"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P06/arc-study-plan/README.md",
+            "blob_sha": "d0463cf237bc422590f1bc3ff951d38e9977894c"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P06/arc-study-plan/journal-targets.md",
+            "blob_sha": "88a87b5280ee1e5d6e8383f7588e5781df30f1e9"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P06/arc-study-plan/main.tex",
+            "blob_sha": "1425f37d3143ba902b7e7d211cc0e07c5f497167"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P06/arc-study-plan/paper.json",
+            "blob_sha": "0b3f94213b4c9dbdaba08d6ba0cb50e1761b760c"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P06/arc-study-plan/references.bib",
+            "blob_sha": "a6c0108325efa28b2795916c855ceb93287a8754"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P06/arc-study-plan/study.md",
+            "blob_sha": "7ac10e171777f5561cbcf8e0a207a1046a5e0d20"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P06/arc-study-plan/study.yaml",
+            "blob_sha": "dd1d7c9d8860dcba3316efdf586a1cf9085abe60"
+          }
+        ]
+      }
     },
     {
       "id": "MSC-RVI-P07",
       "owner_repository": "MatPomGit/msc-rvi",
-      "source_path": "papers/paper07/manuscript.tex",
-      "source_kind": "tex_placeholder",
+      "source_path": "manuscripts/MSC-RVI-P07/main.tex",
+      "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
-      "local_plan_path": "manuscripts/MSC-RVI-P07/main.tex",
+      "local_plan_path": null,
       "submodule_path": "projects/msc-rvi",
-      "source_snapshot_sha": "a90d4f646fae7a50211be1cada176282cdb84768"
+      "source_snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
+      "study_plan_path": "manuscripts/MSC-RVI-P07/arc-study-plan/main.tex",
+      "transfer": {
+        "origin_repository": "MatPomGit/arc-robo",
+        "origin_commit_sha": "38964459c83223910f9eb83316e35f15294e3238",
+        "files": [
+          {
+            "path": "manuscripts/MSC-RVI-P07/arc-study-plan/CHANGELOG.md",
+            "blob_sha": "e4950e8463b021175a3340098c5f85184e836e55"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P07/arc-study-plan/README.md",
+            "blob_sha": "a569cfd840c6ea0033dc2501ece918abadafca31"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P07/arc-study-plan/journal-targets.md",
+            "blob_sha": "53efa257e6276c6bd5c76266c9966fe624ff0f69"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P07/arc-study-plan/main.tex",
+            "blob_sha": "1cab3a31b13d7a1a7bf5afb8e80814954aafdb50"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P07/arc-study-plan/paper.json",
+            "blob_sha": "f332c1ea52acc07c7d96570c548c237ef71be7b2"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P07/arc-study-plan/references.bib",
+            "blob_sha": "ff8984d30e6fd2d13d37e28761fa65faa22309af"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P07/arc-study-plan/study.md",
+            "blob_sha": "f331edeb7c651b1e33f6b26bd99b18d3312d963e"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P07/arc-study-plan/study.yaml",
+            "blob_sha": "a2b110e397923c2d4ace385a2fbcd8cbcb7398b2"
+          }
+        ]
+      }
     },
     {
       "id": "MSC-RVI-P08",
       "owner_repository": "MatPomGit/msc-rvi",
-      "source_path": "papers/paper08/manuscript.tex",
-      "source_kind": "tex_placeholder",
+      "source_path": "manuscripts/MSC-RVI-P08/main.tex",
+      "source_kind": "canonical_manuscript_tex",
       "status": "PLANNED",
-      "local_plan_path": "manuscripts/MSC-RVI-P08/main.tex",
+      "local_plan_path": null,
       "submodule_path": "projects/msc-rvi",
-      "source_snapshot_sha": "a90d4f646fae7a50211be1cada176282cdb84768"
+      "source_snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
+      "study_plan_path": "manuscripts/MSC-RVI-P08/arc-study-plan/main.tex",
+      "transfer": {
+        "origin_repository": "MatPomGit/arc-robo",
+        "origin_commit_sha": "38964459c83223910f9eb83316e35f15294e3238",
+        "files": [
+          {
+            "path": "manuscripts/MSC-RVI-P08/arc-study-plan/CHANGELOG.md",
+            "blob_sha": "f378068565e016183608c6f7e88c5cabd0b7037e"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P08/arc-study-plan/README.md",
+            "blob_sha": "ab2172a0ecc08ba51d7a512a19d787914b4e6680"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P08/arc-study-plan/journal-targets.md",
+            "blob_sha": "2a9af3b31f7ff83591b3284488f3e7466c28414d"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P08/arc-study-plan/main.tex",
+            "blob_sha": "79c0bc9798bf534d4aee274eed58e11c4aea6b44"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P08/arc-study-plan/paper.json",
+            "blob_sha": "78350dcad84ca3344d471bc8fa169a96d73c6166"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P08/arc-study-plan/references.bib",
+            "blob_sha": "26537cdda224c604c0be1e6d3a0ea519af9aa7e0"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P08/arc-study-plan/study.md",
+            "blob_sha": "baae87b6d939a01904e12478b25eb52f85431d57"
+          },
+          {
+            "path": "manuscripts/MSC-RVI-P08/arc-study-plan/study.yaml",
+            "blob_sha": "7ef0b5bd6d4becdcef96539eb2e3cb4d1193ebf7"
+          }
+        ]
+      }
     },
     {
       "id": "MSC-RVI-P09",
@@ -285,32 +1299,149 @@
     {
       "id": "MSC-S4D-P01",
       "owner_repository": "MatPomGit/msc-s4d-tam",
-      "source_path": "manuscript/main.tex",
-      "source_kind": "existing_manuscript_tex",
+      "source_path": "manuscripts/MSC-S4D-P01/main.tex",
+      "source_kind": "canonical_manuscript_tex",
       "status": "DRAFT",
-      "local_plan_path": "manuscripts/MSC-S4D-P01/main.tex",
+      "local_plan_path": null,
       "submodule_path": "projects/msc-s4d-tam",
-      "source_snapshot_sha": "82fd3fc3c4fc8d3a6f7eda50b202802a0dcc8fdd"
+      "source_snapshot_sha": "d8ef40890cc6f92647fbe0889622afc5fcede928",
+      "study_plan_path": "manuscripts/MSC-S4D-P01/arc-study-plan/main.tex",
+      "transfer": {
+        "origin_repository": "MatPomGit/arc-robo",
+        "origin_commit_sha": "38964459c83223910f9eb83316e35f15294e3238",
+        "files": [
+          {
+            "path": "manuscripts/MSC-S4D-P01/arc-study-plan/CHANGELOG.md",
+            "blob_sha": "d320a76921cc45442fbf639b5bf7b217e36a6e47"
+          },
+          {
+            "path": "manuscripts/MSC-S4D-P01/arc-study-plan/README.md",
+            "blob_sha": "1e5227b2b3b439f066dd77a482f6fc20d38d8de0"
+          },
+          {
+            "path": "manuscripts/MSC-S4D-P01/arc-study-plan/journal-targets.md",
+            "blob_sha": "cb3f0d3b159995d974f1a5c930e36eab7c42288d"
+          },
+          {
+            "path": "manuscripts/MSC-S4D-P01/arc-study-plan/main.tex",
+            "blob_sha": "1adb3f3bdbdebe74839f52130e42c0be95d6d872"
+          },
+          {
+            "path": "manuscripts/MSC-S4D-P01/arc-study-plan/paper.json",
+            "blob_sha": "258fd37b9fa686442060ff8bc7cdfd1384f46b96"
+          },
+          {
+            "path": "manuscripts/MSC-S4D-P01/arc-study-plan/references.bib",
+            "blob_sha": "33c66ec5c6af42009164b35b7f84cc0c8cebcc63"
+          },
+          {
+            "path": "manuscripts/MSC-S4D-P01/arc-study-plan/study.md",
+            "blob_sha": "6c16401c9439f400bc47dc0f64b11ca89a10b71b"
+          },
+          {
+            "path": "manuscripts/MSC-S4D-P01/arc-study-plan/study.yaml",
+            "blob_sha": "af74c84abdc4dcaf499cc1fe3bff673e3b1a55bb"
+          }
+        ]
+      }
     },
     {
       "id": "MSC-S4D-P02",
       "owner_repository": "MatPomGit/msc-s4d-tam",
-      "source_path": "manuscripts/FUTURE_RESEARCH_PROPOSALS.md",
-      "source_kind": "research_protocol_or_proposal",
+      "source_path": "manuscripts/MSC-S4D-P02/main.tex",
+      "source_kind": "canonical_manuscript_tex",
       "status": "IDEA_HOLD",
-      "local_plan_path": "manuscripts/MSC-S4D-P02/main.tex",
+      "local_plan_path": null,
       "submodule_path": "projects/msc-s4d-tam",
-      "source_snapshot_sha": "82fd3fc3c4fc8d3a6f7eda50b202802a0dcc8fdd"
+      "source_snapshot_sha": "d8ef40890cc6f92647fbe0889622afc5fcede928",
+      "study_plan_path": "manuscripts/MSC-S4D-P02/main.tex",
+      "transfer": {
+        "origin_repository": "MatPomGit/arc-robo",
+        "origin_commit_sha": "38964459c83223910f9eb83316e35f15294e3238",
+        "files": [
+          {
+            "path": "manuscripts/MSC-S4D-P02/CHANGELOG.md",
+            "blob_sha": "ee4ded9273024b3e68f8cffc3b855facd2360a47"
+          },
+          {
+            "path": "manuscripts/MSC-S4D-P02/README.md",
+            "blob_sha": "86c10d98746504ca1362b98ac415c919bf450102"
+          },
+          {
+            "path": "manuscripts/MSC-S4D-P02/journal-targets.md",
+            "blob_sha": "9e2ac779d2671bd1d64975732bc11168f82fa19f"
+          },
+          {
+            "path": "manuscripts/MSC-S4D-P02/main.tex",
+            "blob_sha": "a470828fdacaa1fb47e951f67b58af943655c44d"
+          },
+          {
+            "path": "manuscripts/MSC-S4D-P02/paper.json",
+            "blob_sha": "683a0837779cf51eddb2053a0c2cd883473f68dc"
+          },
+          {
+            "path": "manuscripts/MSC-S4D-P02/references.bib",
+            "blob_sha": "2d6f37475a883c84e064260a954926fb646b6c5e"
+          },
+          {
+            "path": "manuscripts/MSC-S4D-P02/study.md",
+            "blob_sha": "e21e061cd97470c2bc7591e278b00dae2813932d"
+          },
+          {
+            "path": "manuscripts/MSC-S4D-P02/study.yaml",
+            "blob_sha": "1a3b47f6bdaac3a8284fa458834e8ff657451279"
+          }
+        ]
+      }
     },
     {
       "id": "MSC-S4D-P03",
       "owner_repository": "MatPomGit/msc-s4d-tam",
-      "source_path": "manuscripts/FUTURE_RESEARCH_PROPOSALS.md",
-      "source_kind": "research_protocol_or_proposal",
+      "source_path": "manuscripts/MSC-S4D-P03/main.tex",
+      "source_kind": "canonical_manuscript_tex",
       "status": "IDEA_HOLD",
-      "local_plan_path": "manuscripts/MSC-S4D-P03/main.tex",
+      "local_plan_path": null,
       "submodule_path": "projects/msc-s4d-tam",
-      "source_snapshot_sha": "82fd3fc3c4fc8d3a6f7eda50b202802a0dcc8fdd"
+      "source_snapshot_sha": "d8ef40890cc6f92647fbe0889622afc5fcede928",
+      "study_plan_path": "manuscripts/MSC-S4D-P03/main.tex",
+      "transfer": {
+        "origin_repository": "MatPomGit/arc-robo",
+        "origin_commit_sha": "38964459c83223910f9eb83316e35f15294e3238",
+        "files": [
+          {
+            "path": "manuscripts/MSC-S4D-P03/CHANGELOG.md",
+            "blob_sha": "c6ce1b9d848e8a98a416f4b0a2bddcc2cba6b5fe"
+          },
+          {
+            "path": "manuscripts/MSC-S4D-P03/README.md",
+            "blob_sha": "f67878ca59e9261473511d0d01c43af6b2135faf"
+          },
+          {
+            "path": "manuscripts/MSC-S4D-P03/journal-targets.md",
+            "blob_sha": "e80bd6230dc2d185c05f48c4604c2ee487588db4"
+          },
+          {
+            "path": "manuscripts/MSC-S4D-P03/main.tex",
+            "blob_sha": "8e631df4e4a30e206e5099f58cafa6584c080d19"
+          },
+          {
+            "path": "manuscripts/MSC-S4D-P03/paper.json",
+            "blob_sha": "1997a235a3ab752dae7d1f6b68d2f965c9372d71"
+          },
+          {
+            "path": "manuscripts/MSC-S4D-P03/references.bib",
+            "blob_sha": "ac5244b4a359bfd6b326ef9309e004d64c630560"
+          },
+          {
+            "path": "manuscripts/MSC-S4D-P03/study.md",
+            "blob_sha": "f6d53bb0277a6ec7561bab4bd24d1bf6a061ceae"
+          },
+          {
+            "path": "manuscripts/MSC-S4D-P03/study.yaml",
+            "blob_sha": "693664c3a6d816f331ee4152df57bb68fe8c9589"
+          }
+        ]
+      }
     },
     {
       "id": "MSC-ZAH-P05",

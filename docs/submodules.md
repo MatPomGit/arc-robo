@@ -28,4 +28,4 @@ Prywatny submoduł nie jest publikowany w katalogu Pages. Danych, wygenerowanych
 
 ## Własność manuskryptów
 
-`config/manuscript-owners.json` przypisuje 32 pozycje do repozytoriów i aktualnych przypiętych źródeł. Lokalny plan nie zastępuje źródłowego manuskryptu. Historyczny `source_manifest.json` pozostaje bez zmian. Szkice lokalne należy zachować do czasu zweryfikowanego przeniesienia ich treści do projektu źródłowego; nie są drugą wersją kanoniczną. Nazwa `msc-s4d-tam` jest aktualna, a `msc-s4d` pozostaje niepotwierdzonym celem zmiany nazwy.
+`config/manuscript-owners.json` przypisuje 32 pozycje: 29 do submodułów, 3 do ARC. Każdy zewnętrzny manuskrypt ma ścieżkę `manuscripts/MSC-*/main.tex`; pierwotny plan może znajdować się w `arc-study-plan/`. Rejestr zawiera pokwitowania transferu 232 plików według Git blob SHA. Nie kopiuj treści prywatnych do publicznego ARC. Historyczne źródła zachowują dokładne SHA; ścieżka lokalnego planu jest aktualizowana oddzielnie. Nazwa `msc-s4d-tam` jest aktualna, a `msc-s4d` pozostaje niepotwierdzonym celem zmiany nazwy.

@@ -1,6 +1,6 @@
 """Read-only migration preflight for the 31 ARC Robo research references.
 
-This tool does not migrate, assign canonical ownership, or publish.
+This tool validates the historical source inventory and active local plans; it does not publish.
 """
 from __future__ import annotations
 
@@ -135,8 +135,8 @@ def audit(root: Path = ROOT) -> dict:
 
     return {
         "inventory_status": "PASS" if not problems else "FAIL",
-        "migration_status": "BLOCKED",
-        "migration_ready": False,
+        "migration_status": "FAIL" if problems else "INTEGRATED",
+        "migration_ready": not problems,
         "schema_version": program.get("schema_version"),
         "record_count": len(records),
         "local_plan_count": len(plans),
@@ -146,9 +146,7 @@ def audit(root: Path = ROOT) -> dict:
         "external_reference_count": sum(not x.get("local_plan_path") for x in records),
         "research_lines": dict(sorted(counts.items())),
         "unresolved_decisions": [
-            "canonical_owner_for_each_msc",
             "research_and_publication_status_mapping",
-            "source_repo_not_necessarily_canonical_owner",
         ],
         "findings": sorted(set(problems)),
     }

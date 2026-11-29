@@ -12,7 +12,7 @@ def main():
     program.validate(load("program.json"))
     validator = Draft202012Validator(load("schemas/paper.v3.schema.json"))
     manifest = load("manuscripts/source_manifest.json")
-    expected = {p["id"] for p in manifest["papers"] + manifest["local_only_plans"]}
+    expected = {p["id"] for p in manifest["papers"] + manifest["local_only_plans"] if p.get("local_plan_path")}
     paths = sorted(ROOT.glob("manuscripts/MSC-*/paper.json"))
     assert {p.parent.name for p in paths} == expected
     for path in paths:

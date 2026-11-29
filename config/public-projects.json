@@ -13,7 +13,7 @@
       "visibility": "private",
       "public_listing": false,
       "default_branch": "main",
-      "snapshot_sha": "7eec03e32ca642fbc146fb3c8f286aa63e77f8f9",
+      "snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
       "pages_url": null,
       "submodule_path": "projects/msc-hri-safety"
     },
@@ -29,7 +29,7 @@
       "visibility": "public",
       "public_listing": false,
       "default_branch": "main",
-      "snapshot_sha": "1cb9ea888f1147cfb26f5d24d60c096479565c48",
+      "snapshot_sha": "6bcd73d722e39ceed3c30d5e5a0580759e214cb6",
       "pages_url": null,
       "submodule_path": "projects/msc-rgbt"
     },
@@ -45,7 +45,7 @@
       "visibility": "public",
       "public_listing": false,
       "default_branch": "main",
-      "snapshot_sha": "a90d4f646fae7a50211be1cada176282cdb84768",
+      "snapshot_sha": "4af30ca459c354359f31df51651abb08468e53cc",
       "pages_url": null,
       "submodule_path": "projects/msc-rvi"
     },
@@ -61,7 +61,7 @@
       "visibility": "public",
       "public_listing": false,
       "default_branch": "main",
-      "snapshot_sha": "82fd3fc3c4fc8d3a6f7eda50b202802a0dcc8fdd",
+      "snapshot_sha": "d8ef40890cc6f92647fbe0889622afc5fcede928",
       "pages_url": null,
       "submodule_path": "projects/msc-s4d-tam"
     }
