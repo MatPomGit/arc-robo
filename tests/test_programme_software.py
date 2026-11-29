@@ -24,7 +24,7 @@ class ProgrammeSoftwareTests(unittest.TestCase):
             self.assertIsNone(item["snapshot_sha"])
             self.assertFalse(set(item["dependencies"]) & excluded)
 
-        docs = (ROOT / "software/README.md").read_text()
+        docs = (ROOT / "docs/software.md").read_text()
         for record in records:
             self.assertEqual("public", record["visibility"])
             self.assertEqual("Apache-2.0", record["license_spdx"])
