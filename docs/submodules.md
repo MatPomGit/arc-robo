@@ -25,3 +25,7 @@ Rejestr `config/public-projects.json` zawiera `submodule_path` i dokładny `snap
 `python scripts/bootstrap.py --mode audit-live` porównuje aktualny zdalny HEAD z migawką bez zmiany checkoutu. Brak uprawnień jest raportowany jako UNAVAILABLE, nie CURRENT.
 
 Prywatny submoduł nie jest publikowany w katalogu Pages. Danych, wygenerowanych plików ani kodu z niego nie należy kopiować do publicznego repozytorium.
+
+## Zmiana nazw repozytoriów
+
+[Rejestr planowanej migracji nazw](../config/repository-renames.json) rozróżnia bieżące i docelowe nazwy. Do potwierdzenia zmiany nazwy na GitHub obowiązują dotychczasowe adresy i ścieżka submodułu. Po zmianie zweryfikować tożsamość repozytorium i dostępność przypiętych commitów. Zmienić adresy bieżących powiązań oraz ścieżkę HRI atomowo, nie zmieniając historycznych SHA w manifeście źródeł.

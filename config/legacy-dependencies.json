@@ -24,9 +24,7 @@
       "role": "Wspólny adapter integracji i telemetrii ROS 2; transport komunikatów i kontrakty danych.",
       "relation": "candidate",
       "declared_consumers": [
-        "app-ros-monitor",
-        "robo-vision",
-        "alf-vis"
+        "app-ros-monitor"
       ]
     },
     {
@@ -69,44 +67,40 @@
       "role": "Monitorowanie i diagnostyka telemetrii ROS 2; obowiązuje klasyfikacja danych projektu.",
       "relation": "candidate",
       "declared_consumers": []
-    },
+    }
+  ],
+  "program_tools_snapshot_date": "2026-11-29",
+  "planned_components": [
     {
-      "id": "robo-vision",
-      "kind": "application",
-      "repository": "MatPomGit/robo-vision",
-      "url": "https://github.com/MatPomGit/robo-vision",
-      "default_branch": "main",
-      "snapshot_sha": "6e8e7cec32648016418d25e27f4b3ec98b93c24b",
-      "declared_version": null,
-      "license_spdx": "Apache-2.0",
-      "visibility": "public",
-      "research_lines": [
-        "perception",
-        "inspection"
-      ],
-      "role": "Detekcja i śledzenie markerów, estymacja pozy oraz integracja z ROS 2.",
-      "relation": "candidate",
-      "declared_consumers": []
-    },
-    {
-      "id": "alf-vis",
+      "id": "lib-robot-perception",
       "kind": "library",
-      "repository": "MatPomGit/alf-vis",
-      "url": "https://github.com/MatPomGit/alf-vis",
-      "default_branch": "main",
-      "snapshot_sha": "813755931423e01f68b6a669ad381a3af67a699a",
-      "declared_version": null,
-      "license_spdx": "Apache-2.0",
-      "visibility": "public",
+      "state": "repository_pending",
+      "snapshot_sha": null,
+      "dependencies": [],
       "research_lines": [
         "perception",
         "inspection",
-        "hri-safety"
+        "hri-safety",
+        "navigation"
       ],
-      "role": "Percepcja RGB-D, detekcja, śledzenie, kalibracja i analiza jakości obrazów.",
-      "relation": "candidate",
-      "declared_consumers": []
+      "scope": "Niezależna od ROS 2 warstwa danych RGB, RGB-D i LWIR, kalibracji, synchronizacji, oceny jakości i algorytmów percepcji."
+    },
+    {
+      "id": "app-robot-perception",
+      "kind": "application",
+      "state": "repository_pending",
+      "snapshot_sha": null,
+      "dependencies": [
+        "lib-robot-perception",
+        "lib-ros"
+      ],
+      "research_lines": [
+        "perception",
+        "inspection",
+        "hri-safety",
+        "navigation"
+      ],
+      "scope": "Akwizycja, podgląd, zapis i analiza danych sensorycznych; obsługa nagrań oraz opcjonalna integracja ROS 2. Bez sterowania ruchem robota."
     }
-  ],
-  "program_tools_snapshot_date": "2026-11-29"
+  ]
 }

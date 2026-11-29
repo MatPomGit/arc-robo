@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "date": "2026-11-29",
+  "state": "pending_owner_rename",
+  "repositories": [
+    {
+      "current": "MatPomGit/arc-hri-safety",
+      "target": "MatPomGit/msc-hri-safety",
+      "visibility": "private",
+      "submodule_current": "projects/arc-hri-safety",
+      "submodule_target": "projects/msc-hri-safety"
+    },
+    {
+      "current": "MatPomGit/arc-rvi",
+      "target": "MatPomGit/msc-rvi",
+      "visibility": "public"
+    },
+    {
+      "current": "MatPomGit/arc-rgbt",
+      "target": "MatPomGit/msc-rgbt",
+      "visibility": "public"
+    },
+    {
+      "current": "MatPomGit/arc-s4d-tam",
+      "target": "MatPomGit/msc-s4d",
+      "visibility": "public"
+    }
+  ],
+  "policy": "After confirmed rename, verify repository identity and access, update live registry URLs, HRI gitlink path and .gitmodules together, and retain exact historical source repository names, paths and SHA values in source_manifest.json. Never infer a new research status from rename."
+}
