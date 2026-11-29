@@ -8,14 +8,15 @@ Powiązane komponenty są rozwijane niezależnie. Poniższe repozytoria stanowi�
 | [app-ros-sim](https://github.com/MatPomGit/app-ros-sim) | Aplikacja | Środowisko testów symulacyjnych ROS 2 Jazzy i Gazebo Harmonic; nie zastępuje walidacji fizycznej. | [7f8a9bb6](https://github.com/MatPomGit/app-ros-sim/commit/7f8a9bb693f1f6e228297d90e851dfb235de7059) |
 | [app-ros-monitor](https://github.com/MatPomGit/app-ros-monitor) | Aplikacja | Monitorowanie i diagnostyka telemetrii ROS 2; obowiązuje klasyfikacja danych projektu. | [f71fdbc3](https://github.com/MatPomGit/app-ros-monitor/commit/f71fdbc3091a0e54572cc708220f0c67f88cc939) |
 
-## Planowane komponenty dedykowane
+| [lib-prct](https://github.com/MatPomGit/lib-prct) | Biblioteka | Niezależne kontrakty ramek RGB, głębi i LWIR, statystyki poprawnych próbek oraz parowanie na wspólnym zegarze. | [42b246ae](https://github.com/MatPomGit/lib-prct/commit/42b246aeb5d7f95662e377b7071eaa811b6b1d26) |
+
+## Planowany komponent aplikacyjny
 
 | Komponent | Zakres |
 | --- | --- |
-| `lib-robot-perception` | Kontrakty ramek, zegarów i jednostek, synchronizacja, kalibracja, jakość obrazu, niezależne algorytmy RGB/RGB-D/LWIR. |
-| `app-robot-perception` | Odczyt nagrań, podgląd i zapis strumieni, konfiguracja oraz eksport metryk. Integracja z ROS 2 przez `lib-ros`. |
+| `app-robo-perception` | Odczyt nagrań, podgląd i zapis strumieni, konfiguracja oraz eksport metryk. Integracja z ROS 2 przez `lib-ros`. |
 
-Biblioteka nie zależy od GUI, ROS 2 ani aparatury. Aplikacja korzysta z jej publicznego API; nie duplikuje algorytmów. Współrzędne, kalibracja, czas i niepewność muszą być jawne; fuzja wymaga zweryfikowanego wyrównania czasowego i przestrzennego. Pierwsza wersja obejmuje testy offline na syntetycznych ramkach, nie wyniki z robota. Repozytoria pozostają planowane do czasu potwierdzenia ich utworzenia i dokładnego SHA.
+Biblioteka nie zależy od GUI, ROS 2 ani aparatury. Aplikacja korzysta z jej publicznego API; nie duplikuje algorytmów. Współrzędne, kalibracja, czas i niepewność muszą być jawne; fuzja wymaga zweryfikowanego wyrównania czasowego i przestrzennego. Pierwsza wersja obejmuje testy offline na syntetycznych ramkach, nie wyniki z robota. Biblioteka ma przypiętą rewizję rozwojową na main. Aplikacja istnieje, a jej pierwsza implementacja oczekuje na scalony i zweryfikowany commit. GUI i akwizycja ROS 2 są planowane.
 
 ## Integracja i odtwarzalność
 
