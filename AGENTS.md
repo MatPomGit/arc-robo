@@ -6,9 +6,9 @@ Czytaj po kolei: `program.json`, `PROJECT_STATE.yaml`, `RESEARCH.md`, `ARCHITECT
 2. Każdy manuskrypt ma jedno repozytorium kanoniczne i jedno `project_id`; odnośniki między programami są `related`, nie drugą kopią.
 3. Przed audytem aktualnego programu wykonaj `python scripts/bootstrap.py --mode audit-live` z uwierzytelnionym dostępem do repozytoriów. Raportuj `CURRENT`, `STALE` i `UNAVAILABLE` osobno. Nie opieraj aktualnej recenzji wyłącznie na starym gitlinku.
 4. Przed odtworzeniem wyników użyj przypiętego commitu i manifestu eksperymentu (`--mode reproduce`). Nigdy nie zastępuj zamrożonego SNAPSHOT aktualnym `main` podczas analizy historycznej.
-5. Nie czytaj ani nie publikuj danych osobowych, surowych EEG/wideo/eye tracking. Źródłem kontraktów sprzętu jest Research Autopilot `catalog/equipment/` i `docs/equipment/`, a sieci `homeserver-infra/docs/infrastructure/network/`.
+5. Nie czytaj ani nie publikuj danych osobowych, surowych EEG/wideo/eye tracking. Źródłem kontraktów sprzętu jest repozytorium `devices`, a sieci `homeserver-infra/docs/infrastructure/network/`.
 6. Rozróżniaj `planned`, `source_written`, `tested`, `hardware_verified`, `submitted`, `published`; nie wymyślaj DOI, etyki, statystyk, potwierdzenia uploadu OSF ani dostępności urządzeń.
-7. Dla każdego PR zachowuj exact SHA, audyt, limity WIP i bramki właścicielskie. Nie uruchamiaj niezweryfikowanych PR na stałych runnerach HomeServer/Andromeda; nie wprowadzaj dodatkowych kosztów.
+7. Dla każdego PR zachowuj exact SHA, audyt, limit 4 PR i 4 aktywnych gałęzi na każde ARC niezależnie, bez sumowania portfela i bramki właścicielskie. Nie uruchamiaj niezweryfikowanych PR na stałych runnerach HomeServer/Andromeda; nie wprowadzaj dodatkowych kosztów.
 8. Automatyzacje publikowania GitHub Pages, przenoszenia projektów i zmian uprawnień wymagają oddzielnej zgody. Nie twórz drugiego schedulera poza Research Autopilot.
 9. Repozytoria prywatne podlegają kontroli dostępu; GitHub App jest planowanym ograniczonym odczytem, nie należy zakładać wdrożonego, nieograniczonego brokera.
 10. Nie kasuj ani nie archiwizuj historycznych repozytoriów bez mapy odwołań i potwierdzenia właściciela.
@@ -19,3 +19,7 @@ Czytaj po kolei: `program.json`, `PROJECT_STATE.yaml`, `RESEARCH.md`, `ARCHITECT
 ## Właściciel naukowy wszystkich własnych publikacji
 
 Każda publikacja, szkic manuskryptu i pozycja portfolio przygotowywana w ramach własnych badań programu musi jawnie wskazywać **Mateusza Pomianka (`MatPomGit`) jako właściciela naukowego** (`scientific_owner`). Kontroluj to podczas zakładania nowej pracy i jej przeglądu w README, metadanych oraz właściwym pliku źródłowym. W deklaracji autorów uwzględnij Mateusza Pomianka, gdy jest rzeczywistym autorem publikacji; zachowaj potwierdzonych współautorów. Nie zmieniaj autorstwa prac zewnętrznych, nie dopisuj fikcyjnych współautorów i nie utożsamiaj właściciela naukowego z lokalizacją kanonicznego repozytorium, prawami autorskimi czy wyłącznym autorstwem. Pusty rejestr portfolio nie jest dowodem braku właściciela. Nie publikuj ani nie zgłaszaj prac bez odrębnych wymaganych zgód.
+
+## Wspólny standard dokumentacji
+
+Stosuj [standard ARC](docs/arc-standard.md) i sprawdzaj `python scripts/validate_arc_standard.py --report` oraz `python scripts/validate_documentation.py`. Własne nowe prace muszą spełniać wspólny kontrakt; zastane braki usuwać bez wymyślania dowodów.
