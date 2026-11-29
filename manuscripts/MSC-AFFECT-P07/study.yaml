@@ -1,0 +1,51 @@
+# Local prospective summary of main.tex and novelty matrix, source 753819cea967985c765ce66849d87cd8d737e194.
+# External canonical protocol, conditional freezes and approvals remain authoritative; local summary is not frozen.
+# Null = not safely extracted; no numerical assumptions were added.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-AFFECT-P07",
+  "study_type": "simulation",
+  "research_question": "Multimodal hand and screen-based gaze observations may simplify teleoperation commands, but ambiguous intent must never bypass an independent motion-safety governor. Can multimodal intent requests increase simulated teleoperation throughput without violating predeclared proximity, speed and collision constraints under ambiguous or missing sensor inputs?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "At unchanged guardian constraints, multimodal request input improves episode-level successful task completion over the strongest preselected single-modality request interface.",
+      "status": "proposed"
+    },
+    {
+      "id": "H2",
+      "statement": "Under conflicting intentions, sensor dropout and delayed commands, an explicit abstention policy reduces the proportion of ambiguous requests forwarded to the governor relative to simple last-command selection.",
+      "status": "proposed"
+    },
+    {
+      "id": "H3",
+      "statement": "The independent monitor detects and forces safe fallback during injected command or transport failures within a predeclared bounded response time; any missed invariant violation is a stop condition, not a tolerable statistical error.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Use a ROS 2 and Gazebo replay or simulation with deterministic speed and distance guards. Represent hand or gaze recognition as a request-only input and inject conflicting commands, packet loss and missing observations.",
+    "unit_of_analysis": "One scripted task episode; repeated frames and actuator updates remain nested within it. A later human pilot treats the participant as a separate clustering factor.",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Difference in task-completion probability between fused and best eligible unimodal interfaces, conditional on independently passing a prespecified safety-invariant test envelope.",
+      "unit": null,
+      "definition": "Difference in task-completion probability between fused and best eligible unimodal interfaces, conditional on independently passing a prespecified safety-invariant test envelope."
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Use paired scenario-level bootstrap intervals or a hierarchical binomial model for successful completion, stratified by task and failure condition. All safety violations are individually reported regardless of confidence intervals; failed runs are not excluded. Compare tail latencies on independently repeated episodes. When human participants or independent trajectories are needed, their number must follow a documented power simulation or precision calculation after a feasible pilot. Report uncertainty, negative results and sensitivity to failure strata. Thresholds, model configurations and exclusion criteria must be frozen before final testing.",
+      "Difference in task-completion probability between fused and best eligible unimodal interfaces, conditional on independently passing a prespecified safety-invariant test envelope. Episode-level randomized crossover; safety failures are binary disqualifiers, not evidence of safe operation at population scale. H1 is the primary scientific hypothesis unless the source protocol states a different frozen confirmatory contrast. H2 and H3 are supporting or exploratory until a prospective multiplicity strategy (e.g., Holm adjustment) is selected. Any sample size, quality boundary, non-inferiority margin, effect threshold or confidence limit not grounded in existing evidence is explicitly pending approval before confirmatory evaluation."
+    ],
+    "validation": "Episode-level randomized crossover; safety failures are binary disqualifiers, not evidence of safe operation at population scale. No deployment to live robot actuation. Require independent monitoring, replayability of all injected faults and a separate hardware safety case if physical trials are proposed. Each study phase will preserve source SHA or release, configuration, labels, independent oracle, random seeds, raw event timing, and an auditable trace from inputs to computed figures. Simulated evidence is distinct from measured hardware outcomes. Participant studies require prior ethical review and consent."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}
