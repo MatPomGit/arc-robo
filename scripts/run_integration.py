@@ -11,7 +11,7 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[1]
-COMPONENTS = ("lib-prct", "lib-ros", "app-robo-perception", "app-ros-monitor", "app-ros-sim")
+COMPONENTS = ("lib-vis", "lib-ros", "app-robo-perception", "app-ros-monitor", "app-ros-sim")
 
 
 def prepare(root):
@@ -98,7 +98,7 @@ def require_isolated():
 def native():
     require_isolated()
     from lib_ros import RosClient
-    from lib_prct import Frame
+    from lib_vis import Frame
     from ros_monitor import graph, health
     from ros_sim.runtime import Simulator
     from ros_sim.profiles import RGBD

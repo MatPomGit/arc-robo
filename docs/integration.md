@@ -29,4 +29,4 @@ Zmienne nie tworzą izolacji; administrator musi ją zapewnić niezależnie. Sce
 | RGB/LWIR i synchronizacja | percepcja | brak modelu LWIR, plan |
 | Interakcje HRI | bezpieczeństwo | brak walidacji scenariusza |
 
-Przypięte wersje ARC różnią się od niektórych deklaracji zależności w aplikacjach. Test jest odbiorem zestawu ARC, nie zastępuje walidacji własnych manifestów aplikacji ani zgody na wydanie. Nie zmieniaj statusu naukowego bez dowodów.
+App-robo-perception i lib-vis mają zgodny pin. Pozostałe aplikacje mogą deklarować inne migawki niż ARC. Test jest odbiorem zestawu ARC, nie zastępuje walidacji własnych manifestów aplikacji ani zgody na wydanie. Nie zmieniaj statusu naukowego bez dowodów.

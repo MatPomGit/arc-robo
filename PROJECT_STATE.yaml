@@ -534,26 +534,26 @@
       }
     },
     {
-      "id": "lib-prct",
+      "id": "lib-vis",
       "kind": "library",
-      "repository": "MatPomGit/lib-prct",
+      "repository": "MatPomGit/lib-vis",
       "relation": "candidate",
-      "snapshot_sha": "52a194eb352f718a422eb9a3e0e300809f903193",
-      "submodule_path": "software/lib-prct",
+      "snapshot_sha": "30e2273f36b7e0f0be439af742d45fc54a7bc4a4",
+      "submodule_path": "software/lib-vis",
       "declared_version": "0.2.0",
       "source_state": {
         "path": "PROJECT_STATE.yaml",
-        "commit": "52a194eb352f718a422eb9a3e0e300809f903193",
+        "commit": "30e2273f36b7e0f0be439af742d45fc54a7bc4a4",
         "updated": "2026-11-29",
         "source_version": "0.2.0",
         "lifecycle": "development",
         "evidence_status": "not_run",
         "device_validation_status": "not_applicable",
         "release_status": "not_released",
-        "next_action": "validate_reference_frame_api",
+        "next_action": "verify_migrated_api_and_consumer_integration",
         "blockers": [
-          "run_local_tests",
-          "verify_third_party_rights_and_release_approval"
+          "verify_third_party_rights_and_release_approval",
+          "real_environment_e2e_not_run"
         ]
       }
     },
@@ -562,12 +562,12 @@
       "kind": "application",
       "repository": "MatPomGit/app-robo-perception",
       "relation": "candidate",
-      "snapshot_sha": "f2c4afdf19d9a03095804c206a3c56afe9aa4672",
+      "snapshot_sha": "3e6165d1f0ae86f3e67961398c9c899129f59e65",
       "submodule_path": "software/app-robo-perception",
       "declared_version": "0.3.0",
       "source_state": {
         "path": "PROJECT_STATE.yaml",
-        "commit": "f2c4afdf19d9a03095804c206a3c56afe9aa4672",
+        "commit": "3e6165d1f0ae86f3e67961398c9c899129f59e65",
         "updated": "2026-11-29",
         "source_version": "0.3.0",
         "lifecycle": "development",

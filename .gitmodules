@@ -19,9 +19,9 @@
 [submodule "software/app-ros-monitor"]
 	path = software/app-ros-monitor
 	url = https://github.com/MatPomGit/app-ros-monitor.git
-[submodule "software/lib-prct"]
-	path = software/lib-prct
-	url = https://github.com/MatPomGit/lib-prct.git
+[submodule "software/lib-vis"]
+	path = software/lib-vis
+	url = https://github.com/MatPomGit/lib-vis.git
 [submodule "software/app-robo-perception"]
 	path = software/app-robo-perception
 	url = https://github.com/MatPomGit/app-robo-perception.git
