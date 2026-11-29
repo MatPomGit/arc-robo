@@ -1,0 +1,29 @@
+# Public concept only; no private submodule content copied.
+{
+  "schema_version": 1,
+  "paper_id": "MSC-HRI-P04",
+  "study_type": "methods",
+  "research_question": "Jak kalibrować zasięgalność człowieka przy zmianach rozkładu i ograniczeniach czasowych?",
+  "hypotheses": [],
+  "design": {
+    "type": "Porównanie offline z kontrolowaną zmianą rozkładu; oddzielić zbiór kalibracyjny od testowego.",
+    "unit_of_analysis": null,
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": null,
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Endpoint i budżet czasowy nieustalone w publicznym szkicu.",
+      "Przed zamrożeniem określić jednostkę niezależną, referencję, miary, reguły wykluczenia, sposób podziału danych, niepewność i analizę wrażliwości."
+    ],
+    "validation": "Publiczny rekord planistyczny na podstawie lokalnego main.tex i study.md. Kanoniczny protokół pozostaje w prywatnym repozytorium. Próby fizyczne tylko po osobnej kwalifikacji bezpieczeństwa. Nie potwierdzono wyników ani zamrożenia protokołu."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}
