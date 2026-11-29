@@ -6,3 +6,5 @@
 - `config/research-lines.json`: lista `lines` z `id`, `title`, `description`. W ARC Neuro należy rozważyć `ndd`, `affect`, `cognition`, `social`, `psychometrics`; nie robić z NDD piątego ARC.
 
 **Publiczne strony** powstają wyłącznie z projektów `public_listing=true`, `visibility=public` i potwierdzoną witryną HTTPS. Repo prywatne nie powinny być indeksowane publicznie bez wyraźnej decyzji.
+
+- `config/legacy-dependencies.json` zawiera również `program_tools`: publiczne, opcjonalne komponenty programu z przypiętym `snapshot_sha`, rolą, liniami badawczymi i stanem licencji. Relacja `candidate` nie oznacza zależności wykonawczej. Faktyczne zależności konkretnych projektów pozostają w grupie `tools` i wymagają dowodów integracji. `declared_consumers` odzwierciedla deklarację repozytorium źródłowego, nie wynik testu zgodności.

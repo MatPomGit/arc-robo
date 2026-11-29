@@ -2,5 +2,111 @@
   "schema_version": 1,
   "tools": [],
   "equipment": [],
-  "datasets": []
+  "datasets": [],
+  "program_tools": [
+    {
+      "id": "lib-ros",
+      "kind": "library",
+      "repository": "MatPomGit/lib-ros",
+      "url": "https://github.com/MatPomGit/lib-ros",
+      "default_branch": "main",
+      "snapshot_sha": "740ec57fd1b878dbdaf020f63894c3527f512d40",
+      "declared_version": "0.2.0",
+      "license_spdx": "UNDECIDED",
+      "visibility": "public",
+      "research_lines": [
+        "perception",
+        "inspection",
+        "hri-safety",
+        "teleoperation",
+        "navigation"
+      ],
+      "role": "Wspólny adapter integracji i telemetrii ROS 2; transport komunikatów i kontrakty danych.",
+      "relation": "candidate",
+      "declared_consumers": [
+        "app-ros-monitor",
+        "robo-vision",
+        "alf-vis"
+      ]
+    },
+    {
+      "id": "app-ros-sim",
+      "kind": "application",
+      "repository": "MatPomGit/app-ros-sim",
+      "url": "https://github.com/MatPomGit/app-ros-sim",
+      "default_branch": "main",
+      "snapshot_sha": "7f8a9bb693f1f6e228297d90e851dfb235de7059",
+      "declared_version": "1.0.0-rc.1",
+      "license_spdx": "UNDECIDED",
+      "visibility": "public",
+      "research_lines": [
+        "inspection",
+        "hri-safety",
+        "teleoperation",
+        "navigation"
+      ],
+      "role": "Środowisko testów symulacyjnych ROS 2 Jazzy i Gazebo Harmonic; nie zastępuje walidacji fizycznej.",
+      "relation": "candidate",
+      "declared_consumers": []
+    },
+    {
+      "id": "app-ros-monitor",
+      "kind": "application",
+      "repository": "MatPomGit/app-ros-monitor",
+      "url": "https://github.com/MatPomGit/app-ros-monitor",
+      "default_branch": "main",
+      "snapshot_sha": "f71fdbc3091a0e54572cc708220f0c67f88cc939",
+      "declared_version": "0.2.0-rc.1",
+      "license_spdx": "UNDECIDED",
+      "visibility": "public",
+      "research_lines": [
+        "perception",
+        "inspection",
+        "hri-safety",
+        "teleoperation",
+        "navigation"
+      ],
+      "role": "Monitorowanie i diagnostyka telemetrii ROS 2; obowiązuje klasyfikacja danych projektu.",
+      "relation": "candidate",
+      "declared_consumers": []
+    },
+    {
+      "id": "robo-vision",
+      "kind": "application",
+      "repository": "MatPomGit/robo-vision",
+      "url": "https://github.com/MatPomGit/robo-vision",
+      "default_branch": "main",
+      "snapshot_sha": "6e8e7cec32648016418d25e27f4b3ec98b93c24b",
+      "declared_version": null,
+      "license_spdx": "Apache-2.0",
+      "visibility": "public",
+      "research_lines": [
+        "perception",
+        "inspection"
+      ],
+      "role": "Detekcja i śledzenie markerów, estymacja pozy oraz integracja z ROS 2.",
+      "relation": "candidate",
+      "declared_consumers": []
+    },
+    {
+      "id": "alf-vis",
+      "kind": "library",
+      "repository": "MatPomGit/alf-vis",
+      "url": "https://github.com/MatPomGit/alf-vis",
+      "default_branch": "main",
+      "snapshot_sha": "813755931423e01f68b6a669ad381a3af67a699a",
+      "declared_version": null,
+      "license_spdx": "Apache-2.0",
+      "visibility": "public",
+      "research_lines": [
+        "perception",
+        "inspection",
+        "hri-safety"
+      ],
+      "role": "Percepcja RGB-D, detekcja, śledzenie, kalibracja i analiza jakości obrazów.",
+      "relation": "candidate",
+      "declared_consumers": []
+    }
+  ],
+  "program_tools_snapshot_date": "2026-11-29"
 }

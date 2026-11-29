@@ -181,6 +181,42 @@ def validate(root: Path, phase: str = "scaffold") -> list[str]:
             if not isinstance(p, dict) or p.get("project_id") not in project_ids or not p.get("ref"):
                 issues.append(f"Invalid {group} dependency reference")
 
+    program_tools = dependencies.get("program_tools", [])
+    if not isinstance(program_tools, list):
+        issues.append("program_tools must be an array")
+        program_tools = []
+    tool_ids = set()
+    for tool in program_tools:
+        if not isinstance(tool, dict):
+            issues.append("Invalid programme tool record")
+            continue
+        ident = tool.get("id")
+        if not isinstance(ident, str) or not IDENTIFIER.fullmatch(ident) or ident in tool_ids:
+            issues.append("Invalid or duplicate programme tool id")
+            continue
+        tool_ids.add(ident)
+        tool_repo = tool.get("repository")
+        if not isinstance(tool_repo, str) or not github_repo_url(tool_repo, tool.get("url", "")):
+            issues.append(f"Invalid programme tool repository: {ident}")
+        if tool.get("visibility") != "public" or tool.get("relation") != "candidate":
+            issues.append(f"Unsafe or unverified programme tool relation: {ident}")
+        if tool.get("kind") not in ("library", "application") or not tool.get("role"):
+            issues.append(f"Invalid programme tool kind/role: {ident}")
+        if not SHA40.fullmatch(str(tool.get("snapshot_sha", ""))):
+            issues.append(f"Invalid programme tool snapshot: {ident}")
+        tool_lines = tool.get("research_lines")
+        if not isinstance(tool_lines, list) or not tool_lines or any(not isinstance(x, str) or x not in lines for x in tool_lines):
+            issues.append(f"Invalid programme tool research lines: {ident}")
+        if not isinstance(tool.get("license_spdx"), str) or not tool["license_spdx"]:
+            issues.append(f"Missing programme tool license status: {ident}")
+        if not isinstance(tool.get("declared_consumers"), list) or any(not isinstance(x, str) for x in tool["declared_consumers"]):
+            issues.append(f"Invalid declared consumer list: {ident}")
+    for tool in program_tools:
+        if isinstance(tool, dict) and isinstance(tool.get("declared_consumers"), list):
+            for consumer in tool["declared_consumers"]:
+                if isinstance(consumer, str) and consumer not in tool_ids:
+                    issues.append(f"Unknown declared consumer: {consumer}")
+
     subpaths = [p.get("submodule_path") for p in registered_projects if isinstance(p, dict) and p.get("submodule_path")]
     if subpaths:
         gmod = root / ".gitmodules"

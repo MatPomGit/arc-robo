@@ -12,3 +12,15 @@ ARC Robo to program badań nad percepcją robotów, inspekcją autonomiczną, be
 ## Portfolio naukowe
 
 [Zatwierdzone projekty](projects.md) są prezentowane z odnośnikami do repozytoriów kanonicznych. Prace badawcze obejmują koncepcje, plany eksperymentów i szkice manuskryptów; ich dostępność nie oznacza potwierdzonych wyników.
+
+## Oprogramowanie badawcze
+
+Niezależne komponenty związane z kierunkami badań:
+
+- [lib-ros](https://github.com/MatPomGit/lib-ros): Wspólny adapter integracji i telemetrii ROS 2; transport komunikatów i kontrakty danych.
+- [app-ros-sim](https://github.com/MatPomGit/app-ros-sim): Środowisko testów symulacyjnych ROS 2 Jazzy i Gazebo Harmonic; nie zastępuje walidacji fizycznej.
+- [app-ros-monitor](https://github.com/MatPomGit/app-ros-monitor): Monitorowanie i diagnostyka telemetrii ROS 2; obowiązuje klasyfikacja danych projektu.
+- [robo-vision](https://github.com/MatPomGit/robo-vision): Detekcja i śledzenie markerów, estymacja pozy oraz integracja z ROS 2.
+- [alf-vis](https://github.com/MatPomGit/alf-vis): Percepcja RGB-D, detekcja, śledzenie, kalibracja i analiza jakości obrazów.
+
+Są to kandydaci do integracji, nie potwierdzone wyniki eksperymentów ani certyfikowane systemy bezpieczeństwa.

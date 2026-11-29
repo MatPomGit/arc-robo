@@ -17,9 +17,13 @@ ARC Robo obejmuje badania percepcji multimodalnej robotów, autonomicznej inspek
 
 ## Manuskrypty i projekty
 
-[Katalog 31 planowanych artykułów](manuscripts/README.md) zawiera zakres, identyfikatory MSC i informacje o źródłach. Część pozycji jest rozwijana lokalnie, a część pozostaje powiązana z projektami zewnętrznymi. Główny wykaz źródeł przedstawia [manifest manuskryptów](manuscripts/source_manifest.json). Materiały mają charakter prospektywny i nie stanowią potwierdzonych wyników empirycznych.
+[Katalog 32 planowanych artykułów](manuscripts/README.md) zawiera zakres, identyfikatory MSC i informacje o źródłach. Część pozycji jest rozwijana lokalnie, a część pozostaje powiązana z projektami zewnętrznymi. Główny wykaz źródeł przedstawia [manifest manuskryptów](manuscripts/source_manifest.json). Materiały mają charakter prospektywny i nie stanowią potwierdzonych wyników empirycznych.
 
 [Rejestr projektów](config/public-projects.json), [rejestr artykułów](config/legacy-papers.json) i [rejestr zależności](config/legacy-dependencies.json) opisują związki pomiędzy programem i jego projektami. Program ARC nie gromadzi surowych danych uczestników.
+
+## Oprogramowanie badawcze
+
+[Komponenty ARC Robo](software/README.md) obejmują biblioteki integracji ROS 2 i percepcji oraz aplikacje symulacyjne i diagnostyczne. Są powiązane wersjonowanymi migawkami; gotowość poszczególnych integracji podlega odrębnej walidacji.
 
 ## Publiczna witryna
 
