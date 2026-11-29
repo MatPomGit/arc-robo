@@ -34,3 +34,5 @@ ARC Robo obejmuje badania percepcji multimodalnej robotów, autonomicznej inspek
 [REPRODUCIBILITY.md](REPRODUCIBILITY.md) opisuje powiązania wersji i materiałów, [ARCHITECTURE.md](ARCHITECTURE.md) granice programu, a [RESEARCH.md](RESEARCH.md) metodologię i założenia naukowe. Warunki wykorzystania materiałów reguluje [licencja](LICENSE) i prawa do poszczególnych zasobów.
 
 Stan wszystkich artykułów, aplikacji i bibliotek: [PROJECT_STATE.yaml](PROJECT_STATE.yaml). Submoduły źródeł naukowych są w `manuscripts/`, a oprogramowania w `software/`.
+
+[Scenariusze integracyjne](docs/integration.md): test offline i odbiór RGB-D w izolowanym ROS 2 Jazzy/Gazebo Harmonic.
