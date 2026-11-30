@@ -37,3 +37,7 @@ Aplikacje korzystające z rzeczywistej aparatury odwołują się do `MatPomGit/d
 Aplikacje Python uruchamiaj przez lokalne `.venv` z automatycznym przygotowaniem przypiętych zależności runtime; bez globalnego pip i sudo. Launcher panelu pobiera tylko brakujące publiczne komponenty.
 
 Dostarcz wykonywalny `run.sh` do dwukliku; deleguje do launchera `.venv` i domyślnie otwiera GUI.
+
+## Plan realizacji manuskryptu
+
+Przed pracą nad MSC odczytaj jego kanoniczny plan, aktualne study.md, dokumentację, Issues i PR. Zachowaj istniejący plan, jeśli spełnia kontrakt; w przeciwnym razie uzupełnij go, preferując `manuscripts/MSC-*/ROADMAP.md` w repozytorium właściciela. Nie powielaj kolejki Issues: odsyłaj do istniejących zadań. Plan zawiera indywidualne zadania w kolejności zależności, identyfikatory, status, mierzalny rezultat, kryterium odbioru, dowód ukończenia oraz następne dopuszczalne zadanie. Oddziel audyt nowości, metodologię, narzędzia, pilotaż, badanie, analizę i redakcję według potrzeb pracy; nie wymuszaj etapów nieadekwatnych. Dla IDEA/HOLD najpierw ustal wykonalność i GO/NO-GO; nie uruchamiaj pomiarów ani nie zmieniaj statusu bez zgody. Wybieraj pierwsze nieukończone zadanie z dostępnymi zależnościami i uprawnieniami; E0–E8 opisuje cykl wykonania, nie zastępuje planu naukowego. Aktualizuj dowody i stan w kanonicznym źródle w tym samym PR. Dla submodułów pracuj u właściciela, nie kopiuj planu. Brak dostępu oznacz UNAVAILABLE, brak dowodu NOT_RUN. Nie ujawniaj prywatnych planów w publicznych repozytoriach ani Pages.
