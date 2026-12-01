@@ -5,7 +5,9 @@
   "mkdocs_config": "mkdocs.yml",
   "public_files": [
     "index.md",
-    "projects.md"
+    "projects.md",
+    "articles.md"
   ],
-  "approved_image_sha256": {}
+  "approved_image_sha256": {},
+  "approved_pdf_sha256": {}
 }

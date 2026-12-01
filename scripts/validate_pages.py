@@ -12,7 +12,7 @@ from pathlib import Path, PurePosixPath
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED_EXT = {".md", ".html", ".css", ".js", ".svg", ".png", ".jpg",
-               ".jpeg", ".webp", ".avif", ".ico"}
+               ".jpeg", ".webp", ".avif", ".ico", ".pdf"}
 TEXT_EXT = {".md", ".html", ".css", ".js", ".svg"}
 IMAGE_EXT = {".png", ".jpg", ".jpeg", ".webp", ".avif", ".ico"}
 UNSAFE_SEGMENTS = {"docs", "research", "manuscripts", "software",
@@ -41,6 +41,49 @@ BANNED = (
 )
 
 
+PDF_PATH = re.compile(r"pdf/MSC-[A-Z0-9]+(?:-[A-Z0-9]+)*\.pdf")
+
+
+def valid_pdf_registry(policy: dict) -> bool:
+    files = policy.get("public_files", [])
+    hashes = policy.get("approved_pdf_sha256", {})
+    return (isinstance(files, list) and isinstance(hashes, dict)
+            and all(isinstance(k, str) and PDF_PATH.fullmatch(k)
+                    and isinstance(v, str) and re.fullmatch(r"[0-9a-f]{64}", v)
+                    for k, v in hashes.items())
+            and set(hashes) == {x for x in files if isinstance(x, str) and x.lower().endswith(".pdf")})
+
+
+def reviewed_pdf(folder: Path, rel: str, policy: dict) -> bool:
+    """Check exact reviewed bytes; this is not a privacy or scientific review."""
+    if not PDF_PATH.fullmatch(rel) or not valid_pdf_registry(policy):
+        return False
+    expected = policy.get("approved_pdf_sha256", {}).get(rel)
+    path = folder / rel
+    if not expected or path.is_symlink() or path.parent.is_symlink() or folder.is_symlink() or not path.is_file():
+        return False
+    try:
+        if not path.resolve().is_relative_to(folder.resolve()) or not 0 < path.stat().st_size <= 25_000_000:
+            return False
+        body = path.read_bytes()
+        return body.startswith(b"%PDF-") and hashlib.sha256(body).hexdigest() == expected
+    except OSError:
+        return False
+
+
+def check_rendered_pdfs(root: Path) -> list[str]:
+    policy = json.loads((root / "config/pages-policy.json").read_text(encoding="utf-8"))
+    folder = root / "build/site"
+    if not folder.is_dir() or folder.is_symlink() or not valid_pdf_registry(policy):
+        return ["PAGES OUTPUT: missing site or invalid PDF registry"]
+    expected = set(policy.get("approved_pdf_sha256", {}))
+    actual = {p.relative_to(folder).as_posix() for p in folder.rglob("*")
+              if p.suffix.lower() == ".pdf"}
+    errors = [] if actual == expected else ["PAGES OUTPUT: PDF inventory mismatch"]
+    return errors + ["PAGES OUTPUT: unapproved PDF " + p for p in sorted(actual)
+                     if not reviewed_pdf(folder, p, policy)]
+
+
 def safe_relative(value: object) -> bool:
     if not isinstance(value, str) or not value or "\\" in value or "\0" in value:
         return False
@@ -50,7 +93,8 @@ def safe_relative(value: object) -> bool:
     return bool(parts) and all(
         item not in {".", "..", ""} and not item.startswith(".")
         and item.lower() not in UNSAFE_SEGMENTS for item in parts
-    ) and PurePosixPath(value).suffix.lower() in ALLOWED_EXT
+    ) and PurePosixPath(value).suffix.lower() in ALLOWED_EXT and (
+        not value.lower().endswith(".pdf") or bool(PDF_PATH.fullmatch(value)))
 
 
 def parse_mkdocs(text: str) -> tuple[dict[str, str], list[str], list[str]]:
@@ -110,6 +154,8 @@ def check_pages(root: Path = ROOT) -> list[str]:
         return sorted(set(errors + ["PAGES POLICY: unsafe public file allowlist"]))
     if len(allowed) != len(set(allowed)) or "index.md" not in allowed :
         errors.append("PAGES POLICY: duplicate or missing index")
+    if not valid_pdf_registry(data):
+        errors.append("PAGES POLICY: invalid approved PDF hashes")
     approved_images = data.get("approved_image_sha256")
     if (not isinstance(approved_images, dict) or
             any(not isinstance(k, str) or k not in allowed or
@@ -166,6 +212,10 @@ def check_pages(root: Path = ROOT) -> list[str]:
             if not file.resolve(strict=True).is_relative_to(folder):
                 errors.append("PAGES OUTSIDE SOURCE: " + rel)
                 continue
+            if file.suffix.lower() == ".pdf":
+                if not reviewed_pdf(folder, rel, data):
+                    errors.append("PAGES PDF HASH UNAPPROVED: " + rel)
+                continue
             if file.stat().st_size > 2_000_000:
                 errors.append("PAGES TOO LARGE: " + rel)
                 continue
@@ -196,8 +246,11 @@ def check_pages(root: Path = ROOT) -> list[str]:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=ROOT)
+    parser.add_argument("--rendered", action="store_true", help="Also verify the generated PDF inventory and bytes")
     args = parser.parse_args()
     errors = check_pages(args.root)
+    if args.rendered and not errors:
+        errors.extend(check_rendered_pdfs(args.root))
     for error in errors:
         print("FAIL:", error)
     print("arc-robo-pages:", "FAIL" if errors else "PASS")
