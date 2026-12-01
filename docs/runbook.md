@@ -28,3 +28,7 @@ Rzeczywista aparatura: [kontrakt](equipment.md) i repozytorium Devices, wyłącz
 
 
 Linux: uruchom `run.sh` dwuklikiem (jeśli menedżer plików wykonuje skrypty) albo `./run.sh` w terminalu. Skrypt jest wykonywalny, deleguje do launchera `.venv` i domyślnie otwiera panel offline. Argument `--cli` zachowuje tryb terminalowy. Jeśli menedżer otwiera tekst, wybierz Uruchom lub uruchom w terminalu.
+
+## Obowiązkowy CI
+
+Każdy PR do main wymaga sukcesu `python-contract`, `latex-plans` i `pages-check` na aktualnej rewizji. Brak wyniku, FAIL i SKIPPED blokują merge. Ruleset 27790351 nadal CI_NOT_ENFORCED (pusta lista statusów i bypass always, odczyt 2026-12-01); [#6](https://github.com/MatPomGit/arc-robo/issues/6) śledzi konfigurację administracyjną. Nie wymuszać niezależnego review. Zielone CI nie dowodzi egzekwowania reguły.

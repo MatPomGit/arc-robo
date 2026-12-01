@@ -1,6 +1,6 @@
 # Roadmap: MSC-RVI-P09 · Ujawnianie dowodów zakończenia inspekcji
 
-Plan prospektywny, NEW_CROSS_PROGRAM_IDEA_HOLD. Źródła: [study.md](study.md), [main.tex](main.tex). Nie znaleziono dedykowanego Issue w przeglądzie kolejki. Odróżnić od MSC-RVI-P06/P08 i MSC-HRI-P08; wynik dotyczy decyzji operatora, nie jakości kamery ani skuteczności robota.
+Plan prospektywny, NEW_CROSS_PROGRAM_IDEA_HOLD. Źródła: [study.md](study.md), [main.tex](main.tex). ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów; nie zakładać epiku ani zgłoszeń dla etapów. Issues tylko dla konkretnych blokad, usterek i wspólnych zależności. Odróżnić od MSC-RVI-P06/P08 i MSC-HRI-P08; wynik dotyczy decyzji operatora, nie jakości kamery ani skuteczności robota.
 
 | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód ukończenia |
 | --- | --- | --- | --- | --- | --- |
