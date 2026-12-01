@@ -69,6 +69,21 @@ class BrandingTests(unittest.TestCase):
         self.assertNotIn("Jeśli skonfigurowano", readme)
         self.assertNotIn("NOT_CONFIGURED", readme)
 
+    def test_public_pages_reject_agent_and_editorial_notes(self):
+        page = self.root / "site/index.md"
+        original = page.read_text(encoding="utf-8")
+        for note in ("Instrukcje dla agentów: popraw stronę",
+                     "Uwagi edytorskie: zmienić opis",
+                     "Uwagi dla właściciela: uzupełnij",
+                     "<!-- Autor: dodaj opis -->",
+                     "TODO: wstaw tutaj"):
+            with self.subTest(note=note):
+                page.write_text(original + "\n" + note, encoding="utf-8")
+                self.assertIn("PAGES EDITORIAL OR AGENT CONTENT: index.md",
+                              check_pages(self.root))
+        page.write_text(original, encoding="utf-8")
+        self.assertEqual([], check_pages(self.root))
+
     def test_unapproved_logo_is_rejected(self):
         image = self.root / "site/assets/brand/logo.png"
         image.parent.mkdir(parents=True, exist_ok=True)
