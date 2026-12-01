@@ -97,6 +97,8 @@ def audit(root: Path = ROOT) -> dict:
             counts[area] += 1
         if "canonical_owner" in row:
             problems.append("historical_owner_claim:" + ident)
+        if row.get("status") in {"PUBLISHED", "ACCEPTED", "SUBMITTED"}:
+            problems.append("unverified_historical_publication_status:" + ident)
         if row.get("source_role") not in ROLES:
             problems.append("invalid_role:" + ident)
         if not isinstance(row.get("source_commit_sha"), str) or not SHA.fullmatch(row["source_commit_sha"]):
