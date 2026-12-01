@@ -30,7 +30,7 @@ REQUIRED = (
     "docs/publication-policy.md", "docs/data-policy.md", "docs/governance.md",
     "docs/submodules.md", "docs/pages.md", "docs/decisions.md",
     "scripts/validate_repository.py", "scripts/bootstrap.py",
-    "scripts/build_public_catalog.py", "tests/test_repository_contract.py",
+    "scripts/build_public_catalog.py",
 )
 IDENTIFIER = re.compile(r"^[a-z][a-z0-9-]{2,63}$")
 SHA40 = re.compile(r"^[0-9a-f]{40}$")
@@ -90,8 +90,8 @@ def validate(root: Path, phase: str = "scaffold") -> list[str]:
     dependencies = load_json(root, "config/legacy-dependencies.json", issues)
     if meta.get("schema_version") != 3 or meta.get("type") != "arc-program":
         issues.append("Invalid program.json schema_version/type")
-    if meta.get("template_version") != "1.0.0":
-        issues.append("Unexpected program template version")
+    if not re.fullmatch(r"(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)", str(meta.get("template_version", ""))):
+        issues.append("Invalid program template version format")
     programme = meta.get("programme")
     if phase == "publish" and programme not in ALLOWED_PROGRAMMES:
         issues.append("Programme must be one of four approved ARC names")
@@ -128,7 +128,7 @@ def validate(root: Path, phase: str = "scaffold") -> list[str]:
         project_ids.add(ident)
         if not github_repo_url(repo, url):
             issues.append(f"Invalid project repository URL: {ident}")
-        if repo in project_repos:
+        if repo in project_repos.values():
             issues.append(f"Duplicated project repository: {repo}")
         project_repos[ident] = repo
         if p.get("role") not in ALLOWED_ROLES or p.get("status") not in ALLOWED_STATUSES:

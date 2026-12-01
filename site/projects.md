@@ -1,7 +1,7 @@
 # Publiczne projekty
 
-Ten katalog obejmuje wyłącznie projekty zatwierdzone do publikacji przez właściciela.
+Katalog publicznie dostępnych projektów badawczych ARC Robo.
 
-Brak zatwierdzonych wpisów publicznych.
+Obecnie katalog nie zawiera odnośników do witryn poszczególnych projektów.
 
-Informacje o badaniach i wynikach znajdują się w kanonicznych repozytoriach projektów. Nie publikuje się tutaj danych uczestników.
+Informacje o kierunkach badań i oprogramowaniu przedstawiono na [stronie programu](index.md).

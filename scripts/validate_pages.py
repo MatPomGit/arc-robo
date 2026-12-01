@@ -28,7 +28,9 @@ BANNED = (
                r"agent instructions|system prompt|developer instructions)", re.I),
     re.compile(r"(?:uwagi?\s+redakcyjne|notatk\w*\s+(?:dla\s+)?(?:autora|redaktora)|"
                r"editorial notes?|notes? to (?:author|editor)|"
-               r"przed publikacją|do uzupełnienia|wstaw tutaj)", re.I),
+               r"przed publikacją|do uzupełnienia|wstaw tutaj|"
+               r"uwagi?\s+edytorskie|(?:uwagi?|notatk\w*)\s+dla\s+(?:właściciela|autora|redaktora)|"
+               r"(?:autor|redaktor|właściciel)\s*:\s*(?:uzupełnij|zmień|popraw|dodaj|usuń|sprawdź))", re.I),
     re.compile(r"(?:jak\s+(?:pomóc|wspierać)\s+(?:projekt|repozytorium)|"
                r"how to contribute|contributing guidelines|"
                r"contribute to (?:this|the) (?:project|repository)|"

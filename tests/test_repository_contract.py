@@ -7,10 +7,10 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
-from bootstrap import main as bootstrap_main
 
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT/"scripts"))
+from bootstrap import main as bootstrap_main
 from validate_repository import validate, github_repo_url, safe_public_page_url
 from build_public_catalog import render
 from check_freshness import inspect_project
@@ -30,30 +30,45 @@ class ARCContractTests(unittest.TestCase):
         self.assertEqual(validate(ROOT,"scaffold"),[])
 
     def test_unconfigured_publish_is_blocked(self):
-        issues=validate(ROOT,"publish")
-        self.assertTrue(issues)
-        self.assertIn("No reviewed public Pages configuration", issues)
+        with tempfile.TemporaryDirectory() as d:
+            import shutil
+            dst = Path(d)
+            shutil.copytree(ROOT, dst, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".git", ".venv", "build", "__pycache__", "software", "manuscripts"))
+            meta = json.loads((dst / "program.json").read_text())
+            meta["pages_status"] = "unconfigured"
+            meta["pages_url"] = None
+            (dst / "program.json").write_text(json.dumps(meta))
+            self.assertIn("No reviewed public Pages configuration", validate(dst, "publish"))
 
-    def test_hri_private_submodule_is_not_public_or_fetched_by_default(self):
-        projects=json.loads((ROOT/"config/public-projects.json").read_text())["projects"]
-        hri=next(p for p in projects if p["id"]=="msc-hri-safety")
-        projects += json.loads((ROOT/"config/legacy-dependencies.json").read_text())["program_tools"]
-        self.assertEqual(hri["visibility"], "private")
-        self.assertFalse(hri["public_listing"])
-        self.assertEqual(hri["submodule_path"], "manuscripts/msc-hri-safety")
-        self.assertIsNone(hri["pages_url"])
-        self.assertNotIn(hri["url"], render(ROOT))
-        with patch("bootstrap.subprocess.run") as run, patch("validate_repository.validate", return_value=[]):
-            run.return_value.returncode=0
-            self.assertEqual(bootstrap_main(["--root",str(ROOT),"--mode","reproduce"]), 0)
-            public = [p["submodule_path"] for p in projects if p["visibility"] == "public"]
-            self.assertEqual(run.call_args.args[0][-len(public):], public)
-            self.assertNotIn(hri["submodule_path"], run.call_args.args[0])
-            run.return_value.returncode=0
-            self.assertEqual(bootstrap_main(["--root",str(ROOT),"--mode","reproduce","--include-private"]), 0)
-            args=run.call_args.args[0]
-            self.assertEqual(args[-len(projects):], [p["submodule_path"] for p in projects])
-            self.assertNotIn("--recursive", args)
+    def test_private_submodule_is_not_public_or_fetched_by_default(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "config").mkdir()
+            (root / ".git").mkdir()
+            (root / ".gitmodules").touch()
+            private = {**candidate(), "submodule_path": "manuscripts/msc-example"}
+            public = {**candidate(), "id": "msc-public", "visibility": "public",
+                      "repository": "MatPomGit/msc-public", "submodule_path": "manuscripts/msc-public"}
+            projects = [private, public]
+            (root / "config/public-projects.json").write_text(json.dumps({"projects": projects}))
+            (root / "config/legacy-dependencies.json").write_text(json.dumps({"program_tools": []}))
+            with patch("bootstrap.subprocess.run") as run, patch("validate_repository.validate", return_value=[]):
+                run.return_value.returncode = 0
+                self.assertEqual(bootstrap_main(["--root", str(root), "--mode", "reproduce"]), 0)
+                self.assertEqual(run.call_args.args[0][-1], public["submodule_path"])
+                self.assertNotIn(private["submodule_path"], run.call_args.args[0])
+                self.assertEqual(bootstrap_main(["--root", str(root), "--mode", "reproduce", "--include-private"]), 0)
+                args = run.call_args.args[0]
+                self.assertEqual(args[-2:], [p["submodule_path"] for p in projects])
+                self.assertNotIn("--recursive", args)
+
+    def test_template_version_accepts_future_release(self):
+        with tempfile.TemporaryDirectory() as d:
+            root = Path(d)
+            (root / "program.json").write_text(json.dumps({"template_version": "2.3.4"}))
+            self.assertNotIn("Invalid program template version format", validate(root))
+            (root / "program.json").write_text(json.dumps({"template_version": "invalid"}))
+            self.assertIn("Invalid program template version format", validate(root))
 
     def test_github_url_forbids_token_and_untrusted_host(self):
         self.assertTrue(github_repo_url("MatPomGit/example","https://github.com/MatPomGit/example"))

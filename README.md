@@ -17,7 +17,7 @@ ARC Robo obejmuje badania percepcji multimodalnej robotów, autonomicznej inspek
 
 ## Manuskrypty i projekty
 
-[Katalog 32 planowanych artykułów](manuscripts/README.md) zawiera zakres, identyfikatory MSC i informacje o źródłach. Trzy pozycje są rozwijane lokalnie, a 29 ma kanoniczne źródła w czterech przypiętych submodułach. [Rejestr właścicieli](config/manuscript-owners.json) określa bieżące ścieżki i migawki. Główny wykaz źródeł przedstawia [manifest manuskryptów](manuscripts/source_manifest.json). Materiały mają charakter prospektywny i nie stanowią potwierdzonych wyników empirycznych.
+[Katalog artykułów](manuscripts/README.md) zawiera zakres, identyfikatory MSC i informacje o źródłach. [Rejestr właścicieli](config/manuscript-owners.json) określa bieżący skład portfolio, ścieżki i migawki. [Manifest manuskryptów](manuscripts/source_manifest.json) dokumentuje historyczne pochodzenie prac. Materiały mają charakter prospektywny i nie stanowią potwierdzonych wyników empirycznych.
 
 [Rejestr projektów](config/public-projects.json), [rejestr artykułów](config/legacy-papers.json) i [rejestr zależności](config/legacy-dependencies.json) opisują związki pomiędzy programem i jego projektami. Program ARC nie gromadzi surowych danych uczestników.
 
