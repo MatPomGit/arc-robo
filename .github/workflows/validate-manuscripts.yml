@@ -38,6 +38,7 @@ jobs:
           set -euo pipefail
           python3 scripts/site_branding.py
           python3 scripts/build_public_catalog.py
+          python3 scripts/build_article_catalog.py
           git diff --exit-code
 
   latex-plans:
@@ -55,17 +56,7 @@ jobs:
       - name: Compile local manuscript plans
         run: |
           set -euo pipefail
-          # Only locally maintained prospective plans are compiled here.
-          # The other portfolio entries point to separately owned sources.
-          shopt -s nullglob
-          plans=(manuscripts/MSC-*/main.tex)
-          # Ownership and provenance are validated in python-contract.
-          echo "Compiling ${#plans[@]} local plans."
-          printf '%s\n' "${plans[@]}"
-          for f in "${plans[@]}"; do
-            latexmk -pdf -cd -interaction=nonstopmode -halt-on-error "$f"
-          done
-          echo "Compiled ${#plans[@]} local manuscript plans."
+          python3 -B scripts/compile_manuscripts.py
 
   pages-check:
     runs-on: ubuntu-latest
@@ -84,3 +75,4 @@ jobs:
           python3 -m venv "$RUNNER_TEMP/arc-robo-pages"
           "$RUNNER_TEMP/arc-robo-pages/bin/python" -m pip install --disable-pip-version-check mkdocs==1.6.1
           "$RUNNER_TEMP/arc-robo-pages/bin/python" -m mkdocs build --strict --clean
+          python3 -B scripts/validate_pages.py --rendered

@@ -11,7 +11,7 @@ ARC Robo to program badań nad percepcją robotów, inspekcją autonomiczną, be
 
 ## Portfolio naukowe
 
-[Katalog projektów](projects.md) przedstawia publicznie dostępne materiały badawcze. Prace programu obejmują koncepcje, plany eksperymentów i szkice manuskryptów. Nie stanowią one potwierdzonych wyników empirycznych.
+[Katalog manuskryptów](articles.md) udostępnia dostępne pliki PDF. [Katalog projektów](projects.md) przedstawia publicznie dostępne materiały badawcze. Prace programu obejmują koncepcje, plany eksperymentów i szkice manuskryptów. Nie stanowią one potwierdzonych wyników empirycznych.
 
 ## Oprogramowanie badawcze
 
