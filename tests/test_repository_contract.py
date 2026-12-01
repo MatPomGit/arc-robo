@@ -30,9 +30,15 @@ class ARCContractTests(unittest.TestCase):
         self.assertEqual(validate(ROOT,"scaffold"),[])
 
     def test_unconfigured_publish_is_blocked(self):
-        issues=validate(ROOT,"publish")
-        self.assertTrue(issues)
-        self.assertIn("No reviewed public Pages configuration", issues)
+        with tempfile.TemporaryDirectory() as d:
+            import shutil
+            dst = Path(d)
+            shutil.copytree(ROOT, dst, dirs_exist_ok=True, ignore=shutil.ignore_patterns(".git", ".venv", "build", "__pycache__", "software", "manuscripts"))
+            meta = json.loads((dst / "program.json").read_text())
+            meta["pages_status"] = "unconfigured"
+            meta["pages_url"] = None
+            (dst / "program.json").write_text(json.dumps(meta))
+            self.assertIn("No reviewed public Pages configuration", validate(dst, "publish"))
 
     def test_hri_private_submodule_is_not_public_or_fetched_by_default(self):
         projects=json.loads((ROOT/"config/public-projects.json").read_text())["projects"]

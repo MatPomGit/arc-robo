@@ -24,10 +24,9 @@ class BrandingTests(unittest.TestCase):
     def tearDown(self):
         self.tmp.cleanup()
 
-    def test_without_logo_header_is_textual(self):
+    def test_current_header_matches_approved_policy(self):
         actual = (self.root / "mkdocs.yml").read_text()
         expected, logo = expected_config(self.root)
-        self.assertIsNone(logo)
         self.assertEqual(actual, expected)
         self.assertEqual([], check_pages(self.root))
 

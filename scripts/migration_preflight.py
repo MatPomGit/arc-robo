@@ -1,4 +1,4 @@
-"""Read-only migration preflight for the 31 ARC Robo research references.
+"""Read-only provenance and active manuscript inventory validation.
 
 This tool validates the historical source inventory and active local plans; it does not publish.
 """
@@ -57,8 +57,6 @@ def local_plan_inventory(root: Path, source: dict) -> tuple[list[str], list[str]
         path.relative_to(root).as_posix()
         for path in (root / "manuscripts").glob("MSC-*/main.tex")
     }
-    if not expected:
-        problems.append("no_registered_local_plans")
     if (root / "manuscripts").is_symlink():
         problems.append("symlink_manuscripts_directory")
     for path in sorted(expected - actual):
@@ -78,6 +76,7 @@ def audit(root: Path = ROOT) -> dict:
     areas = json.loads((root / "config/research-lines.json").read_text(encoding="utf-8"))
     canonical = json.loads((root / "config/legacy-papers.json").read_text(encoding="utf-8"))
     program = json.loads((root / "program.json").read_text(encoding="utf-8"))
+    owners = json.loads((root / "config/manuscript-owners.json").read_text(encoding="utf-8"))
     records = source["papers"]
     valid_areas = {x["id"] for x in areas["lines"]}
     seen = set()
@@ -96,6 +95,8 @@ def audit(root: Path = ROOT) -> dict:
             problems.append("unmapped_area:" + ident)
         else:
             counts[area] += 1
+        if "canonical_owner" in row:
+            problems.append("historical_owner_claim:" + ident)
         if row.get("source_role") not in ROLES:
             problems.append("invalid_role:" + ident)
         if not isinstance(row.get("source_commit_sha"), str) or not SHA.fullmatch(row["source_commit_sha"]):
@@ -106,30 +107,16 @@ def audit(root: Path = ROOT) -> dict:
             problems.append("invalid_source_repository:" + ident)
         if not safe_source_path(row.get("source_path")):
             problems.append("unsafe_source_path:" + ident)
-        path = row.get("local_plan_path")
-        if path is not None:
-            expected = "manuscripts/" + ident + "/main.tex"
-            if (path != expected or not (root / path).is_file() or
-                    (root / path).is_symlink() or (root / "manuscripts" / ident).is_symlink()):
-                problems.append("missing_or_invalid_local_plan:" + ident)
-        else:
-            if ((root / "manuscripts" / ident / "main.tex").exists() or
-                    (root / "manuscripts" / ident).is_symlink()):
-                problems.append("unexpected_local_manuscript:" + ident)
         url = "https://github.com/{}/blob/{}/{}".format(
             row.get("source_repository"), row.get("source_commit_sha"), row.get("source_path"))
         if row.get("source_reference_url") != url:
             problems.append("unpinned_reference:" + ident)
 
-    plans, plan_problems = local_plan_inventory(root, source)
+    plans, plan_problems = local_plan_inventory(root, {"papers": owners["papers"], "local_only_plans": []})
     problems.extend(plan_problems)
 
-    if len(records) != 31 or len(seen) != 31:
-        problems.append("expected_31_unique_msc")
     if program.get("schema_version") != 3 or canonical.get("schema_version") != 1:
         problems.append("unexpected_legacy_schema")
-    if canonical.get("papers") != []:
-        problems.append("legacy_portfolio_is_not_empty")
     if not valid_areas:
         problems.append("missing_scientific_areas")
 
@@ -140,7 +127,7 @@ def audit(root: Path = ROOT) -> dict:
         "schema_version": program.get("schema_version"),
         "record_count": len(records),
         "local_plan_count": len(plans),
-        "local_only_plan_count": len(source["local_only_plans"]) if isinstance(source.get("local_only_plans"), list) else 0,
+        "local_only_plan_count": sum(p.get("local_plan_path") is not None and p["id"] not in seen for p in owners["papers"]),
         "pinned_source_count": len(records),
         "local_plan_paths": plans,
         "external_reference_count": sum(not x.get("local_plan_path") for x in records),

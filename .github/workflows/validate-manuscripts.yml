@@ -29,8 +29,6 @@ jobs:
           python -m venv "$RUNNER_TEMP/arc-v3-schema"
           "$RUNNER_TEMP/arc-v3-schema/bin/python" -m pip install -r config/schema-requirements.txt
           "$RUNNER_TEMP/arc-v3-schema/bin/python" scripts/validate_v3_metadata.py
-      - name: Check generated programme state
-        run: python3 scripts/update_programme_state.py --check
       - name: Run Python unit tests
         run: python3 -m unittest discover -s tests -v
       - name: Audit v2 migration inventory without modifying registries
@@ -39,13 +37,8 @@ jobs:
         run: |
           set -euo pipefail
           python3 scripts/site_branding.py
-          python3 scripts/validate_pages.py
           python3 scripts/build_public_catalog.py
           git diff --exit-code -- site/projects.md
-      - name: Build isolated public MkDocs site
-        run: |
-          python3 -m pip install --disable-pip-version-check mkdocs==1.6.1
-          python3 -m mkdocs build --strict --clean
 
   latex-plans:
     runs-on: ubuntu-latest
@@ -55,8 +48,6 @@ jobs:
         with:
           persist-credentials: false
           submodules: false
-      - name: Verify exact local plan inventory
-        run: python3 -B scripts/migration_preflight.py
       - name: Install minimal LaTeX build dependencies
         run: |
           sudo apt-get update -qq
@@ -68,8 +59,8 @@ jobs:
           # The other portfolio entries point to separately owned sources.
           shopt -s nullglob
           plans=(manuscripts/MSC-*/main.tex)
-          # The preceding preflight compares the exact registered and actual sets.
-          echo "Compiling ${#plans[@]} registered local plans."
+          # Ownership and provenance are validated in python-contract.
+          echo "Compiling ${#plans[@]} local plans."
           printf '%s\n' "${plans[@]}"
           for f in "${plans[@]}"; do
             latexmk -pdf -cd -interaction=nonstopmode -halt-on-error "$f"

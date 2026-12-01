@@ -17,12 +17,12 @@ class MigrationPreflightTests(unittest.TestCase):
         self.assertEqual(result["inventory_status"], "PASS", result["findings"])
         self.assertEqual(result["migration_status"], "INTEGRATED")
         self.assertTrue(result["migration_ready"])
-        self.assertEqual(result["record_count"], 31)
-        self.assertEqual(result["local_plan_count"], 3)
-        self.assertEqual(result["local_only_plan_count"], 1)
-        self.assertEqual(result["pinned_source_count"], 31)
-        self.assertEqual(result["external_reference_count"], 29)
-        self.assertEqual(sum(result["research_lines"].values()), 31)
+        historical = json.loads((ROOT / "manuscripts/source_manifest.json").read_text())
+        owners = json.loads((ROOT / "config/manuscript-owners.json").read_text())["papers"]
+        self.assertEqual(result["record_count"], len(historical["papers"]))
+        self.assertEqual(result["local_plan_count"], sum(bool(p["local_plan_path"]) for p in owners))
+        self.assertEqual(result["pinned_source_count"], result["record_count"])
+        self.assertEqual(sum(result["research_lines"].values()), result["record_count"])
         self.assertNotIn("canonical_owner_for_each_msc", result["unresolved_decisions"])
 
     def test_missing_source_does_not_pass(self):
@@ -33,6 +33,7 @@ class MigrationPreflightTests(unittest.TestCase):
             json.loads((ROOT / "config/research-lines.json").read_text()),
             json.loads((ROOT / "config/legacy-papers.json").read_text()),
             json.loads((ROOT / "program.json").read_text()),
+            json.loads((ROOT / "config/manuscript-owners.json").read_text()),
         ]):
             result = audit(ROOT)
         self.assertEqual(result["inventory_status"], "FAIL")
@@ -43,16 +44,17 @@ class MigrationPreflightTests(unittest.TestCase):
         areas = json.loads((ROOT / "config/research-lines.json").read_text())
         registry = json.loads((ROOT / "config/legacy-papers.json").read_text())
         program = json.loads((ROOT / "program.json").read_text())
+        owners = json.loads((ROOT / "config/manuscript-owners.json").read_text())
         for path in ("../private.md", "/tmp/secrets", r"private\\file.tex",
                      "folder//file.tex", "file\\x00.tex"):
             with self.subTest(path=path):
                 source = json.loads(json.dumps(base))
                 source["papers"][0]["source_path"] = path
                 with patch("migration_preflight.json.loads",
-                           side_effect=[source, areas, registry, program]):
+                           side_effect=[source, areas, registry, program, owners]):
                     report = audit(ROOT)
                 self.assertEqual(report["inventory_status"], "FAIL")
-                self.assertIn("unsafe_source_path:MSC-AFFECT-P07", report["findings"])
+                self.assertIn("unsafe_source_path:" + source["papers"][0]["id"], report["findings"])
 
     def test_incorrect_source_repository_is_rejected(self):
         source = json.loads((ROOT / "manuscripts/source_manifest.json").read_text())
@@ -61,11 +63,12 @@ class MigrationPreflightTests(unittest.TestCase):
             json.loads((ROOT / "config/research-lines.json").read_text()),
             json.loads((ROOT / "config/legacy-papers.json").read_text()),
             json.loads((ROOT / "program.json").read_text()),
+            json.loads((ROOT / "config/manuscript-owners.json").read_text()),
         ]
         with patch("migration_preflight.json.loads", side_effect=[source, *other]):
             report = audit(ROOT)
         self.assertEqual(report["inventory_status"], "FAIL")
-        self.assertIn("invalid_source_repository:MSC-AFFECT-P07", report["findings"])
+        self.assertIn("invalid_source_repository:" + source["papers"][0]["id"], report["findings"])
 
  
 class LocalPlanInventoryTests(unittest.TestCase):
@@ -129,9 +132,17 @@ class LocalPlanInventoryTests(unittest.TestCase):
         _, problems = local_plan_inventory(self.root, self.source)
         self.assertIn("invalid_local_plan_file:manuscripts/MSC-AAA-P01/main.tex", problems)
 
-    def test_empty_inventory_rejected(self):
-        _, problems = local_plan_inventory(self.root, {"papers": [], "local_only_plans": []})
-        self.assertIn("no_registered_local_plans", problems)
+    def test_empty_inventory_allowed_when_no_local_plans(self):
+        for path in (self.root / "manuscripts").glob("*/main.tex"):
+            path.unlink()
+        self.assertEqual(local_plan_inventory(self.root, {"papers": [], "local_only_plans": []}), ([], []))
+
+    def test_new_registered_plan_is_allowed(self):
+        self.make_plan("MSC-NEW-P04")
+        self.source["local_only_plans"].append({"id": "MSC-NEW-P04", "local_plan_path": "manuscripts/MSC-NEW-P04/main.tex"})
+        paths, problems = local_plan_inventory(self.root, self.source)
+        self.assertEqual(problems, [])
+        self.assertIn("manuscripts/MSC-NEW-P04/main.tex", paths)
 
     def test_missing_local_only_registry_rejected(self):
         del self.source["local_only_plans"]
