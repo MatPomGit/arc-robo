@@ -13,9 +13,10 @@ SPEC.loader.exec_module(validator)
 
 
 class CommonStandardTests(unittest.TestCase):
-    def test_repository_has_no_new_structural_gaps(self):
-        errors, _ = validator.audit(ROOT)
+    def test_repository_has_no_structural_gaps(self):
+        errors, gaps = validator.audit(ROOT, strict=True)
         self.assertEqual([], errors)
+        self.assertEqual([], gaps)
 
     def test_new_package_cannot_inherit_legacy_exceptions(self):
         with tempfile.TemporaryDirectory() as tmp:

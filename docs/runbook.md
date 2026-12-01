@@ -13,6 +13,8 @@ python3 -m unittest discover -s tests -v
 python3 -B scripts/migration_preflight.py
 ```
 
+Testy jednostkowe sprawdzają strukturę w trybie ścisłym, bez wyjątków historycznych. Dowody transferów są sprawdzane niezależnie od aktualnej treści manuskryptów. CI kontroluje spójność wygenerowanego katalogu i buduje stronę w trybie ścisłym bez publikowania.
+
 Kontroluj przypięte gitlinki `manuscripts/` i `software/`. Walidację v3 wykonaj w izolowanym środowisku z `config/schema-requirements.txt`. Kompiluj lokalne plany LaTeX zgodnie z CI; sprawdź wygenerowany `build/site/`, nie publikuj bez odrębnej zgody. Test symulacyjny nie jest potwierdzeniem działania fizycznego robota.
 
 ## Diagnostyka, zatrzymanie i rollback

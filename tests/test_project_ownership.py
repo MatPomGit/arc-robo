@@ -39,6 +39,9 @@ class ProjectOwnershipTests(unittest.TestCase):
         # A receipt is evidence of a past transfer, not a checksum of active files.
         for p in read("config/manuscript-owners.json")["papers"]:
             transfer = p.get("transfer")
+            study_plan = p.get("study_plan_path")
+            if study_plan is not None:
+                self.assertIsNotNone(transfer, p["id"])
             if transfer is None:
                 continue
             with self.subTest(id=p["id"]):
@@ -46,10 +49,14 @@ class ProjectOwnershipTests(unittest.TestCase):
                 self.assertRegex(transfer["origin_commit_sha"], r"^[0-9a-f]{40}$")
                 files = transfer["files"]
                 self.assertTrue(files)
-                self.assertEqual(len({f["path"] for f in files}), len(files))
+                paths = {f["path"] for f in files}
+                self.assertEqual(len(paths), len(files))
+                if study_plan is not None:
+                    self.assertIn(study_plan, paths)
                 for f in files:
                     self.assertRegex(f["blob_sha"], r"^[0-9a-f]{40}$")
                     self.assertTrue(f["path"].startswith("manuscripts/" + p["id"] + "/"))
                     self.assertNotIn("..", PurePosixPath(f["path"]).parts)
+                    self.assertEqual(f["path"], PurePosixPath(f["path"]).as_posix())
                     self.assertNotIn("\\", f["path"])
                     self.assertNotIn("\x00", f["path"])
