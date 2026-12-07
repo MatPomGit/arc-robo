@@ -1,0 +1,59 @@
+{
+  "schema_version": 1,
+  "paper_id": "MSC-HUM-P02",
+  "scientific_owner": "Mateusz Pomianek",
+  "study_type": "simulation",
+  "research_question": "Kiedy dopasowanie globalne z możliwością pozostawienia elementu bez pary przewyższa zachłanne kompletowanie?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Global matching with an explicit unmatched-item option is expected to reduce ground-truth error cost relative to greedy and maximum-cardinality matching in regimes with ambiguous descriptors and missing partners.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "The benchmark compares greedy matching, maximum-cardinality matching with a common observable scoring rule, and minimum-observable-cost matching with optional rejection on the same admissible undirected graph. All strategies account for structurally unmatched items, including odd batches and graphs without a perfect matching. True pair identities are withheld from the algorithms.",
+    "unit_of_analysis": "One independently generated batch",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Expected total matching and unmatched-item cost per batch",
+      "unit": "normalized cost units per batch",
+      "definition": "Expected total matching and unmatched-item cost per batch"
+    },
+    "secondary": [
+      {
+        "name": "Incorrect pair count",
+        "unit": "pairs per batch",
+        "definition": "Incorrect pair count"
+      },
+      {
+        "name": "Correctly recovered pair count",
+        "unit": "pairs per batch",
+        "definition": "Correctly recovered pair count"
+      },
+      {
+        "name": "Unmatched item count",
+        "unit": "items per batch",
+        "definition": "Unmatched item count"
+      },
+      {
+        "name": "Solver runtime",
+        "unit": "seconds per batch",
+        "definition": "Solver runtime"
+      }
+    ]
+  },
+  "analysis": {
+    "methods": [
+      "Paired batch-level total error costs are evaluated using hidden ground truth. Enumeration of small graphs verifies optimization of the observable objective; a separate privileged ground-truth optimum provides a lower bound rather than an online comparator. Sensitivity analysis varies missingness, descriptor noise and batch size."
+    ],
+    "validation": "Freeze protocol and decision thresholds after novelty and feasibility audit; use fixed seeds, matched inputs and independent limiting-case checks. Socks illustrate a generic parts-kitting problem. The bipartite formulation applies only where a genuine partition is justified. Observable scores and ground-truth error costs have distinct roles; tuning and evaluation use separate batches."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

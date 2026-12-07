@@ -5,7 +5,7 @@
   "programme": "arc-robo",
   "title": "ARC Robo",
   "owner": "Mateusz Pomianek",
-  "scope": "Robot perception, multimodal RGB/LWIR acquisition, autonomous inspection, human-robot safety and UAV navigation",
+  "scope": "Robot perception, multimodal RGB/LWIR acquisition, autonomous inspection, human-robot safety and UAV navigation, and prospective assembly automation research",
   "default_branch": "main",
   "license_spdx": "Apache-2.0",
   "pages_status": "not_configured",

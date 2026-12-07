@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "paper_id": "MSC-HUM-P01",
+  "scientific_owner": "Mateusz Pomianek",
+  "study_type": "simulation",
+  "research_question": "Czy probabilistyczna kontrola bilansu części obniża koszt błędów montażowych względem prostych reguł?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "A posterior-risk inspection policy is expected to lower mean total cost relative to prespecified count-based policies in some model regimes, including sensitivity to prior misspecification.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "The proposed simulation compares always-inspect, never-inspect, count-threshold and posterior-risk policies on matched assembly scenarios containing spare, omitted and lost components. Optional sensor fusion is contingent on the novelty audit and is assessed separately with matched information access.",
+    "unit_of_analysis": "One independent assembly scenario",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Expected total inspection and assembly-error cost per assembly",
+      "unit": "normalized cost units per assembly",
+      "definition": "Expected total inspection and assembly-error cost per assembly"
+    },
+    "secondary": [
+      {
+        "name": "Undetected assembly error rate",
+        "unit": "proportion",
+        "definition": "Undetected assembly error rate"
+      },
+      {
+        "name": "False alarm rate among error-free assemblies",
+        "unit": "proportion",
+        "definition": "False alarm rate among error-free assemblies"
+      },
+      {
+        "name": "Inspection rate",
+        "unit": "proportion",
+        "definition": "Inspection rate"
+      }
+    ]
+  },
+  "analysis": {
+    "methods": [
+      "Paired scenario-level cost differences quantify performance; exact enumeration of small state spaces verifies posterior calculations. Sensitivity analysis varies prior probabilities, observation error and cost ratios."
+    ],
+    "validation": "Freeze protocol and decision thresholds after novelty and feasibility audit; use fixed seeds, matched inputs and independent limiting-case checks. Simulated ground truth is reserved for scoring and independent checks. The model represents component accounting rather than physical assembly certification."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

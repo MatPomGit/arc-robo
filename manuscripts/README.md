@@ -1,6 +1,6 @@
 # Manuskrypty i koncepcje badawcze ARC Robo
 
-32 pozycje: 3 lokalne i 29 w czterech repozytoriach źródłowych podłączonych jako submoduły. Jeden kanoniczny właściciel każdej pozycji. [Rejestr aktualnych właścicieli i migawki](../config/manuscript-owners.json) oraz [historyczny manifest](source_manifest.json) zachowują pochodzenie. Plany prospektywne przeniesiono bez zmian treści; nie oznacza to zatwierdzenia publikacji ani wyników. Prywatne źródła wymagają uprawnień.
+37 pozycji: 8 lokalnych i 29 w czterech repozytoriach źródłowych podłączonych jako submoduły. Jeden kanoniczny właściciel każdej pozycji. [Rejestr aktualnych właścicieli i migawki](../config/manuscript-owners.json) oraz [historyczny manifest](source_manifest.json) zachowują pochodzenie. Katalog obejmuje przeniesione historyczne plany oraz nowe lokalne koncepcje MSC-HUM; statusy określają bieżącą gotowość, niezależnie od pochodzenia. Prywatne źródła wymagają uprawnień.
 
 | Identyfikator | Temat | Status | Źródło kanoniczne |
 | --- | --- | --- | --- |
@@ -15,6 +15,11 @@
 | MSC-HRI-P08 | Postrzegane i obiektywne bezpieczeństwo kontaktu człowieka z humanoidem | `PLANNED` | [main.tex](https://github.com/MatPomGit/msc-hri-safety/blob/1840a7416f80fc612c7c4ac3d451cc2858c0202a/manuscripts/MSC-HRI-P08/main.tex) |
 | MSC-HRI-P09 | Adwersarialne falsyfikowanie reguł predykcyjnego bezpieczeństwa | `IDEA_REVIEW` | [main.tex](https://github.com/MatPomGit/msc-hri-safety/blob/1840a7416f80fc612c7c4ac3d451cc2858c0202a/manuscripts/MSC-HRI-P09/main.tex) |
 | MSC-HRI-P10 | Wpływ opóźnienia telemetrii na błędną pewność oceny ryzyka w HRI humanoida | `IDEA_REVIEW` | [main.tex](https://github.com/MatPomGit/msc-hri-safety/blob/1840a7416f80fc612c7c4ac3d451cc2858c0202a/manuscripts/MSC-HRI-P10/main.tex) |
+| MSC-HUM-P01 | Paradoks nadmiarowej śrubki | `IDEA_HOLD` | [main.tex](MSC-HUM-P01/main.tex) |
+| MSC-HUM-P02 | Problem zaginionej skarpetki | `IDEA_HOLD` | [main.tex](MSC-HUM-P02/main.tex) |
+| MSC-HUM-P03 | Czy instrukcja montażu jest stratą czasu? | `IDEA_HOLD` | [main.tex](MSC-HUM-P03/main.tex) |
+| MSC-HUM-P04 | Nauka o produktywnym bałaganie | `IDEA_HOLD` | [main.tex](MSC-HUM-P04/main.tex) |
+| MSC-HUM-P05 | Paradoks leniwego robota | `IDEA_HOLD` | [main.tex](MSC-HUM-P05/main.tex) |
 | MSC-RGBT-P01 | Rozdzielczość źródłowa i fizyczne granice detekcji RGB/LWIR | `PLANNED` | [main.tex](https://github.com/MatPomGit/msc-rgbt/blob/6bcd73d722e39ceed3c30d5e5a0580759e214cb6/manuscripts/MSC-RGBT-P01/main.tex) |
 | MSC-RGBT-P02 | Rejestracja ekspozycji i synchronizacja fuzji RGB/IR | `PLANNED` | [main.tex](https://github.com/MatPomGit/msc-rgbt/blob/6bcd73d722e39ceed3c30d5e5a0580759e214cb6/manuscripts/MSC-RGBT-P02/main.tex) |
 | MSC-RGBT-P03 | Koszt stałego przetwarzania RGB/LWIR na urządzeniu: pamięć, opóźnienie i energia | `PLANNED` | [main.tex](https://github.com/MatPomGit/msc-rgbt/blob/6bcd73d722e39ceed3c30d5e5a0580759e214cb6/manuscripts/MSC-RGBT-P03/main.tex) |

@@ -20,6 +20,10 @@
     {
       "id": "navigation",
       "title": "Nawigacja UAV i odporność na degradację sensorów"
+    },
+    {
+      "id": "assembly-automation",
+      "title": "Automatyzacja montażu i optymalizacja procesów montażowych"
     }
   ]
 }

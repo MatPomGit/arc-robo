@@ -1,0 +1,54 @@
+{
+  "schema_version": 1,
+  "paper_id": "MSC-HUM-P04",
+  "scientific_owner": "Mateusz Pomianek",
+  "study_type": "simulation",
+  "research_question": "W jakich warunkach selektywne porządkowanie stanowiska minimalizuje łączny koszt wyszukiwania i organizacji?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Demand-adaptive selective organization is expected to reduce total workload time relative to prespecified fixed organization policies in some heterogeneous demand and relocation-cost regimes.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "The proposed discrete-event simulation compares no tidying, periodic full tidying, static frequency-based placement and demand-adaptive selective placement on matched retrieval sequences. All policies account for initial organization, retrieval, relocation and the prespecified terminal condition; static placement uses training or prior frequency information rather than future test requests.",
+    "unit_of_analysis": "One independently generated retrieval workload",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Expected total retrieval and organization time per workload",
+      "unit": "seconds per workload",
+      "definition": "Expected total retrieval and organization time per workload"
+    },
+    "secondary": [
+      {
+        "name": "Retrieval time",
+        "unit": "seconds per workload",
+        "definition": "Retrieval time"
+      },
+      {
+        "name": "Relocation time",
+        "unit": "seconds per workload",
+        "definition": "Relocation time"
+      },
+      {
+        "name": "Reorganization count",
+        "unit": "events per workload",
+        "definition": "Reorganization count"
+      }
+    ]
+  },
+  "analysis": {
+    "methods": [
+      "Paired workload-level time differences quantify the trade-off. Analytical limiting cases and small-layout enumeration verify the model, while sensitivity analysis varies demand skew, layout and relocation cost."
+    ],
+    "validation": "Freeze protocol and decision thresholds after novelty and feasibility audit; use fixed seeds, matched inputs and independent limiting-case checks. The simulation concerns retrieval and organization costs under specified layouts. Empirical conclusions about human ergonomics require separate evidence."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

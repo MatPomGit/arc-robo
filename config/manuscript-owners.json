@@ -503,6 +503,56 @@
       }
     },
     {
+      "id": "MSC-HUM-P01",
+      "owner_repository": "MatPomGit/arc-robo",
+      "source_path": "manuscripts/MSC-HUM-P01/main.tex",
+      "source_kind": "local_plan",
+      "status": "IDEA_HOLD",
+      "local_plan_path": "manuscripts/MSC-HUM-P01/main.tex",
+      "submodule_path": null,
+      "source_snapshot_sha": null
+    },
+    {
+      "id": "MSC-HUM-P02",
+      "owner_repository": "MatPomGit/arc-robo",
+      "source_path": "manuscripts/MSC-HUM-P02/main.tex",
+      "source_kind": "local_plan",
+      "status": "IDEA_HOLD",
+      "local_plan_path": "manuscripts/MSC-HUM-P02/main.tex",
+      "submodule_path": null,
+      "source_snapshot_sha": null
+    },
+    {
+      "id": "MSC-HUM-P03",
+      "owner_repository": "MatPomGit/arc-robo",
+      "source_path": "manuscripts/MSC-HUM-P03/main.tex",
+      "source_kind": "local_plan",
+      "status": "IDEA_HOLD",
+      "local_plan_path": "manuscripts/MSC-HUM-P03/main.tex",
+      "submodule_path": null,
+      "source_snapshot_sha": null
+    },
+    {
+      "id": "MSC-HUM-P04",
+      "owner_repository": "MatPomGit/arc-robo",
+      "source_path": "manuscripts/MSC-HUM-P04/main.tex",
+      "source_kind": "local_plan",
+      "status": "IDEA_HOLD",
+      "local_plan_path": "manuscripts/MSC-HUM-P04/main.tex",
+      "submodule_path": null,
+      "source_snapshot_sha": null
+    },
+    {
+      "id": "MSC-HUM-P05",
+      "owner_repository": "MatPomGit/arc-robo",
+      "source_path": "manuscripts/MSC-HUM-P05/main.tex",
+      "source_kind": "local_plan",
+      "status": "IDEA_HOLD",
+      "local_plan_path": "manuscripts/MSC-HUM-P05/main.tex",
+      "submodule_path": null,
+      "source_snapshot_sha": null
+    },
+    {
       "id": "MSC-RGBT-P01",
       "owner_repository": "MatPomGit/msc-rgbt",
       "source_path": "manuscripts/MSC-RGBT-P01/main.tex",

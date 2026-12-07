@@ -1,0 +1,20 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\title{The Engineering of Disorder: Can a Messy Assembly Workstation Be More Efficient?}
+\author{Mateusz Pomianek}
+\date{Version 0.2.0, 7 December 2026}
+% scientific_owner: Mateusz Pomianek (MatPomGit)
+\begin{document}
+\maketitle
+\begin{abstract}
+Organizing an assembly workstation consumes time while potentially accelerating subsequent component retrieval. The proposed discrete-event simulation compares no tidying, periodic full tidying, static frequency-based placement and demand-adaptive selective placement on matched retrieval sequences. All policies account for initial organization, retrieval, relocation and the prespecified terminal condition; static placement uses training or prior frequency information rather than future test requests. The proposed primary endpoint is expected total retrieval and organization time per workload.
+\end{abstract}
+\section{Research question and hypothesis}
+Demand-adaptive selective organization is expected to reduce total workload time relative to prespecified fixed organization policies in some heterogeneous demand and relocation-cost regimes.
+\section{Proposed method}
+Paired workload-level time differences quantify the trade-off. Analytical limiting cases and small-layout enumeration verify the model, while sensitivity analysis varies demand skew, layout and relocation cost. The independent unit of analysis is one independently generated retrieval workload. Secondary endpoints comprise retrieval time, relocation time, reorganization count.
+\section{Scope}
+The planned evaluation uses computational experiments in Python. The simulation concerns retrieval and organization costs under specified layouts. Empirical conclusions about human ergonomics require separate evidence.
+\end{document}

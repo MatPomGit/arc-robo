@@ -1,0 +1,20 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\title{To Read or Not to Read: Optimization of Instruction Consultation in Assembly Processes}
+\author{Mateusz Pomianek}
+\date{Version 0.2.0, 7 December 2026}
+% scientific_owner: Mateusz Pomianek (MatPomGit)
+\begin{document}
+\maketitle
+\begin{abstract}
+Consulting assembly instructions consumes time but may reduce the expected cost of errors and rework. The study compares always-read, never-read and risk-adaptive consultation on matched simulated assembly task graphs, varying instruction time, error probability and rework cost. Before evaluation the protocol specifies a finite termination rule and the time or time-equivalent penalty for unfinished episodes; all assigned episodes enter the primary comparison. The proposed primary endpoint is expected total assembly episode time including consultation, rework and prespecified failure handling.
+\end{abstract}
+\section{Research question and hypothesis}
+Risk-adaptive consultation is expected to reduce expected episode time relative to always-read and never-read strategies in some heterogeneous task graphs, accounting for incomplete episodes.
+\section{Proposed method}
+Paired episode-level time differences and analytical break-even conditions quantify the trade-off. Small task graphs are verified by enumeration or dynamic programming; sensitivity analysis varies instruction effectiveness, dependencies and risk estimation error. The independent unit of analysis is one independent assembly task-graph episode. Secondary endpoints comprise instruction consultation time, rework time, assembly completion rate.
+\section{Scope}
+The planned evaluation uses computational experiments in Python. The model supports conclusions about simulated policies, while claims about actual human reading behavior require independent empirical evidence.
+\end{document}

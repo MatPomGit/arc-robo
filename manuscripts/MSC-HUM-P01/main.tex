@@ -1,0 +1,20 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[margin=27mm]{geometry}
+\title{The Leftover Screw Paradox: A Probabilistic Approach to Assembly Completeness Verification}
+\author{Mateusz Pomianek}
+\date{Version 0.2.0, 7 December 2026}
+% scientific_owner: Mateusz Pomianek (MatPomGit)
+\begin{document}
+\maketitle
+\begin{abstract}
+A component left over after assembly may indicate an intentional spare, an omitted operation, or an ambiguous component balance. The proposed simulation compares always-inspect, never-inspect, count-threshold and posterior-risk policies on matched assembly scenarios containing spare, omitted and lost components. Optional sensor fusion is contingent on the novelty audit and is assessed separately with matched information access. The proposed primary endpoint is expected total inspection and assembly-error cost per assembly.
+\end{abstract}
+\section{Research question and hypothesis}
+A posterior-risk inspection policy is expected to lower mean total cost relative to prespecified count-based policies in some model regimes, including sensitivity to prior misspecification.
+\section{Proposed method}
+Paired scenario-level cost differences quantify performance; exact enumeration of small state spaces verifies posterior calculations. Sensitivity analysis varies prior probabilities, observation error and cost ratios. The independent unit of analysis is one independent assembly scenario. Secondary endpoints comprise undetected assembly error rate, false alarm rate among error-free assemblies, inspection rate.
+\section{Scope}
+The planned evaluation uses computational experiments in Python. Simulated ground truth is reserved for scoring and independent checks. The model represents component accounting rather than physical assembly certification.
+\end{document}
