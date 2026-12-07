@@ -1,14 +1,26 @@
-# Plan realizacji MSC-HUM-P05
+# Roadmap: MSC-HUM-P05 · Paradoks leniwego robota
 
-Właściciel naukowy: Mateusz Pomianek. Status IDEA_HOLD. Wykonanie badań wymaga decyzji GO po audycie.
+Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja planu 0.2.0, 2026-12-07. Status: IDEA_HOLD. Cel: Określenie, kiedy celowa bezczynność poprawia efektywność zautomatyzowanego montażu.
 
-| ID | Zadanie | Zależność | Status | Kryterium odbioru | Dowód |
-| --- | --- | --- | --- | --- | --- |
-| T01 | Audyt nowości i wykonalności | brak | TODO | Macierz zweryfikowanych źródeł, luka i decyzja GO/NO-GO | NOT_RUN |
-| T02 | Zamrożenie protokołu | T01 + GO | BLOCKED | Estymand, założenia, scenariusze, metryki, analiza i reguły decyzji | NOT_RUN |
-| T03 | Implementacja i testy Python | T02 | BLOCKED | Baselines, niezależne testy przypadków granicznych i deterministyczne odtwarzanie | NOT_RUN |
-| T04 | Pilotaż obliczeniowy | T03 | BLOCKED | Ocena błędu Monte Carlo i stabilności, uzasadniona liczba replikacji | NOT_RUN |
-| T05 | Badanie i analiza | T04 | BLOCKED | Wyniki, niepewność, analiza wrażliwości i manifest wykonania | NOT_RUN |
-| T06 | Manuskrypt i niezależna recenzja | T05 | BLOCKED | Tekst, rysunki, cytowania i reprodukcja sprawdzone względem dowodów | NOT_RUN |
+Źródła zakresu: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex). Niniejszy plik jest kanonicznym rejestrem wykonawczym. Wszystkie ścieżki artefaktów w tabeli są docelowymi ścieżkami w obrębie manuskryptu; katalogi tworzy się dopiero podczas realizacji odpowiednich zadań.
 
-Następne dopuszczalne zadanie: T01.
+| ID | Zadanie | Mierzalny rezultat i kryterium odbioru | Planowany artefakt | Zależność | Stan | Dowód ukończenia |
+| --- | --- | --- | --- | --- | --- | --- |
+| T01 | Audyt literatury: strategic idling, non-work-conserving policies, batching, setup-dependent scheduling i robotic assembly. | Macierz źródeł; wykazać odrębność od znanych reguł grupowania zleceń; decyzja GO/NO-GO. | protocol/novelty.md | brak | NOT_RUN | NOT_RUN |
+| T02 | Zdefiniować proces napływu zleceń, typy operacji, przezbrojenia, koszt oczekiwania i ograniczenia opóźnień. | Estymand: różnica średniego kosztu na ukończone zlecenie; jednostka replikacja; określony sposób rozliczenia nieukończonych zleceń i stabilności kolejki. | protocol/protocol.md | T01 + GO właściciela | BLOCKED | NOT_RUN |
+| T03 | Wyprowadzić analityczne przypadki graniczne i dokładne harmonogramy dla małych instancji. | Kontrola zerowego kosztu przezbrojenia, zerowego kosztu oczekiwania i pojedynczej klasy; orakl offline oznaczony jako uprzywilejowany dolny limit, nie uczciwy komparator online. | analysis/model.py, tests/test_scheduling.py | T02 | BLOCKED | NOT_RUN |
+| T04 | Zaimplementować symulator zdarzeń i strategie: natychmiastowe uruchomienie, grupowanie z limitem czasu oraz oczekiwanie zależne od stanu. | Identyczne strumienie zleceń; brak dostępu do przyszłości; testy bilansu kolejki, zdarzeń jednoczesnych i blokady głodzenia. | analysis/simulate.py, tests/test_simulate.py | T03 | BLOCKED | NOT_RUN |
+| T05 | Pilotaż i zamrożenie scenariuszy, intensywności napływu i rozkładów czasów. | Uzasadnienie liczby replikacji i horyzontu; faza rozgrzewki lub skończony workload z opróżnieniem kolejki; limity opóźnienia zamrożone przed testem. | protocol/frozen.json, results/pilot.json | T04 | BLOCKED | NOT_RUN |
+| T06 | Wykonać porównanie strategii na niezależnych strumieniach zleceń. | Koszt, przepustowość, opóźnienie p95, liczba przezbrojeń i ewentualne naruszenia limitów; manifest i komplet metryk. | results/manifest.json, results/metrics.csv | T05 | BLOCKED | NOT_RUN |
+| T07 | Wyznaczyć obszary opłacalności oraz kompromis koszt–opóźnienie. | Sparowane różnice kosztów z niepewnością, wykres Pareto i analiza wrażliwości na natężenie napływu i koszty przezbrojeń; bez twierdzeń o fizycznym robocie. | analysis/analyze.py, figures/ | T06 | BLOCKED | NOT_RUN |
+| T08 | Opracować kompletny manuskrypt z wynikami, ograniczeniami i bibliografią; dobrać aktualny szablon TiAM po weryfikacji wymagań. | Kompilowalny PDF, podpisane rysunki z osiami i jednostkami, komplet cytowań, audyt zgodności twierdzeń z wynikami, brak fikcyjnych danych. | main.tex, references.bib, PDF | T07 | BLOCKED | NOT_RUN |
+| T09 | Przeprowadzić niezależną recenzję naukową i odtworzenie obliczeń z przypiętej rewizji. | Udokumentowana zgodność metryk i rysunków, usunięcie błędów blokujących, decyzja o gotowości do zgłoszenia i odrębna zgoda właściciela. | protocol/review.md, results/manifest.json | T08 | BLOCKED | NOT_RUN |
+
+## Bramki i zasady wykonania
+
+- T01: decyzja GO/NO-GO musi wynikać z udokumentowanej nowości, wykonalności i akceptacji właściciela. Przy NO-GO zachować HOLD i udokumentować ewentualną zmianę zakresu; nie uruchamiać badania.
+- T02–T05: zamrozić protokół przed głównym eksperymentem; rozdzielić pilotaż i strojenie od oceny. Python, lokalne środowisko, zero-spend, syntetyczne dane, bez uczestników i aparatury. Wersjonować zależności i ziarna.
+- T06–T09: raportować także wyniki zerowe i niekorzystne. Dowód zadania zawiera rzeczywistą ścieżkę, SHA oraz wynik testu lub odbioru. Zgłoszenie artykułu i publikacja Pages wymagają osobnej zgody.
+- Issues służą wyłącznie konkretnym usterkom, blokadom i wspólnym zależnościom. E0–E8 opisuje wykonanie zadania, nie zastępuje jego ID.
+
+Następne dopuszczalne zadanie: T01. Wszystkie dowody pozostają NOT_RUN.

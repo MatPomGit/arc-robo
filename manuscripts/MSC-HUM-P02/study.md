@@ -1,6 +1,6 @@
 # Plan badania MSC-HUM-P02
 
-Wersja 0.1.0, 2026-12-07. Właściciel naukowy: Mateusz Pomianek.
+Wersja 0.1.1, 2026-12-07. Właściciel naukowy: Mateusz Pomianek.
 
 ## Pytanie badawcze
 
@@ -8,9 +8,9 @@ Kiedy dopasowanie globalne z możliwością pozostawienia elementu bez pary prze
 
 ## Hipoteza i metoda
 
-Assignment with an explicit unmatched option can reduce total error cost under ambiguous similarity and missing partners.
+Global matching with an explicit unmatched option can reduce total error cost under ambiguous similarity and missing partners.
 
-Bipartite matching and combinatorial optimization. Generate synthetic item descriptors and missing partners; compare greedy matching, assignment with dummy nodes and exact small-instance solutions. Frame socks as an illustrative parts-kitting task.
+General graph matching and combinatorial optimization. Generate synthetic item descriptors and missing partners; compare greedy matching, global matching with an explicit unmatched option and exact small-instance solutions. Frame socks as an illustrative parts-kitting task.
 
 ## Wynik główny i analiza
 

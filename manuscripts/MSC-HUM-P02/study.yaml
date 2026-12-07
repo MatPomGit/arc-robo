@@ -7,12 +7,12 @@
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "Assignment with an explicit unmatched option can reduce total error cost under ambiguous similarity and missing partners.",
+      "statement": "Global matching with an explicit unmatched option can reduce total error cost under ambiguous similarity and missing partners.",
       "status": "proposed"
     }
   ],
   "design": {
-    "type": "Generate synthetic item descriptors and missing partners; compare greedy matching, assignment with dummy nodes and exact small-instance solutions. Frame socks as an illustrative parts-kitting task.",
+    "type": "Generate synthetic item descriptors and missing partners; compare greedy matching, global matching with an explicit unmatched option and exact small-instance solutions. Frame socks as an illustrative parts-kitting task.",
     "unit_of_analysis": "Independent simulated scenario or workload replication",
     "population": null,
     "sample_size": null
@@ -27,7 +27,7 @@
   },
   "analysis": {
     "methods": [
-      "Bipartite matching and combinatorial optimization",
+      "General graph matching and combinatorial optimization",
       "Paired cost differences across independent batches; vary missingness, descriptor noise and batch size; verify small cases by enumeration."
     ],
     "validation": "Freeze protocol and decision thresholds after novelty and feasibility audit; use fixed seeds, matched inputs and independent limiting-case checks."

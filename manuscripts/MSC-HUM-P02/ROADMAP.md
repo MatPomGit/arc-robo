@@ -1,14 +1,26 @@
-# Plan realizacji MSC-HUM-P02
+# Roadmap: MSC-HUM-P02 · Problem zaginionej skarpetki
 
-Właściciel naukowy: Mateusz Pomianek. Status IDEA_HOLD. Wykonanie badań wymaga decyzji GO po audycie.
+Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja planu 0.2.0, 2026-12-07. Status: IDEA_HOLD. Cel: Optymalizacja kompletowania par elementów przy brakach i niejednoznacznych deskryptorach.
 
-| ID | Zadanie | Zależność | Status | Kryterium odbioru | Dowód |
-| --- | --- | --- | --- | --- | --- |
-| T01 | Audyt nowości i wykonalności | brak | TODO | Macierz zweryfikowanych źródeł, luka i decyzja GO/NO-GO | NOT_RUN |
-| T02 | Zamrożenie protokołu | T01 + GO | BLOCKED | Estymand, założenia, scenariusze, metryki, analiza i reguły decyzji | NOT_RUN |
-| T03 | Implementacja i testy Python | T02 | BLOCKED | Baselines, niezależne testy przypadków granicznych i deterministyczne odtwarzanie | NOT_RUN |
-| T04 | Pilotaż obliczeniowy | T03 | BLOCKED | Ocena błędu Monte Carlo i stabilności, uzasadniona liczba replikacji | NOT_RUN |
-| T05 | Badanie i analiza | T04 | BLOCKED | Wyniki, niepewność, analiza wrażliwości i manifest wykonania | NOT_RUN |
-| T06 | Manuskrypt i niezależna recenzja | T05 | BLOCKED | Tekst, rysunki, cytowania i reprodukcja sprawdzone względem dowodów | NOT_RUN |
+Źródła zakresu: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex). Niniejszy plik jest kanonicznym rejestrem wykonawczym. Wszystkie ścieżki artefaktów w tabeli są docelowymi ścieżkami w obrębie manuskryptu; katalogi tworzy się dopiero podczas realizacji odpowiednich zadań.
 
-Następne dopuszczalne zadanie: T01.
+| ID | Zadanie | Mierzalny rezultat i kryterium odbioru | Planowany artefakt | Zależność | Stan | Dowód ukończenia |
+| --- | --- | --- | --- | --- | --- | --- |
+| T01 | Audyt literatury: partial matching, assignment with rejection, record linkage, kitting i pair matching. | Macierz źródeł; sprawdzenie nowości poza algorytmem węgierskim i prostym dodaniem węzłów fikcyjnych; decyzja GO/NO-GO. | protocol/novelty.md | brak | NOT_RUN | NOT_RUN |
+| T02 | Zdefiniować generator partii z ukrytymi identyfikatorami par, brakami i zaszumionymi deskryptorami. | Koszt błędnej pary i odrzucenia, jednostka partia, estymand: różnica kosztu partii; niezależna prawda referencyjna. | protocol/protocol.md | T01 + GO właściciela | BLOCKED | NOT_RUN |
+| T03 | Sformalizować dopuszczalne dopasowania i koszt pozostawienia elementu bez pary. | Dla ogólnego zbioru użyć nieskierowanego dopasowania o rozłącznych krawędziach; model dwudzielny wyłącznie przy rzeczywistym podziale klas. Enumeracja małych przypadków. | analysis/model.py, tests/test_matching.py | T02 | BLOCKED | NOT_RUN |
+| T04 | Porównać dopasowanie zachłanne, globalne bez odrzucenia i globalne z odrzuceniem. | Identyczne koszty, deskryptory i dostęp do informacji; testy partii nieparzystych, duplikatów, pustych i pełnych zbiorów. | analysis/simulate.py, tests/test_simulate.py | T03 | BLOCKED | NOT_RUN |
+| T05 | Pilotaż i zamrożenie zakresów braków, szumu, podobieństwa i wielkości partii. | Liczba replikacji uzasadniona precyzją MC; jawna kalibracja progów bez użycia partii testowych. | protocol/frozen.json, results/pilot.json | T04 | BLOCKED | NOT_RUN |
+| T06 | Wykonać sparowany benchmark niezależnych partii. | Koszt całkowity, błędne i odzyskane pary, odrzucenia, czas obliczeń; manifest i komplet surowych metryk. | results/manifest.json, results/metrics.csv | T05 | BLOCKED | NOT_RUN |
+| T07 | Ocenić granice użyteczności dopasowania globalnego i próg odrzucenia. | Przedziały niepewności dla różnic kosztów, analiza wrażliwości i skalowania; oddzielić model ilustracyjny skarpetek od rzeczywistych procesów przemysłowych. | analysis/analyze.py, figures/ | T06 | BLOCKED | NOT_RUN |
+| T08 | Opracować kompletny manuskrypt z wynikami, ograniczeniami i bibliografią; dobrać aktualny szablon TiAM po weryfikacji wymagań. | Kompilowalny PDF, podpisane rysunki z osiami i jednostkami, komplet cytowań, audyt zgodności twierdzeń z wynikami, brak fikcyjnych danych. | main.tex, references.bib, PDF | T07 | BLOCKED | NOT_RUN |
+| T09 | Przeprowadzić niezależną recenzję naukową i odtworzenie obliczeń z przypiętej rewizji. | Udokumentowana zgodność metryk i rysunków, usunięcie błędów blokujących, decyzja o gotowości do zgłoszenia i odrębna zgoda właściciela. | protocol/review.md, results/manifest.json | T08 | BLOCKED | NOT_RUN |
+
+## Bramki i zasady wykonania
+
+- T01: decyzja GO/NO-GO musi wynikać z udokumentowanej nowości, wykonalności i akceptacji właściciela. Przy NO-GO zachować HOLD i udokumentować ewentualną zmianę zakresu; nie uruchamiać badania.
+- T02–T05: zamrozić protokół przed głównym eksperymentem; rozdzielić pilotaż i strojenie od oceny. Python, lokalne środowisko, zero-spend, syntetyczne dane, bez uczestników i aparatury. Wersjonować zależności i ziarna.
+- T06–T09: raportować także wyniki zerowe i niekorzystne. Dowód zadania zawiera rzeczywistą ścieżkę, SHA oraz wynik testu lub odbioru. Zgłoszenie artykułu i publikacja Pages wymagają osobnej zgody.
+- Issues służą wyłącznie konkretnym usterkom, blokadom i wspólnym zależnościom. E0–E8 opisuje wykonanie zadania, nie zastępuje jego ID.
+
+Następne dopuszczalne zadanie: T01. Wszystkie dowody pozostają NOT_RUN.
