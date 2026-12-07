@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "paper_id": "MSC-HUM-P03",
+  "scientific_owner": "Mateusz Pomianek",
+  "study_type": "simulation",
+  "research_question": "Kiedy koszt konsultacji instrukcji jest uzasadniony oczekiwanym ograniczeniem poprawek?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Risk-adaptive consultation can outperform fixed policies in heterogeneous task graphs.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Compare always-read, never-read and risk-adaptive consultation in simulated assembly task graphs, varying instruction time, error probability and rework cost.",
+    "unit_of_analysis": "Independent simulated scenario or workload replication",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Total expected completion time including consultation and rework",
+      "unit": null,
+      "definition": "Total expected completion time including consultation and rework"
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Decision theory and stochastic assembly models",
+      "Paired simulation and analytic break-even conditions; sensitivity to instruction effectiveness and dependency structure; no inference about human behavior without empirical validation."
+    ],
+    "validation": "Freeze protocol and decision thresholds after novelty and feasibility audit; use fixed seeds, matched inputs and independent limiting-case checks."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

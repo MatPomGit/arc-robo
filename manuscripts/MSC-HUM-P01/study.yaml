@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "paper_id": "MSC-HUM-P01",
+  "scientific_owner": "Mateusz Pomianek",
+  "study_type": "simulation",
+  "research_question": "Czy probabilistyczna kontrola bilansu części obniża koszt błędów montażowych względem prostych reguł?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "A risk-based policy can reduce expected cost relative to count-only rules under identifiable operating conditions.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Compare count-only rules, posterior-risk decisions and optional simulated sensor fusion on matched assembly scenarios with spare, omitted and lost components.",
+    "unit_of_analysis": "Independent simulated scenario or workload replication",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Expected inspection and error cost per assembly",
+      "unit": null,
+      "definition": "Expected inspection and error cost per assembly"
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Bayesian inference and Monte Carlo simulation",
+      "Scenario-level paired cost difference; sensitivity to spare, omission and loss rates and observation error; exact small-case enumeration as oracle."
+    ],
+    "validation": "Freeze protocol and decision thresholds after novelty and feasibility audit; use fixed seeds, matched inputs and independent limiting-case checks."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

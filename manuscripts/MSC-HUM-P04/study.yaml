@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "paper_id": "MSC-HUM-P04",
+  "scientific_owner": "Mateusz Pomianek",
+  "study_type": "simulation",
+  "research_question": "W jakich warunkach selektywne porządkowanie stanowiska minimalizuje łączny koszt wyszukiwania i organizacji?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Selective organization can outperform fixed tidying schedules when retrieval frequencies and relocation costs are heterogeneous.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Simulate repeated retrieval of parts and tools; compare never-tidy, periodic full tidying and demand-adaptive placement under matched demand sequences.",
+    "unit_of_analysis": "Independent simulated scenario or workload replication",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Total retrieval and organization time per workload",
+      "unit": null,
+      "definition": "Total retrieval and organization time per workload"
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Discrete-event simulation and search theory",
+      "Paired workload-level time differences, sensitivity to demand skew, layout and relocation cost; validate limiting cases analytically."
+    ],
+    "validation": "Freeze protocol and decision thresholds after novelty and feasibility audit; use fixed seeds, matched inputs and independent limiting-case checks."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

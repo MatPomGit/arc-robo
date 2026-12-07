@@ -5,8 +5,8 @@
   "scientific_owner": "Mateusz Pomianek",
   "phase": "integrated_portfolio",
   "projects_registered": 4,
-  "papers_registered": 32,
-  "local_papers": 3,
+  "papers_registered": 37,
+  "local_papers": 8,
   "external_papers": 29,
   "applications": 3,
   "libraries": 2,
@@ -182,6 +182,56 @@
       "source_snapshot_sha": "1840a7416f80fc612c7c4ac3d451cc2858c0202a",
       "source_path": "manuscripts/MSC-HRI-P10/main.tex",
       "submodule_path": "manuscripts/msc-hri-safety",
+      "source_state": null
+    },
+    {
+      "id": "MSC-HUM-P01",
+      "owner_repository": "MatPomGit/arc-robo",
+      "status": "IDEA_HOLD",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": null,
+      "source_path": "manuscripts/MSC-HUM-P01/main.tex",
+      "submodule_path": null,
+      "source_state": null
+    },
+    {
+      "id": "MSC-HUM-P02",
+      "owner_repository": "MatPomGit/arc-robo",
+      "status": "IDEA_HOLD",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": null,
+      "source_path": "manuscripts/MSC-HUM-P02/main.tex",
+      "submodule_path": null,
+      "source_state": null
+    },
+    {
+      "id": "MSC-HUM-P03",
+      "owner_repository": "MatPomGit/arc-robo",
+      "status": "IDEA_HOLD",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": null,
+      "source_path": "manuscripts/MSC-HUM-P03/main.tex",
+      "submodule_path": null,
+      "source_state": null
+    },
+    {
+      "id": "MSC-HUM-P04",
+      "owner_repository": "MatPomGit/arc-robo",
+      "status": "IDEA_HOLD",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": null,
+      "source_path": "manuscripts/MSC-HUM-P04/main.tex",
+      "submodule_path": null,
+      "source_state": null
+    },
+    {
+      "id": "MSC-HUM-P05",
+      "owner_repository": "MatPomGit/arc-robo",
+      "status": "IDEA_HOLD",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": null,
+      "source_path": "manuscripts/MSC-HUM-P05/main.tex",
+      "submodule_path": null,
       "source_state": null
     },
     {

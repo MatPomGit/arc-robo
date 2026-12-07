@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "paper_id": "MSC-HUM-P05",
+  "scientific_owner": "Mateusz Pomianek",
+  "study_type": "simulation",
+  "research_question": "Kiedy celowe oczekiwanie robota ogranicza koszt realizacji zleceń montażowych bez nadmiernego wzrostu opóźnień?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "State-dependent waiting can reduce total cost when changeover savings exceed waiting penalties.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Compare immediate dispatch, fixed batching and state-dependent waiting under matched job arrivals and changeover costs.",
+    "unit_of_analysis": "Independent simulated scenario or workload replication",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Mean total cost per completed job including waiting and changeovers",
+      "unit": null,
+      "definition": "Mean total cost per completed job including waiting and changeovers"
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Queueing theory and discrete-event scheduling",
+      "Paired replication-level cost differences, throughput and tail latency; sensitivity to arrival intensity and setup cost; compare exact small-instance schedules."
+    ],
+    "validation": "Freeze protocol and decision thresholds after novelty and feasibility audit; use fixed seeds, matched inputs and independent limiting-case checks."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}

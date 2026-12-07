@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "paper_id": "MSC-HUM-P02",
+  "scientific_owner": "Mateusz Pomianek",
+  "study_type": "simulation",
+  "research_question": "Kiedy dopasowanie globalne z możliwością pozostawienia elementu bez pary przewyższa zachłanne kompletowanie?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Assignment with an explicit unmatched option can reduce total error cost under ambiguous similarity and missing partners.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Generate synthetic item descriptors and missing partners; compare greedy matching, assignment with dummy nodes and exact small-instance solutions. Frame socks as an illustrative parts-kitting task.",
+    "unit_of_analysis": "Independent simulated scenario or workload replication",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Total matching and unmatched-item cost per batch",
+      "unit": null,
+      "definition": "Total matching and unmatched-item cost per batch"
+    },
+    "secondary": []
+  },
+  "analysis": {
+    "methods": [
+      "Bipartite matching and combinatorial optimization",
+      "Paired cost differences across independent batches; vary missingness, descriptor noise and batch size; verify small cases by enumeration."
+    ],
+    "validation": "Freeze protocol and decision thresholds after novelty and feasibility audit; use fixed seeds, matched inputs and independent limiting-case checks."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}
