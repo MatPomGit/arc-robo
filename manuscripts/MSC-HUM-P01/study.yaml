@@ -7,30 +7,45 @@
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "A risk-based policy can reduce expected cost relative to count-only rules under identifiable operating conditions.",
+      "statement": "A posterior-risk inspection policy is expected to lower mean total cost relative to prespecified count-based policies in some model regimes, including sensitivity to prior misspecification.",
       "status": "proposed"
     }
   ],
   "design": {
-    "type": "Compare count-only rules, posterior-risk decisions and optional simulated sensor fusion on matched assembly scenarios with spare, omitted and lost components.",
-    "unit_of_analysis": "Independent simulated scenario or workload replication",
+    "type": "The proposed simulation compares always-inspect, never-inspect, count-threshold and posterior-risk policies on matched assembly scenarios containing spare, omitted and lost components. Optional sensor fusion is contingent on the novelty audit and is assessed separately with matched information access.",
+    "unit_of_analysis": "One independent assembly scenario",
     "population": null,
     "sample_size": null
   },
   "outcomes": {
     "primary": {
-      "name": "Expected inspection and error cost per assembly",
-      "unit": null,
-      "definition": "Expected inspection and error cost per assembly"
+      "name": "Expected total inspection and assembly-error cost per assembly",
+      "unit": "normalized cost units per assembly",
+      "definition": "Expected total inspection and assembly-error cost per assembly"
     },
-    "secondary": []
+    "secondary": [
+      {
+        "name": "Undetected assembly error rate",
+        "unit": "proportion",
+        "definition": "Undetected assembly error rate"
+      },
+      {
+        "name": "False alarm rate among error-free assemblies",
+        "unit": "proportion",
+        "definition": "False alarm rate among error-free assemblies"
+      },
+      {
+        "name": "Inspection rate",
+        "unit": "proportion",
+        "definition": "Inspection rate"
+      }
+    ]
   },
   "analysis": {
     "methods": [
-      "Bayesian inference and Monte Carlo simulation",
-      "Scenario-level paired cost difference; sensitivity to spare, omission and loss rates and observation error; exact small-case enumeration as oracle."
+      "Paired scenario-level cost differences quantify performance; exact enumeration of small state spaces verifies posterior calculations. Sensitivity analysis varies prior probabilities, observation error and cost ratios."
     ],
-    "validation": "Freeze protocol and decision thresholds after novelty and feasibility audit; use fixed seeds, matched inputs and independent limiting-case checks."
+    "validation": "Freeze protocol and decision thresholds after novelty and feasibility audit; use fixed seeds, matched inputs and independent limiting-case checks. Simulated ground truth is reserved for scoring and independent checks. The model represents component accounting rather than physical assembly certification."
   },
   "evidence": {
     "empirical_results": "not_available",

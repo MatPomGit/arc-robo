@@ -1,6 +1,6 @@
 # Manuskrypty i koncepcje badawcze ARC Robo
 
-37 pozycji: 8 lokalnych i 29 w czterech repozytoriach źródłowych podłączonych jako submoduły. Jeden kanoniczny właściciel każdej pozycji. [Rejestr aktualnych właścicieli i migawki](../config/manuscript-owners.json) oraz [historyczny manifest](source_manifest.json) zachowują pochodzenie. Plany prospektywne przeniesiono bez zmian treści; nie oznacza to zatwierdzenia publikacji ani wyników. Prywatne źródła wymagają uprawnień.
+37 pozycji: 8 lokalnych i 29 w czterech repozytoriach źródłowych podłączonych jako submoduły. Jeden kanoniczny właściciel każdej pozycji. [Rejestr aktualnych właścicieli i migawki](../config/manuscript-owners.json) oraz [historyczny manifest](source_manifest.json) zachowują pochodzenie. Katalog obejmuje przeniesione historyczne plany oraz nowe lokalne koncepcje MSC-HUM; statusy określają bieżącą gotowość, niezależnie od pochodzenia. Prywatne źródła wymagają uprawnień.
 
 | Identyfikator | Temat | Status | Źródło kanoniczne |
 | --- | --- | --- | --- |

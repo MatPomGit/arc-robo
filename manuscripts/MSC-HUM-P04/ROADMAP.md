@@ -1,15 +1,15 @@
 # Roadmap: MSC-HUM-P04 · Nauka o produktywnym bałaganie
 
-Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja planu 0.2.0, 2026-12-07. Status: IDEA_HOLD. Cel: Ocena kompromisu pomiędzy kosztem organizacji stanowiska i kosztem odnajdywania komponentów.
+Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja planu 0.3.0, 2026-12-07. Status: IDEA_HOLD. Cel: Ocena kompromisu pomiędzy kosztem organizacji stanowiska i kosztem odnajdywania komponentów.
 
 Źródła zakresu: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex). Niniejszy plik jest kanonicznym rejestrem wykonawczym. Wszystkie ścieżki artefaktów w tabeli są docelowymi ścieżkami w obrębie manuskryptu; katalogi tworzy się dopiero podczas realizacji odpowiednich zadań.
 
 | ID | Zadanie | Mierzalny rezultat i kryterium odbioru | Planowany artefakt | Zależność | Stan | Dowód ukończenia |
 | --- | --- | --- | --- | --- | --- | --- |
-| T01 | Audyt literatury: assembly workstation design, slotting, tool retrieval, 5S i dynamic storage assignment. | Macierz źródeł i sprawdzona luka względem statycznego rozmieszczenia oraz okresowej reorganizacji; decyzja GO/NO-GO. | protocol/novelty.md | brak | NOT_RUN | NOT_RUN |
+| T01 | Audyt literatury: assembly workstation design, slotting, tool retrieval, 5S i dynamic storage assignment. | Macierz źródeł i sprawdzona luka względem statycznego rozmieszczenia oraz okresowej reorganizacji; decyzja GO/NO-GO. Rejestr baz, dokładnych zapytań i dat, identyfikatorów źródeł, najbliższego komparatora oraz falsyfikowalnego wkładu; samo dopasowanie tematyczne nie uzasadnia GO. | protocol/novelty.md | brak | NOT_RUN | NOT_RUN |
 | T02 | Zdefiniować stanowisko, miejsca, częstotliwości pobrań, koszty wyszukiwania i relokacji. | Estymand: różnica całkowitego czasu obsługi niezależnego obciążenia; rozdzielone koszty i jawny model informacji. | protocol/protocol.md | T01 + GO właściciela | BLOCKED | NOT_RUN |
 | T03 | Wyprowadzić przypadki graniczne optymalnego rozmieszczenia i progu reorganizacji. | Sprawdzenie zerowych kosztów relokacji, jednorodnego popytu, statycznego rozkładu i małych układów przez enumerację. | analysis/model.py, tests/test_model.py | T02 | BLOCKED | NOT_RUN |
-| T04 | Zaimplementować symulację zdarzeń dyskretnych: brak porządkowania, okresowe pełne porządkowanie, statyczny układ częstotliwościowy i adaptacja selektywna. | Zachowany bilans komponentów, identyczne żądania pobrań, brak wglądu w przyszły popyt; testy kosztów i zajętości. | analysis/simulate.py, tests/test_simulate.py | T03 | BLOCKED | NOT_RUN |
+| T04 | Zaimplementować symulację zdarzeń dyskretnych: brak porządkowania, okresowe pełne porządkowanie, statyczny układ częstotliwościowy i adaptacja selektywna. | Zachowany bilans komponentów, identyczne żądania pobrań, brak wglądu w przyszły popyt, także dla statycznego układu częstotliwościowego; testy kosztów i zajętości. | analysis/simulate.py, tests/test_simulate.py | T03 | BLOCKED | NOT_RUN |
 | T05 | Pilotaż i zamrożenie układów, horyzontów i procesów popytu. | Uzasadnienie precyzji MC; osobne sekwencje strojenia i testu; zdefiniowany koszt końcowy reorganizacji. | protocol/frozen.json, results/pilot.json | T04 | BLOCKED | NOT_RUN |
 | T06 | Przeprowadzić sparowane symulacje przy różnym zróżnicowaniu i zmienności popytu. | Czas całkowity, czas pobrań, relokacji i liczba reorganizacji; kompletne wyniki i manifest. | results/manifest.json, results/metrics.csv | T05 | BLOCKED | NOT_RUN |
 | T07 | Określić obszary przewagi selektywnego porządkowania. | Przedziały niepewności, mapy kosztów i analiza wrażliwości; oddzielić efekty modelu od empirycznych twierdzeń o ergonomii. | analysis/analyze.py, figures/ | T06 | BLOCKED | NOT_RUN |

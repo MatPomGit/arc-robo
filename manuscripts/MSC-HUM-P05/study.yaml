@@ -7,30 +7,50 @@
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "State-dependent waiting can reduce total cost when changeover savings exceed waiting penalties.",
+      "statement": "State-dependent waiting is expected to reduce mean job cost relative to immediate dispatch and fixed batching in some setup-cost and arrival regimes while meeting prespecified delay constraints.",
       "status": "proposed"
     }
   ],
   "design": {
-    "type": "Compare immediate dispatch, fixed batching and state-dependent waiting under matched job arrivals and changeover costs.",
-    "unit_of_analysis": "Independent simulated scenario or workload replication",
+    "type": "The proposed discrete-event simulation compares immediate dispatch, fixed batching with a time limit and state-dependent waiting under matched job arrivals and changeover costs. A finite workload with queue drainage is the default evaluation design; any steady-state alternative must account for stability, unfinished jobs and terminal costs in the protocol.",
+    "unit_of_analysis": "One independently generated job-arrival replication",
     "population": null,
     "sample_size": null
   },
   "outcomes": {
     "primary": {
-      "name": "Mean total cost per completed job including waiting and changeovers",
-      "unit": null,
-      "definition": "Mean total cost per completed job including waiting and changeovers"
+      "name": "Expected total cost per completed job with complete terminal workload accounting",
+      "unit": "normalized cost units per completed job",
+      "definition": "Expected total cost per completed job with complete terminal workload accounting"
     },
-    "secondary": []
+    "secondary": [
+      {
+        "name": "Throughput",
+        "unit": "jobs per unit time",
+        "definition": "Throughput"
+      },
+      {
+        "name": "95th percentile job latency",
+        "unit": "seconds",
+        "definition": "95th percentile job latency"
+      },
+      {
+        "name": "Changeover count",
+        "unit": "events per replication",
+        "definition": "Changeover count"
+      },
+      {
+        "name": "Latency limit violation rate",
+        "unit": "proportion",
+        "definition": "Latency limit violation rate"
+      }
+    ]
   },
   "analysis": {
     "methods": [
-      "Queueing theory and discrete-event scheduling",
-      "Paired replication-level cost differences, throughput and tail latency; sensitivity to arrival intensity and setup cost; compare exact small-instance schedules."
+      "Paired replication-level cost differences, throughput, tail latency and delay violations characterize performance. Exact small-instance schedules supply an offline lower bound rather than an online comparator; sensitivity analysis varies arrival intensity, setup costs and waiting penalties."
     ],
-    "validation": "Freeze protocol and decision thresholds after novelty and feasibility audit; use fixed seeds, matched inputs and independent limiting-case checks."
+    "validation": "Freeze protocol and decision thresholds after novelty and feasibility audit; use fixed seeds, matched inputs and independent limiting-case checks. Online policies share the same information about arrivals and cannot access future jobs. The study assesses simulated scheduling, with physical robotic performance outside its current scope."
   },
   "evidence": {
     "empirical_results": "not_available",

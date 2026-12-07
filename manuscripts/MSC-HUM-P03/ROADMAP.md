@@ -1,13 +1,13 @@
 # Roadmap: MSC-HUM-P03 · Czy instrukcja montażu jest stratą czasu?
 
-Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja planu 0.2.0, 2026-12-07. Status: IDEA_HOLD. Cel: Określenie opłacalności selektywnego korzystania z instrukcji montażu.
+Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja planu 0.3.0, 2026-12-07. Status: IDEA_HOLD. Cel: Określenie opłacalności selektywnego korzystania z instrukcji montażu.
 
 Źródła zakresu: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex). Niniejszy plik jest kanonicznym rejestrem wykonawczym. Wszystkie ścieżki artefaktów w tabeli są docelowymi ścieżkami w obrębie manuskryptu; katalogi tworzy się dopiero podczas realizacji odpowiednich zadań.
 
 | ID | Zadanie | Mierzalny rezultat i kryterium odbioru | Planowany artefakt | Zależność | Stan | Dowód ukończenia |
 | --- | --- | --- | --- | --- | --- | --- |
-| T01 | Audyt literatury: assembly instructions, decision costs, error recovery, value of information i task graphs. | Macierz źródeł; sprawdzenie luki poza standardową teorią decyzji; decyzja GO/NO-GO. | protocol/novelty.md | brak | NOT_RUN | NOT_RUN |
-| T02 | Sformalizować graf operacji, koszt konsultacji, prawdopodobieństwo błędu i propagację kosztów poprawek. | Estymand: różnica całkowitego czasu montażu z konsultacją i poprawkami; jawne założenia o dostępnej informacji i jednostce scenariusz montażowy. | protocol/protocol.md | T01 + GO właściciela | BLOCKED | NOT_RUN |
+| T01 | Audyt literatury: assembly instructions, decision costs, error recovery, value of information i task graphs. | Macierz źródeł; sprawdzenie luki poza standardową teorią decyzji; decyzja GO/NO-GO. Rejestr baz, dokładnych zapytań i dat, identyfikatorów źródeł, najbliższego komparatora oraz falsyfikowalnego wkładu; samo dopasowanie tematyczne nie uzasadnia GO. | protocol/novelty.md | brak | NOT_RUN | NOT_RUN |
+| T02 | Sformalizować graf operacji, koszt konsultacji, prawdopodobieństwo błędu i propagację kosztów poprawek. | Estymand: różnica całkowitego czasu montażu z konsultacją i poprawkami; jawne założenia o dostępnej informacji i jednostce scenariusz montażowy; z góry określona terminacja i czasowy koszt nieukończonych epizodów, wszystkie epizody w analizie. | protocol/protocol.md | T01 + GO właściciela | BLOCKED | NOT_RUN |
 | T03 | Wyprowadzić próg opłacalności dla pojedynczej operacji i małego grafu. | Sprawdzenie warunku c < (p0-p1)r przy prostym modelu; dokładna enumeracja lub programowanie dynamiczne dla małych grafów. | analysis/model.py, tests/test_model.py | T02 | BLOCKED | NOT_RUN |
 | T04 | Zaimplementować strategie: zawsze czytaj, nigdy nie czytaj i konsultacja adaptacyjna. | Wspólne grafy, realizacje zdarzeń i jednakowa informacja; testy zerowego kosztu, zerowej skuteczności instrukcji i drogich poprawek. | analysis/simulate.py, tests/test_simulate.py | T03 | BLOCKED | NOT_RUN |
 | T05 | Pilotaż i zamrożenie topologii grafów, kosztów i scenariuszy błędów. | Uzasadnienie liczby replikacji, odseparowanie strojenia od oceny, kontrola terminacji i wykonalności montażu. | protocol/frozen.json, results/pilot.json | T04 | BLOCKED | NOT_RUN |

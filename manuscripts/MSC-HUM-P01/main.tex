@@ -4,17 +4,17 @@
 \usepackage[margin=27mm]{geometry}
 \title{The Leftover Screw Paradox: A Probabilistic Approach to Assembly Completeness Verification}
 \author{Mateusz Pomianek}
-\date{Version 0.1.0, 7 December 2026}
+\date{Version 0.2.0, 7 December 2026}
 % scientific_owner: Mateusz Pomianek (MatPomGit)
 \begin{document}
 \maketitle
 \begin{abstract}
-This prospective study examines a familiar everyday problem as a model for assembly and automation. Compare count-only rules, posterior-risk decisions and optional simulated sensor fusion on matched assembly scenarios with spare, omitted and lost components. The proposed primary outcome is expected inspection and error cost per assembly. The concept is subject to novelty and feasibility review before execution.
+A component left over after assembly may indicate an intentional spare, an omitted operation, or an ambiguous component balance. The proposed simulation compares always-inspect, never-inspect, count-threshold and posterior-risk policies on matched assembly scenarios containing spare, omitted and lost components. Optional sensor fusion is contingent on the novelty audit and is assessed separately with matched information access. The proposed primary endpoint is expected total inspection and assembly-error cost per assembly.
 \end{abstract}
 \section{Research question and hypothesis}
-A risk-based policy can reduce expected cost relative to count-only rules under identifiable operating conditions.
+A posterior-risk inspection policy is expected to lower mean total cost relative to prespecified count-based policies in some model regimes, including sensitivity to prior misspecification.
 \section{Proposed method}
-Bayesian inference and Monte Carlo simulation. Scenario-level paired cost difference; sensitivity to spare, omission and loss rates and observation error; exact small-case enumeration as oracle.
+Paired scenario-level cost differences quantify performance; exact enumeration of small state spaces verifies posterior calculations. Sensitivity analysis varies prior probabilities, observation error and cost ratios. The independent unit of analysis is one independent assembly scenario. Secondary endpoints comprise undetected assembly error rate, false alarm rate among error-free assemblies, inspection rate.
 \section{Scope}
-The planned evaluation uses computational experiments in Python. Its conclusions will be conditional on the specified models and scenarios.
+The planned evaluation uses computational experiments in Python. Simulated ground truth is reserved for scoring and independent checks. The model represents component accounting rather than physical assembly certification.
 \end{document}

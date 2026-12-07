@@ -1,9 +1,9 @@
-# ARC Robo: percepcja, nawigacja i bezpieczeństwo robotów
+# ARC Robo: percepcja, nawigacja, bezpieczeństwo robotów i automatyzacja montażu
 
 **Program naukowy:** `arc-robo`  
 **Opieka naukowa:** Mateusz Pomianek
 
-ARC Robo obejmuje badania percepcji multimodalnej robotów, autonomicznej inspekcji, predykcyjnego bezpieczeństwa interakcji człowiek–robot, teleoperacji oraz nawigacji bezzałogowej. Projekty łączy możliwość walidacji wyniku w kontekście zadania robotycznego.
+ARC Robo obejmuje badania percepcji multimodalnej robotów, autonomicznej inspekcji, predykcyjnego bezpieczeństwa interakcji człowiek–robot, teleoperacji oraz nawigacji bezzałogowej. Projekty łączy możliwość walidacji wyniku w kontekście zadania robotycznego lub procesu montażowego. Lokalna linia automatyzacji montażu obejmuje prospektywne badania obliczeniowe MSC-HUM.
 
 ## Główne kierunki badań
 
@@ -14,6 +14,7 @@ ARC Robo obejmuje badania percepcji multimodalnej robotów, autonomicznej inspek
 | Interakcja człowiek–robot | Bezpieczeństwo, komunikacja i przewidywanie ryzyka |
 | Teleoperacja | Multimodalne wspomaganie operatora |
 | Nawigacja UAV | Planowanie, lokalizacja i ocena działania |
+| Automatyzacja montażu | Kontrola kompletności, kompletowanie, decyzje, organizacja stanowisk i harmonogramowanie |
 
 ## Manuskrypty i projekty
 

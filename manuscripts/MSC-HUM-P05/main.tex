@@ -4,17 +4,17 @@
 \usepackage[margin=27mm]{geometry}
 \title{The Lazy Robot Paradox: Strategic Inactivity in Automated Assembly Systems}
 \author{Mateusz Pomianek}
-\date{Version 0.1.0, 7 December 2026}
+\date{Version 0.2.0, 7 December 2026}
 % scientific_owner: Mateusz Pomianek (MatPomGit)
 \begin{document}
 \maketitle
 \begin{abstract}
-This prospective study examines a familiar everyday problem as a model for assembly and automation. Compare immediate dispatch, fixed batching and state-dependent waiting under matched job arrivals and changeover costs. The proposed primary outcome is mean total cost per completed job including waiting and changeovers. The concept is subject to novelty and feasibility review before execution.
+Intentional idling may reduce changeovers in automated assembly at the expense of additional waiting. The proposed discrete-event simulation compares immediate dispatch, fixed batching with a time limit and state-dependent waiting under matched job arrivals and changeover costs. A finite workload with queue drainage is the default evaluation design; any steady-state alternative must account for stability, unfinished jobs and terminal costs in the protocol. The proposed primary endpoint is expected total cost per completed job with complete terminal workload accounting.
 \end{abstract}
 \section{Research question and hypothesis}
-State-dependent waiting can reduce total cost when changeover savings exceed waiting penalties.
+State-dependent waiting is expected to reduce mean job cost relative to immediate dispatch and fixed batching in some setup-cost and arrival regimes while meeting prespecified delay constraints.
 \section{Proposed method}
-Queueing theory and discrete-event scheduling. Paired replication-level cost differences, throughput and tail latency; sensitivity to arrival intensity and setup cost; compare exact small-instance schedules.
+Paired replication-level cost differences, throughput, tail latency and delay violations characterize performance. Exact small-instance schedules supply an offline lower bound rather than an online comparator; sensitivity analysis varies arrival intensity, setup costs and waiting penalties. The independent unit of analysis is one independently generated job-arrival replication. Secondary endpoints comprise throughput, 95th percentile job latency, changeover count, latency limit violation rate.
 \section{Scope}
-The planned evaluation uses computational experiments in Python. Its conclusions will be conditional on the specified models and scenarios.
+The planned evaluation uses computational experiments in Python. Online policies share the same information about arrivals and cannot access future jobs. The study assesses simulated scheduling, with physical robotic performance outside its current scope.
 \end{document}

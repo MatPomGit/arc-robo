@@ -4,17 +4,17 @@
 \usepackage[margin=27mm]{geometry}
 \title{To Read or Not to Read: Optimization of Instruction Consultation in Assembly Processes}
 \author{Mateusz Pomianek}
-\date{Version 0.1.0, 7 December 2026}
+\date{Version 0.2.0, 7 December 2026}
 % scientific_owner: Mateusz Pomianek (MatPomGit)
 \begin{document}
 \maketitle
 \begin{abstract}
-This prospective study examines a familiar everyday problem as a model for assembly and automation. Compare always-read, never-read and risk-adaptive consultation in simulated assembly task graphs, varying instruction time, error probability and rework cost. The proposed primary outcome is total expected completion time including consultation and rework. The concept is subject to novelty and feasibility review before execution.
+Consulting assembly instructions consumes time but may reduce the expected cost of errors and rework. The study compares always-read, never-read and risk-adaptive consultation on matched simulated assembly task graphs, varying instruction time, error probability and rework cost. Before evaluation the protocol specifies a finite termination rule and the time or time-equivalent penalty for unfinished episodes; all assigned episodes enter the primary comparison. The proposed primary endpoint is expected total assembly episode time including consultation, rework and prespecified failure handling.
 \end{abstract}
 \section{Research question and hypothesis}
-Risk-adaptive consultation can outperform fixed policies in heterogeneous task graphs.
+Risk-adaptive consultation is expected to reduce expected episode time relative to always-read and never-read strategies in some heterogeneous task graphs, accounting for incomplete episodes.
 \section{Proposed method}
-Decision theory and stochastic assembly models. Paired simulation and analytic break-even conditions; sensitivity to instruction effectiveness and dependency structure; no inference about human behavior without empirical validation.
+Paired episode-level time differences and analytical break-even conditions quantify the trade-off. Small task graphs are verified by enumeration or dynamic programming; sensitivity analysis varies instruction effectiveness, dependencies and risk estimation error. The independent unit of analysis is one independent assembly task-graph episode. Secondary endpoints comprise instruction consultation time, rework time, assembly completion rate.
 \section{Scope}
-The planned evaluation uses computational experiments in Python. Its conclusions will be conditional on the specified models and scenarios.
+The planned evaluation uses computational experiments in Python. The model supports conclusions about simulated policies, while claims about actual human reading behavior require independent empirical evidence.
 \end{document}

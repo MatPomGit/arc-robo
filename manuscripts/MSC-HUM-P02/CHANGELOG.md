@@ -1,5 +1,9 @@
 # Changelog
 
+## Szkic 0.2.0 i plan realizacji 0.3.0 (2026-12-07)
+
+- E4.0: zsynchronizowano hipotezę, komparatory, jednostkę analizy, metryki i ograniczenia wnioskowania; doprecyzowano kryteria audytu nowości i zredagowano LaTeX. Zachowano IDEA_HOLD.
+
 ## Plan realizacji 0.2.0 i szkic 0.1.1 (2026-12-07)
 
 - Uszczegółowiono dziewięć zadań, artefakty i kryteria odbioru.
