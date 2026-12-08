@@ -8,7 +8,7 @@
 \setlength{\textfloatsep}{12pt plus 2pt minus 3pt}
 \title{The Leftover Screw Paradox: When Does an Operation-Specific Check Pay for Itself?}
 \author{Mateusz Pomianek}
-\date{Version 1.3.0, 8 December 2026}
+\date{Version 1.4.0, 8 December 2026}
 % scientific_owner: Mateusz Pomianek (MatPomGit)
 \begin{document}
 \maketitle
@@ -23,7 +23,7 @@ A screw left after assembly may be an intentional spare or evidence of an omitte
 \subsection{Related work and contribution}
 Kit-preparation studies catalogue errors in component type, count, position and condition and model the costs of their recovery across preparation, delivery and assembly \citep{fager2021,caputo2017}. \citet[Section 3.2, p. 496]{caputo2017} distinguish an unnecessary surplus part type from excess multiplicity of a required part; their error and event trees describe detection and correction throughout the logistic process (Sections 3.3, 3.6 and 3.7). Our model addresses a different decision: conditional acquisition of information after observing an aggregate discrepancy, when a spare can resemble an omission and a loss can conceal one.
 
-Operation-specific observations are motivated by depth-image assembly monitoring \citep{chen2020} and machine-vision inspection of failure modes such as missing screws and unthreaded screw holes \citep{silva2025}. Signal accuracy in our experiment is hypothetical rather than calibrated to these technologies. The acquisition rule applies established value-of-information theory \citep{howard1966}; sequential inspection and mitigation under imperfect information have also been studied in structural integrity management \citep[Section 2.2]{difrancesco2021}. The contribution here is a bounded engineering case analysis that separates the probability model used to design the policy from the distribution used to evaluate it, quantifies reversals of selective inspection advantage and distinguishes acquisition from terminal decision regret. Sensitivity of expected-loss decisions to approximating probability models is a broader problem in robust decision analysis \citep{watson2016}. Our fixed-prior grid is a diagnostic stress test rather than a robust optimization procedure. The decision rule and algebraic decomposition are established methods.
+Operation-specific observations are motivated by depth-image assembly monitoring \citep{chen2020} and machine-vision inspection of failure modes such as missing screws and unthreaded screw holes \citep{silva2025}. Signal accuracy in our experiment is hypothetical rather than calibrated to these technologies. The acquisition rule applies established value-of-information theory \citep{howard1966}; sequential inspection and mitigation under imperfect information have also been studied in structural integrity management \citep[Section 2.2]{difrancesco2021}. Related industrial inspection methods include allocation of visual inspections under cycle-time constraints \citep{verduzco2001}, sequential choice of measurements by information gain after an out-of-control signal \citep{moliner2021}, and strategy maps combining predicted defect probabilities with inspection effectiveness and cost \citep{verna2021}. These approaches address related allocation and diagnostic problems; our analysis concerns a single optional observation priced in units of terminal decision loss after an ambiguous component discrepancy. The contribution here is a bounded engineering case analysis that separates the probability model used to design the policy from the distribution used to evaluate it, quantifies reversals of selective inspection advantage and distinguishes acquisition from terminal decision regret. Sensitivity of expected-loss decisions to approximating probability models is a broader problem in robust decision analysis \citep{watson2016}. Our fixed-prior grid is a diagnostic stress test rather than a robust optimization procedure. The analytical results establish the observation collisions and conditional decision boundaries using classical decision theory. The computational contribution quantifies the behavior of those rules under the specified prior mismatch; the regret decomposition is an accounting identity, not a novel theorem.
 
 \subsection{Research questions}
 \textbf{RQ1:} Which latent states share the same balance, and when can additional information change the least-cost action?
@@ -31,7 +31,11 @@ Operation-specific observations are motivated by depth-image assembly monitoring
 \textbf{RQ3:} For a fixed nominal probability model, is excess loss associated with the acquisition decision, the terminal alarm decision, or both? RQ3 is addressed through post-hoc diagnosis of the previously specified grid.
 
 \section{Model and acquisition rule}
-Let $S$, $M$, and $D$ indicate the presence of a spare, an omitted operation, and a lost part. Each is binary. The observed balance is $L=S+M-D$. The balance is a signed discrepancy indicator in an abstract accounting model, rather than a physical count of unused fasteners. A negative balance denotes a recorded shortage. In particular, $(S,M,D)=(0,0,1)$ represents a loss contribution despite completion of the target operation; it is not feasible in a closed single-fastener station without replenishment. The independent binary model does not impose closed material-flow constraints. Applying it to such a station requires a different admissible state space. The desired diagnosis is $M$, not $D$. The state $(0,0,0)$ and the state $(0,1,1)$ both produce $L=0$, with different omission outcomes. Likewise, $(1,0,0)$ and $(0,1,0)$ both produce $L=1$. If count readings depend on the latent state only through $L$, repeated conditionally independent readings still cannot distinguish states with the same balance. This is a property of the observation map, separate from the frequency of collisions.
+Consider a hypothetical workstation with $N\ge1$ required identical fasteners, of which one belongs to the target operation. All other planned operations are completed. Let $S$, $M$ and $D$ be binary indicators of an intentional spare, omission of the target operation and loss of an uninstalled fastener, respectively. Let $A$ be the number of additional fasteners withdrawn from a replacement supply and $R$ the number of unused fasteners remaining inside the accounting boundary. Assume that replacement withdrawals are recorded, lost parts are unavailable for use, and no other material flows occur. Conservation of components gives
+\[
+ R=N+S+A-D-(N-M),\qquad L=R-A=S+M-D.
+\]
+Thus $L$ is a signed discrepancy computed from a residual count and a withdrawal record, rather than a physical count alone. For example, the replacement rule $A=\max(0,D-S-M)$ makes $R\ge0$ for all eight binary states. When $(S,M,D)=(0,0,1)$, one fastener is lost, a replacement is withdrawn and the planned operation is completed: $A=1$, $R=0$ and $L=-1$. The replacement rule is a constructive feasibility example, not a measured industrial procedure. It adds no random variable to the experiment and leaves the observation map unchanged. The policy receives only $L$, not $R$ and $A$ separately; access to separate records in a workstation with other replacement rules may improve diagnosis and would require a different observation model. A closed station without replacements excludes the shortage state and requires a different joint distribution. The desired diagnosis is $M$, not $D$. The state $(0,0,0)$ and the state $(0,1,1)$ both produce $L=0$, with different omission outcomes. Likewise, $(1,0,0)$ and $(0,1,0)$ both produce $L=1$. If repeated balance readings depend on the latent state only through $L$, repeated conditionally independent readings still cannot distinguish states with the same balance. This is a property of the observation map, separate from the frequency of collisions.
 
 Figure~\ref{fig:ambiguity} illustrates the two ambiguous balance classes with four physically interpretable examples.
 \begin{figure}[htbp]
@@ -67,7 +71,15 @@ Write $p_l=P(M=1\mid L=l)$ and define the cost of a missed omission as $C_M$ and
 \[
 p_l=\frac{\sum_{s,d:\,s+1-d=l}P(S=s,M=1,D=d)}{P(L=l)}.
 \]
-The minimum conditional loss of using the count alone is
+Under independent Bernoulli contributions, write $s=P(S=1)$, $m=P(M=1)$ and $d=P(D=1)$. For the two potentially ambiguous balance classes,
+\[
+p_0=\frac{(1-s)md}{(1-s)(1-m)(1-d)+(1-s)md+s(1-m)d},
+\]
+\[
+p_1=\frac{(1-s)m(1-d)+smd}{(1-s)m(1-d)+s(1-m)(1-d)+smd}.
+\]
+These expressions follow by summing the corresponding rows of Table~\ref{tab:states}; each is defined only for a positive denominator.
+The minimum conditional loss of using the balance alone is
 \[
   r(p_l)=\min\left\{C_Mp_l,\ C_F(1-p_l)\right\}.
 \]
@@ -80,7 +92,7 @@ These expressions apply only to readings of positive probability; zero-mass bran
   v(l)=r(p_l)-
   \sum_{y\in\{0,1\}}P(Y=y\mid L=l)\,r\big(P(M=1\mid L=l,Y=y)\big).
 \]
-The selective policy buys when $c<v(l)$ and otherwise uses the count alone. After the purchase it chooses the lower-loss alarm decision at the updated probability. For $a=1$, the posterior loss after reading is zero and $v(l)=r(p_l)$. For $a=0.5$, the signal is uninformative and $v(l)=0$. Figure~\ref{fig:policy} separates acquisition from terminal diagnosis. Figure~\ref{fig:price} compares the value of perfect and imperfect signals under symmetric and asymmetric costs.
+The selective policy buys when $c<v(l)$ and otherwise uses the balance alone. After the purchase it chooses the lower-loss alarm decision at the updated probability. For $a=1$, the posterior loss after reading is zero and $v(l)=r(p_l)$. For $a=0.5$, the signal is uninformative and $v(l)=0$. Figure~\ref{fig:policy} separates acquisition from terminal diagnosis. Figure~\ref{fig:price} compares the value of perfect and imperfect signals under symmetric and asymmetric costs.
 \begin{figure}[htbp]
 \centering
 \input{figures/policy.tex}
@@ -90,7 +102,7 @@ The selective policy buys when $c<v(l)$ and otherwise uses the count alone. Afte
 
 
 \subsection{Observation boundary and break-even interval}
-The simple binary model isolates two different routes to ambiguity: a spare can resemble a missed operation, and a lost part can conceal one. For example, among states with positive mass, if both spares and losses are absent then $L=M$ and the count identifies the omission exactly. Thus collisions are a structural possibility rather than a necessary feature of every process. No operation check based only on repeats of the same count resolves a collision, although repetition can reduce reading noise conditional on a given count.
+The simple binary model isolates two different routes to ambiguity: a spare can resemble a missed operation, and a lost part can conceal one. For example, among states with positive mass, if both spares and losses are absent then $L=M$ and the balance identifies the omission exactly. Thus collisions are a structural possibility rather than a necessary feature of every process. No operation check based only on repeats of the same balance observation resolves a collision, although repetition can reduce reading noise conditional on a given balance.
 
 For positive error costs, the best alarm decision from the balance raises an alarm precisely when $p_l>C_F/(C_M+C_F)$; equality favors no alarm. For the three cost ratios studied ($C_F=1$), the thresholds are $1/2$, $1/6$ and $1/21$. The same threshold applies to the posterior after the additional observation. The acquisition rule favors no purchase at equality. A perfect additional observation is acquired when both $C_Mp_l>c$ and $C_F(1-p_l)>c$:
 \[
@@ -127,7 +139,7 @@ $c$ & $0,\ 0.02,\ 0.1,\ 0.3$\\
 \end{tabular}
 \end{table}
 
-The generating distribution determines the probabilities of the actual latent states. The nominal distribution determines the decisions. Under calibration these distributions coincide; under the fixed-prior stress test all posterior policies use $(0.2,0.1,0.05)$ for $(S,M,D)$, while the generating probabilities vary across the grid. Costs and signal accuracy are correctly specified in both regimes. Conclusions are conditional on this single nominal distribution and the evaluated parameter levels.
+The generating distribution determines the probabilities of the actual latent states. The nominal distribution determines the decisions. Under calibration these distributions coincide; under the fixed-prior stress test all posterior policies use $(0.2,0.1,0.05)$ for $(S,M,D)$, while the generating probabilities vary across the grid. Costs and signal accuracy are correctly specified in both regimes. The nominal probabilities are interior levels of the frozen grid, with full support over the eight latent states. They provide a single transparent reference policy, not an estimate of typical factory conditions or an optimized robust prior. Conclusions are conditional on this nominal distribution and the evaluated parameter levels; alternative nominal priors may change both the frequency and magnitude of cost reversals.
 
 \subsection{Policies and evaluation}
 All policies are evaluated on the same latent states and potential signal realizations. A policy observes the signal only when it pays the acquisition cost.
@@ -148,11 +160,11 @@ No alarm & Never read or alarm.\\
 \end{tabular}
 \end{table}
 
-Let $J$ indicate acquisition and $A$ an alarm. The primary endpoint is the expected normalized cost per assembly,
+Let $J$ indicate acquisition and $B$ an alarm. The primary endpoint is the expected normalized cost per assembly,
 \[
-E[cJ+C_M M(1-A)+C_F(1-M)A].
+E[cJ+C_M M(1-B)+C_F(1-M)B].
 \]
-The secondary endpoints are $P(J=1)$, $P(A=0\mid M=1)$ and $P(A=1\mid M=0)$, all evaluated under the generating distribution. Exact rational arithmetic sums the same 16 states per scenario. The grid was specified before evaluation. Ties favor no alarm and no purchase. Exhaustive enumeration of small decision trees and the perfect and uninformative signal limits verify implementation. The accompanying reproducibility files include the frozen configuration, Python source (standard library, Python 3.10 or later), compressed metrics CSV, manifest and post-hoc diagnostics. The manifest identifies the grid and code by SHA-256 and the uncompressed CSV by its digest. Scenario counts and equally weighted configuration means describe the finite design rather than a population of factories.
+The secondary endpoints are $P(J=1)$, $P(B=0\mid M=1)$ and $P(B=1\mid M=0)$, all evaluated under the generating distribution. Exact rational arithmetic sums the same 16 states per scenario. The grid was specified before evaluation. Ties favor no alarm and no purchase. Exhaustive enumeration of small decision trees and the perfect and uninformative signal limits verify implementation. The accompanying reproducibility files include the frozen configuration, Python source (standard library, Python 3.10 or later), compressed metrics CSV, manifest and post-hoc diagnostics. The manifest identifies the grid and code by SHA-256 and the uncompressed CSV by its digest. Scenario counts and equally weighted configuration means describe the finite design rather than a population of factories.
 
 \subsection{Post-hoc diagnosis of prior mismatch}
 Let $R_l(j)$ be the true conditional loss of acquisition choice $j\in\{0,1\}$ when that choice is followed by the true-risk-minimizing alarm. For $j=1$ the loss includes the acquisition charge. Let $\widehat R_l(j)$ evaluate the fixed-prior alarm action under the same true world, and let $\hat j_l$ denote the fixed-prior acquisition decision. Their difference from calibrated selective inspection decomposes as
@@ -246,7 +258,7 @@ Fixed prior & Balance only & 0.260 & 0.0 & 32.4 & 13.7 \\
 \end{table}
 
 \subsection{Two worked assembly scenarios}
-In the worst case relative to balance-only, the true model has neither spares nor losses. Thus the count directly identifies omissions, which occur in 30\% of assemblies. The fixed-prior policy instead buys the imperfect signal when $L=1$ and can treat a negative reading as grounds to suppress the alarm. On that subset its conditional loss is $0.1+0.2\times5=1.1$ units. The overall increase is $0.30\times1.1=0.33$ units per assembly: 0.03 for an unnecessary reading and 0.30 for subsequent missed omissions. This example separates a charge for the check from the effect of acting on the readout.
+In the worst case relative to balance-only, the true model has neither spares nor losses. Thus the balance directly identifies omissions, which occur in 30\% of assemblies. The fixed-prior policy instead buys the imperfect signal when $L=1$ and can treat a negative reading as grounds to suppress the alarm. On that subset its conditional loss is $0.1+0.2\times5=1.1$ units. The overall increase is $0.30\times1.1=0.33$ units per assembly: 0.03 for an unnecessary reading and 0.30 for subsequent missed omissions. This example separates a charge for the check from the effect of acting on the readout.
 
 In the worst case relative to always reading, the true process has no spares and independent omission and loss probabilities of 0.3. A zero balance occurs on 58\% of assemblies; 9\% of all assemblies have a zero balance that conceals an omission. The fixed prior does not buy the perfect signal at zero balance and accepts those assemblies. It reads only at $L=1$, which occurs in 21\% of cases. The expected cost is $0.09\times20+0.21\times0.3=1.863$ units per assembly. Always reading costs 0.300 units; selecting with calibrated probabilities costs 0.174 units by reading only at zero balance. Even though the added sensor is infallible in this world, its accuracy provides no protection on cases the fixed policy chooses not to inspect. The excess over the always-read comparator is $1.563$, whereas the excess over calibrated selective inspection is $1.689$. In the latter contrast, acquisition regret is $0.379$ and terminal regret is $1.310$. The latter arises because an optimal no-read alarm at zero balance would cost $0.49$ per assembly, whereas the fixed-prior acceptance costs $1.80$ there. Thus the frequency of a higher-cost configuration and the magnitude of its excess cost convey different information. Figure~\ref{fig:perfectfailure} compares the total costs for this scenario.
 \begin{figure}[htbp]
@@ -257,7 +269,7 @@ In the worst case relative to always reading, the true process has no spares and
 \end{figure}
 
 \section{Discussion}
-RQ1 establishes an observation boundary: a discrepancy can motivate inspection, but equality between observed and planned balances does not certify completion. A lost part can cancel the count effect of a missed operation, while a spare can mimic one. The gate for a second observation therefore depends on the posterior cost after the count, not on the sign of the discrepancy alone. For RQ2, the comparison to optimized fixed policies shows that both inspection price and prior accuracy matter. RQ3 separates the design of the acquisition gate from the design of the terminal alarm. A large penalty under the fixed-prior policy is compatible with a perfect secondary signal, because an inaccurate prior can prevent the signal from being acquired.
+RQ1 establishes an observation boundary: a discrepancy can motivate inspection, but equality between observed and planned balances does not certify completion. A lost part can cancel the count effect of a missed operation, while a spare can mimic one. The gate for a second observation therefore depends on the posterior cost after the balance observation, not on the sign of the discrepancy alone. For RQ2, the comparison to optimized fixed policies shows that both inspection price and prior accuracy matter. RQ3 separates the design of the acquisition gate from the design of the terminal alarm. A large penalty under the fixed-prior policy is compatible with a perfect secondary signal, because an inaccurate prior can prevent the signal from being acquired.
 
 The abstract balance model assumes independent binary contributions and correctly specified signal accuracy. Actual assembly processes can have several parts per operation, dependent causes, inspection delays and errors that are not represented by count or omission. The analysis does not estimate any of these parameters, certify equipment, nor establish realized savings. An application would require evidence about the local prevalence of compensated omissions, the cost of checking and the signal's conditional error rates. The complete grid and both calibrated and misspecified costs are retained to support reassessment under different assumptions.
 
@@ -265,10 +277,10 @@ The abstract balance model assumes independent binary contributions and correctl
 \subsection{Use in an assembly audit}
 An operational evaluation would start by defining what the count measures at the assembly boundary and recording deliberate spares separately where possible. A sample with direct confirmation of the operation could then establish how often ambiguous counts hide omissions and how frequently each candidate observation gives a wrong verdict. Separating this reference audit from the routine count avoids treating agreement with the count as independent evidence. The decision to sample, inspect or escalate should also include the local price of interruption and consequences of missed omissions. These parameters require local empirical estimation.
 
-A balance-only rule makes sense where an existing process prevents the ambiguous states, or where the added observation is too costly relative to the available evidence. The examples identify two reasons to evaluate a different rule: paying for a signal that cannot improve an already identifying count, and failing to read the signal where cancellations leave the count apparently normal. An expensive error does not automatically make either rule economical; its effect depends on the state probabilities and on whether information changes the action.
+A balance-only rule makes sense where an existing process prevents the ambiguous states, or where the added observation is too costly relative to the available evidence. The examples identify two reasons to evaluate a different rule: paying for a signal that cannot improve an already identifying balance, and failing to read the signal where cancellations leave the balance apparently normal. An expensive error does not automatically make either rule economical; its effect depends on the state probabilities and on whether information changes the action.
 
 \subsection{Limits of transfer}
-The design varies symmetric signal accuracy independently of the component process. Actual measurements may have asymmetric errors and may fail preferentially where the count is also misleading. Dependence among a spare, a missed operation and a lost component changes the posterior probability within each balance class, especially the probability of compensated omissions. In a process where losses and omissions co-occur more often, a zero balance can conceal more omissions than an independent model predicts. Asymmetric error rates require separate likelihoods for each omission state; using a single accuracy parameter may distort both the acquisition threshold and the final alarm. Uncertainty in the relative costs of missed omissions, false alarms and interruption changes the threshold and the acquisition interval. The decision-theoretic rule generalizes to a specified joint distribution, likelihood and loss function, while the numerical grid results apply only to the assumptions evaluated here. Recording counts at several time points could also remove or create different ambiguities. The grid comparisons concern mean normalized cost. Mandatory safety inspections and regulatory acceptance criteria impose separate constraints on feasible policies; time-to-detection, reliability certification and tail risk are outside the evaluated objective. The scenario percentages and post-hoc groupings are sensitivity descriptions; they are not uncertainty intervals and cannot justify selecting a factory threshold without independent calibration.
+The design varies symmetric signal accuracy independently of the component process. Actual measurements may have asymmetric errors and may fail preferentially where the balance is also misleading. Dependence among a spare, a missed operation and a lost component changes the posterior probability within each balance class, especially the probability of compensated omissions. In a process where losses and omissions co-occur more often, a zero balance can conceal more omissions than an independent model predicts. Asymmetric error rates require separate likelihoods for each omission state; using a single accuracy parameter may distort both the acquisition threshold and the final alarm. Uncertainty in the relative costs of missed omissions, false alarms and interruption changes the threshold and the acquisition interval. The decision-theoretic rule generalizes to a specified joint distribution, likelihood and loss function, while the numerical grid results apply only to the assumptions evaluated here. Recording counts at several time points could also remove or create different ambiguities. The grid comparisons concern mean normalized cost. Mandatory safety inspections and regulatory acceptance criteria impose separate constraints on feasible policies; time-to-detection, reliability certification and tail risk are outside the evaluated objective. The scenario percentages and post-hoc groupings are sensitivity descriptions; they are not uncertainty intervals and cannot justify selecting a factory threshold without independent calibration.
 
 \section{Conclusion}
 The component-balance model illustrates how compensated omissions create ambiguity and how standard value-of-information analysis translates that ambiguity into a conditional acquisition decision. In the fixed-prior stress grid, selective inspection increased cost relative to balance-only inspection in 116 configurations and relative to always reading in 30. The calibrated-reference decomposition distinguishes acquisition and terminal regret, including cases in which a perfect signal is skipped and cases in which an imperfect signal changes the alarm adversely. The practical implication is that local validation of process frequencies, observation errors and costs matters for both inspection scheduling and alarm design. The results characterize a synthetic decision problem; their quantitative transfer to a workstation requires local evidence.
@@ -281,7 +293,6 @@ Caputo, A. C., Pelagagge, P. M., \& Salini, P. (2017).
 Modelling human errors and quality issues in kitting processes for assembly lines feeding.
 \textit{Computers \& Industrial Engineering, 111}, 492--506.
 \href{https://doi.org/10.1016/j.cie.2017.04.004}{https://doi.org/10.1016/j.cie.2017.04.004}
-
 
 \bibitem[Chen et al.(2020)]{chen2020}
 Chen, C., Zhang, C., Wang, T., Li, D., Guo, Y., Zhao, Z., \& Hong, J. (2020).
@@ -306,11 +317,30 @@ Howard, R. A. (1966). Information value theory.
 \textit{IEEE Transactions on Systems Science and Cybernetics, 2}(1), 22--26.
 \href{https://doi.org/10.1109/TSSC.1966.300074}{https://doi.org/10.1109/TSSC.1966.300074}
 
+\bibitem[Moliner-Heredia et al.(2021)]{moliner2021}
+Moliner-Heredia, R., Bruscas-Bellido, G. M., Abell\'an-Nebot, J. V., \& Pe\~narrocha-Al\'os, I. (2021).
+A sequential inspection procedure for fault detection in multistage manufacturing processes.
+\textit{Sensors, 21}(22), 7524.
+\href{https://doi.org/10.3390/s21227524}{https://doi.org/10.3390/s21227524}
+
 \bibitem[Silva and Paladini(2025)]{silva2025}
 Silva, C. A. de S., \& Paladini, E. P. (2025).
 Smart machine vision system to improve decision-making on the assembly line.
 \textit{Machines, 13}(2), 98.
 \href{https://doi.org/10.3390/machines13020098}{https://doi.org/10.3390/machines13020098}
+
+\bibitem[Verduzco et al.(2001)]{verduzco2001}
+Verduzco, A., Villalobos, J. R., \& Vega, B. (2001).
+Information-based inspection allocation for real-time inspection systems.
+\textit{Journal of Manufacturing Systems, 20}(1), 13--22.
+\href{https://doi.org/10.1016/S0278-6125(01)80016-9}{https://doi.org/10.1016/S0278-6125(01)80016-9}
+
+\bibitem[Verna et al.(2021)]{verna2021}
+Verna, E., Genta, G., Galetto, M., \& Franceschini, F. (2021).
+Inspection planning by defect prediction models and inspection strategy maps.
+\textit{Production Engineering, 15}, 897--915.
+\href{https://doi.org/10.1007/s11740-021-01067-x}{https://doi.org/10.1007/s11740-021-01067-x}
+
 \bibitem[Watson and Holmes(2016)]{watson2016}
 Watson, J., \& Holmes, C. (2016).
 Approximate models and robust decisions.
