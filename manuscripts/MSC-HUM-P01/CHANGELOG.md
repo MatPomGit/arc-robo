@@ -2,7 +2,7 @@
 
 ## Manuskrypt 1.3.0 (2026-12-08, roboczy)
 
-- Doprecyzowano abstrakcyjny bilans i granice interpretacji fizycznej; dodano przestrzeń stanów, aktualizację bayesowską, macierz strat, jawne progi, tabele projektu i polityk oraz definicje metryk. Przebudowano abstrakt, wprowadzenie i dyskusję wokół RQ1–RQ3. Zamrożony protokół i wyniki bez zmian. Ryciny, reprodukcja i odbiór końcowy oczekują.
+- Doprecyzowano abstrakcyjny bilans i granice interpretacji fizycznej; dodano przestrzeń stanów, aktualizację bayesowską, macierz strat, jawne progi, tabele projektu i polityk oraz definicje metryk. Przebudowano abstrakt, wprowadzenie i dyskusję wokół RQ1–RQ3. Zamrożony protokół i wyniki bez zmian. Dodano cztery wektorowe źródła rycin i generator Python, zachowano mapę diagnostyczną oraz rozłączono kategorie regret. Walidacja generatorów, reprodukcja i odbiór końcowy oczekują.
 
 ## Manuskrypt 1.2.2 (2026-12-08)
 
