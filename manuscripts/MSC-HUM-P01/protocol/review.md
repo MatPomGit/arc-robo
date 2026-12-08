@@ -18,3 +18,7 @@ Do niezależnego odbioru: odtworzyć wyniki z zapisanej rewizji, sprawdzić zał
 Rewizja odniesienia: `0252858f17bf8b070bed1bb00a8e3d7bf3fc16f1`. Wersja źródła po zmianach: 1.2.0. Zakres zmian: B01 częściowo (zawężenie roszczenia, pełny tekst nadal PARTIAL), M01–M05 (wkład, siatka, literatura, komparator dekompozycji, miary dodatkowe), M06 (instrukcja i zawartość pakietu, jego udostępnienie po odbiorze i anonimizacji), poprawki abstraktu, granic wykresu i bezpiecznego --out. Największe nadwyżki pozostają w przykładach liczbowych. Protokół, siatka i wyniki pierwotne zachowane.
 
 Weryfikacja wykonawcza: odtworzony lokalnie CSV ma SHA-256 `083bc0e1951679b811d6dfade46b9272cab8b643c98e3b773bffd7b00e9bcf3c`, zgodny z manifestem; 1944 wiersze. Podsumowanie miar dodatkowych wyliczono z tego CSV. Aktualny PDF v1.2.0 oraz niezależny odbiór zmian: NOT_RUN. Pełny tekst Caputo: PARTIAL. Status zgłoszenia: HOLD do ponownego odbioru naukowego i formatu TiAM.
+
+## Weryfikacja E4.0
+
+Niezależna enumeracja stanów i minimalizacja ryzyka dla całej siatki potwierdziły wszystkie 40 zaokrąglonych wartości tabeli miar dodatkowych oraz główne kontrasty (367/605/0, 729/243/0, 360/496/116, 690/252/30). Dodano automatyczne porównanie tabeli z odtwarzanym CSV oraz porównanie całych plików manifestu, diagnostyki i CSV w CI. Eksport PDF z istniejącego kompilatora CI nie publikuje artykułu. Akceptacja wizualna, pełny tekst Caputo i odbiór naukowy pozostają odrębnymi bramkami.

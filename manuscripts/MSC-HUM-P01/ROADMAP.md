@@ -13,7 +13,7 @@ Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja planu 1.2.0, 2026-12-
 | T05 | Kontrola analityczna i zamrożenie siatki | Siatka zapisana przed główną enumeracją; suma dokładna zastępuje planowane Monte Carlo. | protocol/frozen.json | T04 | PASS | [Konfiguracja](protocol/frozen.json) |
 | T06 | Wykonanie sparowanej oceny | Wykonano 1944 wiersze parametryczne w dwóch trybach priory. | results/manifest.json, results/metrics.csv.gz | T05 | PASS | [Manifest](results/manifest.json) |
 | T07 | Opłacalność i odporność | Granica ceny, mapa pogorszeń i ścisły rozkład nadwyżki kosztu na decyzje o odczycie i o alarmie. Zamrożona siatka bez zmian. | main.tex, results/manifest.json | T06 | PASS | [Wyniki i przypadki](results/diagnostics-v1.1.0.json) |
-| T08 | Manuskrypt z wynikami i kontrola PDF | Źródło v1.2.0, dwie ryciny, trzy tabele i przykłady montażowe; kompilacja i kontrola nowego PDF wymagane. Format TiAM po odbiorze naukowym. | main.tex, PDF | T07 | NOT_RUN | [Archiwalny PDF v1.1.0](MSC-HUM-P01_v1.1.0.pdf), [instrukcje TiAM](journal-targets.md) |
+| T08 | Manuskrypt z wynikami i kontrola PDF | Źródło v1.2.0, dwie ryciny, trzy tabele i przykłady montażowe; kompilacja z eksportem artefaktu CI i kontrola wizualna nowego PDF wymagane. Format TiAM po odbiorze naukowym. | main.tex, PDF | T07 | NOT_RUN | [Archiwalny PDF v1.1.0](MSC-HUM-P01_v1.1.0.pdf), [instrukcje TiAM](journal-targets.md) |
 | T09 | Niezależny odbiór naukowy | Odtworzenie na przypiętej rewizji, sprawdzenie pełnego tekstu Caputo i decyzja o gotowości. | protocol/review.md | T08 | HOLD | [Pakiet odbioru](protocol/review.md) |
 
 ## Bramki i zasady wykonania

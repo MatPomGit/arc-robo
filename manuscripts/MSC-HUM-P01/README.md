@@ -4,7 +4,7 @@
 
 Właściciel naukowy (scientific_owner): Mateusz Pomianek (MatPomGit). Repozytorium kanoniczne: MatPomGit/arc-robo.
 
-**Stan:** źródło manuskryptu v1.2.0 po poprawkach recenzenckich; badanie obliczeniowe wykonane; aktualny PDF i ponowny odbiór naukowy oczekują. Pytanie: kiedy warto dokupić niezależny odczyt, jeśli ten sam bilans części ma różne przyczyny?
+**Stan:** źródło manuskryptu v1.2.0 po poprawkach recenzenckich; badanie obliczeniowe wykonane; aktualny PDF jest generowany jako artefakt CI; kontrola wizualna i ponowny odbiór naukowy oczekują. Pytanie: kiedy warto dokupić niezależny odczyt, jeśli ten sam bilans części ma różne przyczyny?
 
 [Manuskrypt LaTeX](main.tex) · [Archiwalny PDF v1.1.0](MSC-HUM-P01_v1.1.0.pdf) · [Roadmapa](ROADMAP.md) · [Protokół](protocol/protocol.md) · [Diagnoza niedopasowania](results/diagnostics-v1.1.0.json) · [Manifest](results/manifest.json) · [TiAM](journal-targets.md).
 
