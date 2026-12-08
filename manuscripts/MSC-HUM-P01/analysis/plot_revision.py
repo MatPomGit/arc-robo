@@ -27,7 +27,8 @@ def panel(cm):
         out += rf"\put(8,{10+35*t:g}){{\makebox(0,0)[r]{{\scriptsize {t:g}}}}}" + "\n"
     out += r"\color{black!50}\multiput(10,13.5)(3,0){19}{\line(1,0){1}}\color{black}" + "\n"
     for a in (1, .8):
-        pts = sorted((0, 1, 1/(cm+1), (1-a)/(cm*a+1-a), a/(cm*(1-a)+a)))
+        # Perfect accuracy collapses two breakpoints onto the endpoints.
+        pts = sorted({0, 1, 1/(cm+1), (1-a)/(cm*a+1-a), a/(cm*(1-a)+a)})
         if a == .8:
             out += r"\color{black!55}" + "\n"
         for x,z in zip(pts, pts[1:]):
