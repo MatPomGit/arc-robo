@@ -1,5 +1,9 @@
 # Changelog
 
+## Manuskrypt 1.3.0 (2026-12-08, roboczy)
+
+- Doprecyzowano abstrakcyjny bilans i granice interpretacji fizycznej; dodano przestrzeń stanów, aktualizację bayesowską, macierz strat, jawne progi, tabele projektu i polityk oraz definicje metryk. Przebudowano abstrakt, wprowadzenie i dyskusję wokół RQ1–RQ3. Zamrożony protokół i wyniki bez zmian. Ryciny, reprodukcja i odbiór końcowy oczekują.
+
 ## Manuskrypt 1.2.2 (2026-12-08)
 
 - Przebudowano obie ryciny: analityczny wykres z trzema obszarami decyzyjnymi i mapę 24 liczebności w jednolitej skali szarości. Obie są wektorowe, z etykietami i typografią LaTeX. Zachowano model, dane, protokół i wyniki.
