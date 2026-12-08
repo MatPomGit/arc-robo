@@ -44,6 +44,8 @@ jobs:
           gzip -dc "$root/results/metrics.csv.gz" | cmp - "$out/metrics.csv"
           python3 -B "$root/analysis/summarize.py" "$out/metrics.csv" --check-tex "$root/main.tex"
           python3 -B "$root/analysis/plot_diagnostics.py" --check
+          python3 -B "$root/analysis/plot_revision.py" --check
+          python3 -B "$root/analysis/harm_magnitude.py" --check
           python3 -B -m unittest discover -s "$root/tests" -v
       - name: Audit v2 migration inventory without modifying registries
         run: python3 -B scripts/migration_preflight.py
