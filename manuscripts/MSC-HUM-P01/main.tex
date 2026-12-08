@@ -33,6 +33,13 @@ Operation-specific observations are motivated by depth-image assembly monitoring
 \section{Model and acquisition rule}
 Let $S$, $M$, and $D$ indicate the presence of a spare, an omitted operation, and a lost part. Each is binary. The observed balance is $L=S+M-D$. The balance is a signed discrepancy indicator in an abstract accounting model, rather than a physical count of unused fasteners. A negative balance denotes a recorded shortage. In particular, $(S,M,D)=(0,0,1)$ represents a loss contribution despite completion of the target operation; it is not feasible in a closed single-fastener station without replenishment. The independent binary model does not impose closed material-flow constraints. Applying it to such a station requires a different admissible state space. The desired diagnosis is $M$, not $D$. The state $(0,0,0)$ and the state $(0,1,1)$ both produce $L=0$, with different omission outcomes. Likewise, $(1,0,0)$ and $(0,1,0)$ both produce $L=1$. If count readings depend on the latent state only through $L$, repeated conditionally independent readings still cannot distinguish states with the same balance. This is a property of the observation map, separate from the frequency of collisions.
 
+Figure~\ref{fig:ambiguity} illustrates the two ambiguous balance classes with four physically interpretable examples.
+\begin{figure}[htbp]
+\centering
+\input{figures/ambiguity.tex}
+\caption{Two mechanisms of observation ambiguity. A spare and an omitted operation can both yield $L=1$; a completed operation and an omission compensated by component loss can both yield $L=0$. Four selected states are shown.}
+\label{fig:ambiguity}
+\end{figure}
 The eight latent states are shown in Table~\ref{tab:states}. For positive-mass balance classes, $L=-1$ identifies $M=0$ and $L=2$ identifies $M=1$, whereas the intermediate classes can be ambiguous.
 \begin{table}[htbp]
 \centering
@@ -73,7 +80,13 @@ These expressions apply only to readings of positive probability; zero-mass bran
   v(l)=r(p_l)-
   \sum_{y\in\{0,1\}}P(Y=y\mid L=l)\,r\big(P(M=1\mid L=l,Y=y)\big).
 \]
-The selective policy buys when $c<v(l)$ and otherwise uses the count alone. After the purchase it chooses the lower-loss alarm decision at the updated probability. For $a=1$, the posterior loss after reading is zero and $v(l)=r(p_l)$. For $a=0.5$, the signal is uninformative and $v(l)=0$. Figure~\ref{fig:price} shows the perfect-signal case under equal error costs. Under the assumed model the selective policy takes the less expensive of the two optimized conditional actions for every $l$. Thus it cannot exceed the expected cost of either optimized fixed acquisition choice when evaluated using that same model. We examine whether this protection survives changes in the true state distribution within a specified stress grid.
+The selective policy buys when $c<v(l)$ and otherwise uses the count alone. After the purchase it chooses the lower-loss alarm decision at the updated probability. For $a=1$, the posterior loss after reading is zero and $v(l)=r(p_l)$. For $a=0.5$, the signal is uninformative and $v(l)=0$. Figure~\ref{fig:policy} separates acquisition from terminal diagnosis. Figure~\ref{fig:price} compares the value of perfect and imperfect signals under symmetric and asymmetric costs.
+\begin{figure}[htbp]
+\centering
+\input{figures/policy.tex}
+\caption{Sequential inspection under a specified probability model. The first decision concerns acquisition; the second minimizes diagnostic loss using the evidence available at that point. Ties favor no acquisition and no alarm.}
+\label{fig:policy}
+\end{figure} Under the assumed model the selective policy takes the less expensive of the two optimized conditional actions for every $l$. Thus it cannot exceed the expected cost of either optimized fixed acquisition choice when evaluated using that same model. We examine whether this protection survives changes in the true state distribution within a specified stress grid.
 
 
 \subsection{Observation boundary and break-even interval}
@@ -86,51 +99,8 @@ For positive error costs, the best alarm decision from the balance raises an ala
 The interval is empty when $c\ge C_MC_F/(C_M+C_F)$. This characterization identifies both boundaries: low-risk assemblies may be accepted and high-risk assemblies flagged directly, without paying for information. The upper boundary is important because a failure probability close to one may justify an alarm before any second reading. An imperfect signal has a ceiling no greater than that of a perfect signal for the same posterior, since its optimal terminal decision still incurs nonnegative expected loss.
 \begin{figure}[htbp]
 \centering
-\setlength{\unitlength}{0.95mm}
-\begin{picture}(142,70)(-15,-22)
-  \put(0,44){\makebox(0,0)[l]{\small Maximum justified price $v(l)$ (cost units)}}
-  % Light grid and numerical ticks.
-  \color{black!18}
-  \multiput(0,8)(0,8){5}{\line(1,0){100}}
-  \color{black}
-  \put(0,0){\vector(1,0){105}}
-  \put(0,0){\vector(0,1){42}}
-  \multiput(0,8)(0,8){5}{\line(-1,0){2}}
-  \put(-3,0){\makebox(0,0)[r]{\small 0}}
-  \put(-3,8){\makebox(0,0)[r]{\small 0.1}}
-  \put(-3,16){\makebox(0,0)[r]{\small 0.2}}
-  \put(-3,24){\makebox(0,0)[r]{\small 0.3}}
-  \put(-3,32){\makebox(0,0)[r]{\small 0.4}}
-  \put(-3,40){\makebox(0,0)[r]{\small 0.5}}
-  % Piecewise-linear ceiling: p in [0,1], v in [0,0.5].
-  \linethickness{1.15pt}
-  \qbezier(0,0)(25,20)(50,40)
-  \qbezier(50,40)(75,20)(100,0)
-  \put(54,37){\makebox(0,0)[l]{\small $v(l)=\min(p_l,1-p_l)$}}
-  \linethickness{0.6pt}
-  \multiput(0,8)(4,0){25}{\line(1,0){2.4}}
-  \put(104,8){\makebox(0,0)[l]{\small $c=0.1$}}
-  \multiput(10,0)(0,2){4}{\line(0,1){1}}
-  \multiput(90,0)(0,2){4}{\line(0,1){1}}
-  % Open markers: ties do not trigger acquisition.
-  \put(10,8){\circle*{2.8}}\put(10,8){\color{white}\circle*{1.8}}
-  \put(90,8){\circle*{2.8}}\put(90,8){\color{white}\circle*{1.8}}
-  \multiput(0,0)(10,0){11}{\line(0,-1){1.4}}
-  \put(0,-4){\makebox(0,0){\small 0}}
-  \put(10,-4){\makebox(0,0){\small 0.1}}
-  \put(50,-4){\makebox(0,0){\small 0.5}}
-  \put(90,-4){\makebox(0,0){\small 0.9}}
-  \put(100,-4){\makebox(0,0){\small 1}}
-  % Decision strip below the abscissa.
-  \put(0,-10){\color{black!12}\rule{9.5mm}{2.8mm}}
-  \put(10,-10){\color{black!65}\rule{76mm}{2.8mm}}
-  \put(90,-10){\color{black!12}\rule{9.5mm}{2.8mm}}
-  \put(5,-13){\makebox(0,0){\scriptsize Accept}}
-  \put(50,-13){\makebox(0,0){\small\bfseries Acquire signal}}
-  \put(95,-13){\makebox(0,0){\scriptsize Alarm}}
-  \put(50,-20){\makebox(0,0){\small Omission probability after count, $p_l$}}
-\end{picture}
-\caption{Maximum justified price of a perfect operation signal for equal unit error costs ($C_M=C_F=1$). The dashed line marks $c=0.1$. The decision strip shows acceptance, acquisition and alarm regions at this price. Open markers indicate the two break-even points: acquisition is justified only for $0.1<p_l<0.9$.}
+\input{figures/value.tex}
+\caption{Expected reduction in diagnostic loss for signal accuracies $a=1$ and $a=0.8$, with (A) equal unit error costs and (B) $C_M=5$, $C_F=1$. The dotted line marks acquisition cost $c=0.1$; purchase is justified strictly above that line.}
 \label{fig:price}
 \end{figure}
 
@@ -230,15 +200,15 @@ Figure~\ref{fig:diagnostic} shows that the comparison depends on both the price 
 
 \begin{table}[htbp]
 \centering
-\caption{Positive regret components relative to calibrated selective inspection, counted among all configurations and among the two subsets where fixed-prior selective inspection costs more. The first two regret columns overlap; the third is their intersection.}
+\caption{Positive regret components relative to calibrated selective inspection, counted among all configurations and among the two subsets where fixed-prior selective inspection costs more. The four categories are mutually exclusive.}
 \small
-\begin{tabular}{lrrrr}
+\begin{tabular}{lrrrrr}
 \toprule
-Fixed-prior configurations & Total & Acquisition & Terminal & Both \\
+Fixed-prior configurations & Total & Acquisition only & Terminal only & Both & Neither \\
 \midrule
-All & 972 & 274 & 255 & 89 \\
-Worse than balance only & 116 & 97 & 64 & 45 \\
-Worse than always read & 30 & 27 & 6 & 3 \\
+All & 972 & 185 & 166 & 89 & 532 \\
+Worse than balance only & 116 & 52 & 19 & 45 & 0 \\
+Worse than always read & 30 & 24 & 3 & 3 & 0 \\
 \bottomrule
 \end{tabular}
 \label{tab:regret}
@@ -276,7 +246,13 @@ Fixed prior & Balance only & 0.260 & 0.0 & 32.4 & 13.7 \\
 \subsection{Two worked assembly scenarios}
 In the worst case relative to balance-only, the true model has neither spares nor losses. Thus the count directly identifies omissions, which occur in 30\% of assemblies. The fixed-prior policy instead buys the imperfect signal when $L=1$ and can treat a negative reading as grounds to suppress the alarm. On that subset its conditional loss is $0.1+0.2\times5=1.1$ units. The overall increase is $0.30\times1.1=0.33$ units per assembly: 0.03 for an unnecessary reading and 0.30 for subsequent missed omissions. This example separates a charge for the check from the effect of acting on the readout.
 
-In the worst case relative to always reading, the true process has no spares and independent omission and loss probabilities of 0.3. A zero balance occurs on 58\% of assemblies; 9\% of all assemblies have a zero balance that conceals an omission. The fixed prior does not buy the perfect signal at zero balance and accepts those assemblies. It reads only at $L=1$, which occurs in 21\% of cases. The expected cost is $0.09\times20+0.21\times0.3=1.863$ units per assembly. Always reading costs 0.300 units; selecting with calibrated probabilities costs 0.174 units by reading only at zero balance. Even though the added sensor is infallible in this world, its accuracy provides no protection on cases the fixed policy chooses not to inspect. The excess over the always-read comparator is $1.563$, whereas the excess over calibrated selective inspection is $1.689$. In the latter contrast, acquisition regret is $0.379$ and terminal regret is $1.310$. The latter arises because an optimal no-read alarm at zero balance would cost $0.49$ per assembly, whereas the fixed-prior acceptance costs $1.80$ there. Thus the frequency of a higher-cost configuration and the magnitude of its excess cost convey different information.
+In the worst case relative to always reading, the true process has no spares and independent omission and loss probabilities of 0.3. A zero balance occurs on 58\% of assemblies; 9\% of all assemblies have a zero balance that conceals an omission. The fixed prior does not buy the perfect signal at zero balance and accepts those assemblies. It reads only at $L=1$, which occurs in 21\% of cases. The expected cost is $0.09\times20+0.21\times0.3=1.863$ units per assembly. Always reading costs 0.300 units; selecting with calibrated probabilities costs 0.174 units by reading only at zero balance. Even though the added sensor is infallible in this world, its accuracy provides no protection on cases the fixed policy chooses not to inspect. The excess over the always-read comparator is $1.563$, whereas the excess over calibrated selective inspection is $1.689$. In the latter contrast, acquisition regret is $0.379$ and terminal regret is $1.310$. The latter arises because an optimal no-read alarm at zero balance would cost $0.49$ per assembly, whereas the fixed-prior acceptance costs $1.80$ there. Thus the frequency of a higher-cost configuration and the magnitude of its excess cost convey different information. Figure~\ref{fig:perfectfailure} shows the total cost and its components for this scenario.
+\begin{figure}[htbp]
+\centering
+\input{figures/perfect-failure.tex}
+\caption{Worst fixed-prior selective configuration relative to always reading, from the frozen diagnostic results. The fixed policy misses omissions with joint probability 0.09 and acquires the perfect signal with probability 0.21. Costs are normalized units per assembly; the calibrated policy reads only at $L=0$.}
+\label{fig:perfectfailure}
+\end{figure}
 
 \section{Discussion}
 RQ1 establishes an observation boundary: a discrepancy can motivate inspection, but equality between observed and planned balances does not certify completion. A lost part can cancel the count effect of a missed operation, while a spare can mimic one. The gate for a second observation therefore depends on the posterior cost after the count, not on the sign of the discrepancy alone. For RQ2, the comparison to optimized fixed policies shows that both inspection price and prior accuracy matter. RQ3 separates the design of the acquisition gate from the design of the terminal alarm. A large penalty under the fixed-prior policy is compatible with a perfect secondary signal, because an inaccurate prior can prevent the signal from being acquired.
