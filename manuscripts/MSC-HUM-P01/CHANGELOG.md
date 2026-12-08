@@ -1,5 +1,9 @@
 # Changelog
 
+## Manuskrypt 1.2.0 (2026-12-08)
+
+- Zawężono deklarację wkładu do studium konsekwencji niedopasowania prioru; dodano porównanie z klasycznym planowaniem inspekcji, uzasadnienie siatki, jawne progi remisów, tabelę wszystkich miar i polityk oraz zakres generalizacji. Dodano instrukcję odtworzenia i bezpiecznego pakowania. Siatka, protokół i pierwotne wyniki pozostają niezmienione. Pełny tekst Caputo, aktualny PDF i ponowny odbiór pozostają otwarte.
+
 ## Manuskrypt 1.1.0 (2026-12-08)
 
 - Rozbudowano przegląd monitorowania montażu, dowód warunku opłacalności i mechanizm anomalii. Dodano mapę pogorszeń, rozkład nadwyżki kosztu oraz dwa przykłady. Analiza dotyczy niezmienionej siatki v1.0.0, bez nowych pomiarów.

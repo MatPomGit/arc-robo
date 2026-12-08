@@ -1,6 +1,6 @@
 # Roadmap: MSC-HUM-P01 · Paradoks nadmiarowej śrubki
 
-Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja planu 1.1.0, 2026-12-08. Status: DRAFT, po wykonaniu obliczeń. Cel: Ocena kosztu decyzji o kontroli kompletności montażu przy niepewnym bilansie części.
+Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja planu 1.2.0, 2026-12-08. Status: DRAFT, po wykonaniu obliczeń. Cel: Ocena kosztu decyzji o kontroli kompletności montażu przy niepewnym bilansie części.
 
 Źródła zakresu: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex). Niniejszy plik jest kanonicznym rejestrem wykonawczym. Wszystkie ścieżki artefaktów w tabeli są docelowymi ścieżkami w obrębie manuskryptu; katalogi tworzy się dopiero podczas realizacji odpowiednich zadań.
 
@@ -13,8 +13,8 @@ Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja planu 1.1.0, 2026-12-
 | T05 | Kontrola analityczna i zamrożenie siatki | Siatka zapisana przed główną enumeracją; suma dokładna zastępuje planowane Monte Carlo. | protocol/frozen.json | T04 | PASS | [Konfiguracja](protocol/frozen.json) |
 | T06 | Wykonanie sparowanej oceny | Wykonano 1944 wiersze parametryczne w dwóch trybach priory. | results/manifest.json, results/metrics.csv.gz | T05 | PASS | [Manifest](results/manifest.json) |
 | T07 | Opłacalność i odporność | Granica ceny, mapa pogorszeń i ścisły rozkład nadwyżki kosztu na decyzje o odczycie i o alarmie. Zamrożona siatka bez zmian. | main.tex, results/manifest.json | T06 | PASS | [Wyniki i przypadki](results/diagnostics-v1.1.0.json) |
-| T08 | Manuskrypt z wynikami i kontrola PDF | Artykuł v1.1.0, dwie ryciny, dwie tabele i przykłady montażowe; format TiAM po odbiorze naukowym. | main.tex, PDF | T07 | PASS | [PDF](MSC-HUM-P01_v1.1.0.pdf), [instrukcje TiAM](journal-targets.md) |
-| T09 | Niezależny odbiór naukowy | Odtworzenie na przypiętej rewizji, sprawdzenie pełnego tekstu Caputo i decyzja o gotowości. | protocol/review.md | T08 | NOT_RUN | [Pakiet odbioru](protocol/review.md) |
+| T08 | Manuskrypt z wynikami i kontrola PDF | Źródło v1.2.0, dwie ryciny, trzy tabele i przykłady montażowe; kompilacja i kontrola nowego PDF wymagane. Format TiAM po odbiorze naukowym. | main.tex, PDF | T07 | NOT_RUN | [Archiwalny PDF v1.1.0](MSC-HUM-P01_v1.1.0.pdf), [instrukcje TiAM](journal-targets.md) |
+| T09 | Niezależny odbiór naukowy | Odtworzenie na przypiętej rewizji, sprawdzenie pełnego tekstu Caputo i decyzja o gotowości. | protocol/review.md | T08 | HOLD | [Pakiet odbioru](protocol/review.md) |
 
 ## Bramki i zasady wykonania
 
@@ -23,4 +23,4 @@ Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja planu 1.1.0, 2026-12-
 - T06–T09: raportować także wyniki zerowe i niekorzystne. Dowód zadania zawiera rzeczywistą ścieżkę, SHA oraz wynik testu lub odbioru. Zgłoszenie artykułu i publikacja Pages wymagają osobnej zgody.
 - Issues służą wyłącznie konkretnym usterkom, blokadom i wspólnym zależnościom. E0–E8 opisuje wykonanie zadania, nie zastępuje jego ID.
 
-Następne zadanie: T09, niezależne odtworzenie i odbiór wkładu przed konwersją do formatu TiAM.
+Następne zadanie: T08, kompilacja i kontrola PDF v1.2.0; następnie T09, ponowny niezależny odbiór wkładu i rozstrzygnięcie porównania z Caputo przed konwersją do formatu TiAM.
