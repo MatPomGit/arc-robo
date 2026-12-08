@@ -22,3 +22,9 @@ Weryfikacja wykonawcza: odtworzony lokalnie CSV ma SHA-256 `083bc0e1951679b811d6
 ## Weryfikacja E4.0
 
 Niezależna enumeracja stanów i minimalizacja ryzyka dla całej siatki potwierdziły wszystkie 40 zaokrąglonych wartości tabeli miar dodatkowych oraz główne kontrasty (367/605/0, 729/243/0, 360/496/116, 690/252/30). Dodano automatyczne porównanie tabeli z odtwarzanym CSV oraz porównanie całych plików manifestu, diagnostyki i CSV w CI. Eksport PDF z istniejącego kompilatora CI nie publikuje artykułu. Akceptacja wizualna, pełny tekst Caputo i odbiór naukowy pozostają odrębnymi bramkami.
+
+## Odbiór techniczny PDF v1.2.0 (2026-12-08)
+
+- Rewizja kompilacji i reprodukcji: `570c6b8bc11f01e116950f0369b6ebb61d51f817`; [CI #135](https://github.com/MatPomGit/arc-robo/actions/runs/48003471380): wszystkie trzy zadania PASS. Python 3.12.16; 54 testy repozytorium i 5 testów modelu PASS. Porównanie manifestu, diagnostyki i nieskompresowanego CSV bajt w bajt: PASS; kontrola 40 wartości tabeli 3: PASS.
+- [Artefakt PDF](https://github.com/MatPomGit/arc-robo/actions/runs/48003471380/artifacts/16142830940), 270544 bajty po rozpakowaniu, SHA-256 `ac2ba5eb0f57e5a213ec0dad2d881185af6f417fc1545c140f031918773c9f4b`. Retencja artefaktu: do 15.12.2026. Plik został pobrany i wyrenderowany w 130 DPI; kontrola układu wszystkich ośmiu stron A4, szczegółowo obu rysunków i trzech tabel: PASS. Widoczny tytuł, autor, wersja 1.2.0 oraz zgodne liczby w tabelach. Brak zauważonych obcięć i nakładania się elementów. PDF nie został dodany jako trwały binarny plik Git w tym kroku.
+- T08 PASS (technicznie), T09 HOLD (pełny tekst Caputo nadal PARTIAL; niezależna akceptacja naukowa wersji 1.2.0 oczekuje). Szablon TiAM, anonimizacja pakietu i zgłoszenie NOT_RUN. Zmiany dowodowe po tym przebiegu nie modyfikują źródła LaTeX ani wyników.
