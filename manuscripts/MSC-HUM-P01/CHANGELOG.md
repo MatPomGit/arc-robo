@@ -1,5 +1,9 @@
 # Changelog
 
+## Manuskrypt 1.4.0 (2026-12-08, roboczy)
+
+- Uzupełniono interpretację materialną bilansu o ewidencjonowane pobrania zastępcze, podano jawne wzory posteriorów dla L=0 i L=1, uzasadniono nominalny prior, rozróżniono wyniki analityczne i obliczeniowe, rozszerzono porównanie z czterema pracami o inspekcji i skrócono dyskusję. Zaktualizowano rycinę 1. Protokół, model obliczeniowy i wyniki zamrożone bez zmian. Odbiór techniczny i naukowy oczekują.
+
 ## Manuskrypt 1.3.0 (2026-12-08, roboczy)
 
 - Doprecyzowano abstrakcyjny bilans i granice interpretacji fizycznej; dodano przestrzeń stanów, aktualizację bayesowską, macierz strat, jawne progi, tabele projektu i polityk oraz definicje metryk. Przebudowano abstrakt, wprowadzenie i dyskusję wokół RQ1–RQ3. Zamrożony protokół i wyniki bez zmian. Dodano cztery wektorowe źródła rycin i generator Python, zachowano mapę diagnostyczną oraz rozłączono kategorie regret. Uzupełniono mapę o maksymalny nadmierny koszt, dodano odniesienie do odpornej teorii decyzji i zaktualizowano instrukcję reprodukcji. Walidacja generatorów, reprodukcja i odbiór końcowy oczekują.
