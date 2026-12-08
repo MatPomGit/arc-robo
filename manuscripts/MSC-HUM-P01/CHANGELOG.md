@@ -1,5 +1,9 @@
 # Changelog
 
+## Manuskrypt 1.2.2 (2026-12-08)
+
+- Przebudowano obie ryciny: analityczny wykres z trzema obszarami decyzyjnymi i mapę 24 liczebności w jednolitej skali szarości. Obie są wektorowe, z etykietami i typografią LaTeX. Zachowano model, dane, protokół i wyniki.
+
 ## Manuskrypt 1.2.1 (2026-12-08)
 
 - Uzupełniono porównanie z Caputo i in. na podstawie pełnego tekstu, z lokalizatorami sekcji, równań i rysunków. Zamknięto B01 względem tej publikacji, bez roszczenia globalnego pierwszeństwa. Model, protokół, siatka i wyniki bez zmian.

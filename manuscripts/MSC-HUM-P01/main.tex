@@ -2,13 +2,13 @@
 \usepackage{iftex}
 \ifPDFTeX\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
 \usepackage[margin=25mm]{geometry}
-\usepackage{amsmath,booktabs,graphicx}
+\usepackage{amsmath,booktabs,graphicx,xcolor}
 \usepackage[round,authoryear]{natbib}
 \usepackage[hidelinks]{hyperref}
 \setlength{\textfloatsep}{12pt plus 2pt minus 3pt}
 \title{The Leftover Screw Paradox: When Does an Operation-Specific Check Pay for Itself?}
 \author{Mateusz Pomianek}
-\date{Version 1.2.1, 8 December 2026}
+\date{Version 1.2.2, 8 December 2026}
 % scientific_owner: Mateusz Pomianek (MatPomGit)
 \begin{document}
 \maketitle
@@ -34,7 +34,7 @@ Write $p_l=P(M=1\mid L=l)$ and define the cost of a missed omission as $C_M$ and
 \[
   r(p_l)=\min\left\{C_Mp_l,\ C_F(1-p_l)\right\}.
 \]
-An operation-specific signal $Y$ has accuracy $P(Y=M\mid M)=a$ and is independent of $S,D$ conditional on $M$. The cost of observing it is $c$. The maximum justified price after observing $l$ is
+An operation-specific signal $Y$ has accuracy $P(Y=M\mid M)=a$ and is independent of $S,D$ conditional on $M$. The cost of observing it is $c$. After observing $l$, the maximum justified price is:
 \[
   v(l)=r(p_l)-
   \sum_{y\in\{0,1\}}P(Y=y\mid L=l)\,r\big(P(M=1\mid L=l,Y=y)\big).
@@ -52,27 +52,51 @@ For positive error costs, the best alarm decision from the balance raises an ala
 The interval is empty when $c\ge C_MC_F/(C_M+C_F)$. This characterization identifies both boundaries: low-risk assemblies may be accepted and high-risk assemblies flagged directly, without paying for information. The upper boundary is important because a failure probability close to one may justify an alarm before any second reading. An imperfect signal has a lower ceiling for the same posterior, since its optimal terminal decision still incurs nonnegative expected loss.
 \begin{figure}[htbp]
 \centering
-\setlength{\unitlength}{0.85mm}
-\begin{picture}(112,61)(-10,-9)
-  \put(0,0){\vector(1,0){89}}
-  \put(0,0){\vector(0,1){45}}
-  \put(0,0){\line(1,1){40}}
-  \put(40,40){\line(1,-1){40}}
-  \multiput(0,8)(4,0){21}{\line(1,0){2}}
-  \put(82,8){\makebox(0,0)[l]{\scriptsize Price $0.1$}}
-  \put(0,40){\line(-1,0){2}}
-  \put(-2,40){\makebox(0,0)[r]{\scriptsize $0.5$}}
-  \put(8,0){\line(0,1){8}}
-  \put(72,0){\line(0,1){8}}
-  \put(8,-3){\makebox(0,0){\scriptsize $0.1$}}
-  \put(72,-3){\makebox(0,0){\scriptsize $0.9$}}
-  \put(0,-3){\makebox(0,0){\scriptsize $0$}}
-  \put(40,-3){\makebox(0,0){\scriptsize $0.5$}}
-  \put(80,-3){\makebox(0,0){\scriptsize $1$}}
-  \put(40,-8){\makebox(0,0){\small Omission probability after count, $p_l$}}
-  \put(0,48){\makebox(0,0)[l]{\small Maximum price (normalized cost units)}}
+\setlength{\unitlength}{0.95mm}
+\begin{picture}(142,70)(-15,-22)
+  \put(0,44){\makebox(0,0)[l]{\small Maximum justified price $v(l)$ (cost units)}}
+  % Light grid and numerical ticks.
+  \color{black!18}
+  \multiput(0,8)(0,8){5}{\line(1,0){100}}
+  \color{black}
+  \put(0,0){\vector(1,0){105}}
+  \put(0,0){\vector(0,1){42}}
+  \multiput(0,8)(0,8){5}{\line(-1,0){2}}
+  \put(-3,0){\makebox(0,0)[r]{\small 0}}
+  \put(-3,8){\makebox(0,0)[r]{\small 0.1}}
+  \put(-3,16){\makebox(0,0)[r]{\small 0.2}}
+  \put(-3,24){\makebox(0,0)[r]{\small 0.3}}
+  \put(-3,32){\makebox(0,0)[r]{\small 0.4}}
+  \put(-3,40){\makebox(0,0)[r]{\small 0.5}}
+  % Piecewise-linear ceiling: p in [0,1], v in [0,0.5].
+  \linethickness{1.15pt}
+  \qbezier(0,0)(25,20)(50,40)
+  \qbezier(50,40)(75,20)(100,0)
+  \put(54,37){\makebox(0,0)[l]{\small $v(l)=\min(p_l,1-p_l)$}}
+  \linethickness{0.6pt}
+  \multiput(0,8)(4,0){25}{\line(1,0){2.4}}
+  \put(104,8){\makebox(0,0)[l]{\small $c=0.1$}}
+  \multiput(10,0)(0,2){4}{\line(0,1){1}}
+  \multiput(90,0)(0,2){4}{\line(0,1){1}}
+  % Open markers: ties do not trigger acquisition.
+  \put(10,8){\circle*{2.8}}\put(10,8){\color{white}\circle*{1.8}}
+  \put(90,8){\circle*{2.8}}\put(90,8){\color{white}\circle*{1.8}}
+  \multiput(0,0)(10,0){11}{\line(0,-1){1.4}}
+  \put(0,-4){\makebox(0,0){\small 0}}
+  \put(10,-4){\makebox(0,0){\small 0.1}}
+  \put(50,-4){\makebox(0,0){\small 0.5}}
+  \put(90,-4){\makebox(0,0){\small 0.9}}
+  \put(100,-4){\makebox(0,0){\small 1}}
+  % Decision strip below the abscissa.
+  \put(0,-10){\color{black!12}\rule{9.5mm}{2.8mm}}
+  \put(10,-10){\color{black!65}\rule{76mm}{2.8mm}}
+  \put(90,-10){\color{black!12}\rule{9.5mm}{2.8mm}}
+  \put(5,-13){\makebox(0,0){\scriptsize Accept}}
+  \put(50,-13){\makebox(0,0){\small\bfseries Acquire signal}}
+  \put(95,-13){\makebox(0,0){\scriptsize Alarm}}
+  \put(50,-20){\makebox(0,0){\small Omission probability after count, $p_l$}}
 \end{picture}
-\caption{Analytical price ceiling for a perfect operation signal with equal unit losses. A price of $0.1$ justifies acquisition for $0.1<p_l<0.9$; equality does not trigger a purchase.}
+\caption{Maximum justified price of a perfect operation signal for equal unit error costs ($C_M=C_F=1$). The dashed line marks $c=0.1$. The decision strip shows acceptance, acquisition and alarm regions at this price. Open markers indicate the two break-even points: acquisition is justified only for $0.1<p_l<0.9$.}
 \label{fig:price}
 \end{figure}
 
@@ -121,8 +145,8 @@ Figure~\ref{fig:diagnostic} shows that the comparison depends on both the price 
 
 \begin{figure}[htbp]
 \centering
-\includegraphics[width=\linewidth]{figures/fixed-prior-harm.pdf}
-\caption{Scenarios in which fixed-prior selective inspection costs more than its fixed-prior comparator. Each cell represents 81 configurations; numbers indicate strict increases, not differences in average cost.}
+\input{figures/fixed-prior-harm.tex}
+\caption{Number of configurations in which selective inspection designed with the fixed prior has a strictly higher expected cost than (A) fixed-prior balance-only inspection or (B) fixed-prior always-read inspection. Each cell represents 81 configurations; both panels use the same grayscale and exact counts. The totals across the 972 configurations are 116 and 30, respectively.}
 \label{fig:diagnostic}
 \end{figure}
 
