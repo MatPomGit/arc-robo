@@ -1,0 +1,36 @@
+# T01: Paradoks nadmiarowej śrubki
+
+Data: 2026-12-08. Wersja audytu: 1.0.0. Rewizja bazowa: `437003dfc09ae9e81cdb2f12c3fd1d40c6686da9`. Właściciel naukowy: Mateusz Pomianek.
+
+## Decyzja robocza
+
+Warunkowa rekomendacja GO do T02 dla zawężonego wkładu: dopiero po potwierdzeniu porównania z najbliższą pracą i decyzji właściciela.
+
+To rekomendacja audytu, a nie akceptacja właściciela. Status projektu pozostaje `IDEA_HOLD`. Nie uruchomiono eksperymentu.
+
+## Wyszukiwanie i zakres dowodów
+
+Etap rozpoznawczy, publiczny indeks WWW, 2026-12-08. Otwierano teksty wydawców i kopie autorskie; poziom dostępu oznaczono przy odnośnikach. Włączano źródła pierwotne pokrywające mechanizm, koszt albo najsilniejszy komparator. Wyłączano duplikaty i teksty wspólne wyłącznie tematycznie. Nie jest to przegląd systematyczny ani dowód braku wcześniejszych prac.
+
+Zapytania:
+
+- `Bayesian inspection cost prior imperfect inspection production assembly kitting errors poka yoke assembly source verification primary paper`
+- `assembly kitting errors Fager Hanson Medbo Johansson kit preparation errors industrial cases`
+- `Caputo Pelagagge Salini kitting error quality cost inspection event trees full text university 2017`
+
+## Macierz źródeł
+
+| Źródło i lokalizator | Znaczenie dla zakresu i granice przeniesienia |
+| --- | --- |
+| [Fager, Hanson, Medbo i Johansson (2021)](https://research.chalmers.se/publication/521355/file/521355_Fulltext.pdf), tabele 1–3 oraz przypadki A/B | Typy błędów i powiązania z przygotowaniem zestawów, w tym niewłaściwy komponent, liczba i pozycja. Wspiera dobór rodzajów błędów, nie dostarcza estymat prawdopodobieństwa dla proponowanego bilansu. |
+| [Caputo, Pelagagge i Salini (2017)](https://www.sciencedirect.com/science/article/abs/pii/S0360835217301353), abstrakt i wprowadzenie dostępne u wydawcy, DOI `10.1016/j.cie.2017.04.004`; omówienie u Fagera, sekcja „Framework for analysing links between kit errors and kit preparation design” | Model kosztu błędów i poprawek w przygotowaniu i dostawie zestawu; najbliższy kontekst kosztowy. Dostęp do całości pracy Caputo niepotwierdzony; nie można na tej podstawie wykluczyć odpowiednika proponowanej reguły. |
+
+## Ocena wkładu i wykonalności
+
+Najmocniejszym wkładem jest granica **identyfikowalności** i wycena pomiaru uzupełniającego, nie nowy próg Bayesa. Już model deterministyczny daje kolizję: dla $L=S+M-D$, stany $(S,M,D)=(0,0,0)$ i $(0,1,1)$ mają $L=0$, choć tylko drugi oznacza pominiętą operację. Analogicznie $L=1$ oznacza zarówno pojedynczą zapasową część $(1,0,0)$, jak i pojedyncze pominięcie $(0,1,0)$. Jeżeli rozkłady obserwacji zależą wyłącznie od $L$, warunkowo niezależne powtórzenia tego samego pomiaru mogą poprawić ocenę wartości $L$, ale nie rozróżnią stanów o wspólnym $L$. Przy znanych priorach i rozkładach można klasyfikować ryzyko, lecz nie rozpoznać stanu pojedynczego montażu z samego bilansu.
+
+Dla binarnej decyzji o zaakceptowaniu montażu, przy stracie $C_M$ za przeoczenie i $C_F$ za fałszywy alarm, najlepsze ryzyko bez dodatkowej obserwacji wynosi $r(p)=\min\{C_Mp,C_F(1-p)\}$, gdzie $p=P(M>0\mid L)$. Maksymalną ceną odczytu $Y$ przy danym $L$ jest różnica $r(p)-E[r(P(M>0\mid L,Y))\mid L]$. To granica dla określonych strat i modelu obserwacji, nie wynik empiryczny. Reguła z dodatkową informacją może się opłacić tylko wtedy, gdy jej cena mieści się poniżej tej granicy.
+
+**Próba obalająca:** przy wspólnych scenariuszach i identycznych informacjach zestawić najlepszą skalibrowaną regułę korzystającą tylko z $L$, regułę z dodatkową informacją o wykonaniu operacji oraz zawsze/nigdy kontroluj. Porównać koszt łączny po naliczeniu ceny pomiaru, zmieniając częstość kolizji, zakłócenie priory i jakość sygnału. Wkład aplikacyjny słabnie, jeśli koszt zakupu informacji pochłania oszczędność w całej wcześniej uzasadnionej siatce. Porównanie z samym arbitralnym progiem nie wystarczy.
+
+Wykonalność: mały model dyskretny wystarczy do dokładnej enumeracji w Pythonie, bez danych empirycznych i sprzętu. Przed T02 potwierdzić, czy pełny tekst Caputo lub prace cytujące analizują taki sam mechanizm kompensacji pominięć i strat. Nie używać częstości z badań kittingowych jako kalibracji bez odrębnego uzasadnienia.

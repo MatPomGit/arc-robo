@@ -1,12 +1,12 @@
 # Roadmap: MSC-HUM-P01 · Paradoks nadmiarowej śrubki
 
-Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja planu 0.3.0, 2026-12-07. Status: IDEA_HOLD. Cel: Ocena kosztu decyzji o kontroli kompletności montażu przy niepewnym bilansie części.
+Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja planu 0.4.0, 2026-12-08. Status: IDEA_HOLD. Cel: Ocena kosztu decyzji o kontroli kompletności montażu przy niepewnym bilansie części.
 
 Źródła zakresu: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex). Niniejszy plik jest kanonicznym rejestrem wykonawczym. Wszystkie ścieżki artefaktów w tabeli są docelowymi ścieżkami w obrębie manuskryptu; katalogi tworzy się dopiero podczas realizacji odpowiednich zadań.
 
 | ID | Zadanie | Mierzalny rezultat i kryterium odbioru | Planowany artefakt | Zależność | Stan | Dowód ukończenia |
 | --- | --- | --- | --- | --- | --- | --- |
-| T01 | Audyt nowości: assembly verification, kitting errors, poka-yoke, Bayesian inspection i cost-sensitive inspection. | Macierz źródeł i porównań z istniejącymi regułami; wskazana luka poza elementarnym twierdzeniem Bayesa; decyzja GO/NO-GO. Rejestr baz, dokładnych zapytań i dat, identyfikatorów źródeł, najbliższego komparatora oraz falsyfikowalnego wkładu; samo dopasowanie tematyczne nie uzasadnia GO. | protocol/novelty.md | brak | NOT_RUN | NOT_RUN |
+| T01 | Audyt nowości: assembly verification, kitting errors, poka-yoke, Bayesian inspection i cost-sensitive inspection. | Macierz źródeł i porównań z istniejącymi regułami; wskazana luka poza elementarnym twierdzeniem Bayesa; decyzja GO/NO-GO. Rejestr baz, dokładnych zapytań i dat, identyfikatorów źródeł, najbliższego komparatora oraz falsyfikowalnego wkładu; samo dopasowanie tematyczne nie uzasadnia GO. | protocol/novelty.md | brak | BLOCKED | [Audyt i rekomendacja](protocol/novelty.md); decyzja GO/NO-GO właściciela nieodnotowana |
 | T02 | Zdefiniować bilans L=S+M-D: zapasy, pominięte operacje i utracone części; warunki wykonalności i model obserwacji. | Formalny model stanów, priory, koszty inspekcji i błędów; estymand: różnica oczekiwanego kosztu na montaż; osobne scenariusze błędów modelu. | protocol/protocol.md | T01 + GO właściciela | BLOCKED | NOT_RUN |
 | T03 | Wyprowadzić decyzję Bayesa i próg kosztowy dla inspekcji; wskazać przypadki nierozróżnialności. | Niezależna enumeracja małych stanów; analityczne przypadki graniczne i sprawdzenie normalizacji posterioru. | analysis/model.py, tests/test_model.py | T02 | BLOCKED | NOT_RUN |
 | T04 | Zaimplementować generator stanów oraz reguły: zawsze kontroluj, nigdy nie kontroluj, progi licznikowe i decyzja bayesowska. | Wspólne obserwacje, porównywalny dostęp do informacji, testy utraconych części i fałszywych alarmów. Fuzja czujników tylko po uzasadnieniu. | analysis/simulate.py, tests/test_simulate.py | T03 | BLOCKED | NOT_RUN |
@@ -23,4 +23,4 @@ Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja planu 0.3.0, 2026-12-
 - T06–T09: raportować także wyniki zerowe i niekorzystne. Dowód zadania zawiera rzeczywistą ścieżkę, SHA oraz wynik testu lub odbioru. Zgłoszenie artykułu i publikacja Pages wymagają osobnej zgody.
 - Issues służą wyłącznie konkretnym usterkom, blokadom i wspólnym zależnościom. E0–E8 opisuje wykonanie zadania, nie zastępuje jego ID.
 
-Następne dopuszczalne zadanie: T01. Wszystkie dowody pozostają NOT_RUN.
+Następne dopuszczalne zadanie: domknąć T01. Sprawdzić najbliższą pracę o kosztach inspekcji i przedstawić właścicielowi decyzję dla zawężonego wkładu. T02 pozostaje zablokowane.
