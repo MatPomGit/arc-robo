@@ -13,7 +13,7 @@ Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja planu 1.3.0, 2026-12-
 | T05 | Kontrola analityczna i zamrożenie siatki | Siatka zapisana przed główną enumeracją; suma dokładna zastępuje planowane Monte Carlo. | protocol/frozen.json | T04 | PASS | [Konfiguracja](protocol/frozen.json) |
 | T06 | Wykonanie sparowanej oceny | Wykonano 1944 wiersze parametryczne w dwóch trybach priory. | results/manifest.json, results/metrics.csv.gz | T05 | PASS | [Manifest](results/manifest.json) |
 | T07 | Opłacalność i odporność | Granica ceny, mapa pogorszeń i ścisły rozkład nadwyżki kosztu na decyzje o odczycie i o alarmie. Zamrożona siatka bez zmian. | main.tex, results/manifest.json | T06 | PASS | [Wyniki i przypadki](results/diagnostics-v1.1.0.json) |
-| T08 | Manuskrypt z wynikami i kontrola PDF | Źródło robocze v1.3.0: doprecyzowanie abstrakcyjnego bilansu, przestrzeń stanów i aktualizacja bayesowska; dalsza redakcja, ryciny i odbiór PDF wymagane. | main.tex, PDF (artefakt CI) | T07 | NOT_RUN | [CI #137](https://github.com/MatPomGit/arc-robo/actions/runs/48043315278), [dowód odbioru technicznego](protocol/review.md) |
+| T08 | Manuskrypt z wynikami i kontrola PDF | Źródło robocze v1.3.0: doprecyzowanie abstrakcyjnego bilansu, przestrzeń stanów i aktualizacja bayesowska; przebudowany abstrakt, wprowadzenie, RQ1–RQ3, tabele projektu i polityk, definicje metryk; ryciny, kontrola źródeł i odbiór PDF wymagane. | main.tex, PDF (artefakt CI) | T07 | NOT_RUN | [CI #137](https://github.com/MatPomGit/arc-robo/actions/runs/48043315278), [dowód odbioru technicznego](protocol/review.md) |
 | T09 | Niezależny odbiór naukowy | Odtworzenie na przypiętej rewizji, pełny tekst Caputo sprawdzony, końcowa niezależna ocena i decyzja o gotowości. | protocol/review.md | T08 | HOLD | [Pakiet odbioru](protocol/review.md) |
 
 ## Bramki i zasady wykonania
@@ -23,4 +23,4 @@ Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja planu 1.3.0, 2026-12-
 - T06–T09: raportować także wyniki zerowe i niekorzystne. Dowód zadania zawiera rzeczywistą ścieżkę, SHA oraz wynik testu lub odbioru. Zgłoszenie artykułu i publikacja Pages wymagają osobnej zgody.
 - Issues służą wyłącznie konkretnym usterkom, blokadom i wspólnym zależnościom. E0–E8 opisuje wykonanie zadania, nie zastępuje jego ID.
 
-Następne zadanie: T08, dokończenie redakcji v1.3.0, rycin i kontrola PDF, a następnie T09, niezależny odbiór końcowy przed konwersją do formatu TiAM. B01 względem Caputo zamknięta; nie oznacza globalnego pierwszeństwa ani zgody na zgłoszenie.
+Następne zadanie: T08, dokończenie rycin i kontroli źródeł v1.3.0 oraz kontrola PDF, a następnie T09, niezależny odbiór końcowy przed konwersją do formatu TiAM. B01 względem Caputo zamknięta; nie oznacza globalnego pierwszeństwa ani zgody na zgłoszenie.
