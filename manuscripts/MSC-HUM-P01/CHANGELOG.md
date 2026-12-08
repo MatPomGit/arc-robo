@@ -1,5 +1,9 @@
 # Changelog
 
+## Manuskrypt 1.2.1 (2026-12-08)
+
+- Uzupełniono porównanie z Caputo i in. na podstawie pełnego tekstu, z lokalizatorami sekcji, równań i rysunków. Zamknięto B01 względem tej publikacji, bez roszczenia globalnego pierwszeństwa. Model, protokół, siatka i wyniki bez zmian.
+
 ## Manuskrypt 1.2.0 (2026-12-08)
 
 - Zawężono deklarację wkładu do studium konsekwencji niedopasowania prioru; dodano porównanie z klasycznym planowaniem inspekcji, uzasadnienie siatki, jawne progi remisów, tabelę wszystkich miar i polityk oraz zakres generalizacji. Dodano instrukcję odtworzenia i bezpiecznego pakowania. Siatka, protokół i pierwotne wyniki pozostają niezmienione. Pełny tekst Caputo, aktualny PDF i ponowny odbiór pozostają otwarte.
