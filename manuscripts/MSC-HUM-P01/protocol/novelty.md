@@ -63,3 +63,12 @@ Wykonalność: mały model dyskretny wystarczy do dokładnej enumeracji w Python
 | Sekcja 5, s. 505 | Autorzy podkreślają ograniczenia estymacji częstości i potrzebę walidacji empirycznej. P01 pozostaje modelem syntetycznym i nie przejmuje ich wartości liczbowych jako danych kalibracyjnych. |
 
 B01: PASS w zakresie wskazanego precedensu. Pełny tekst nie ujawnił odpowiednika łącznego ujęcia bilansu, selektywnego zakupu informacji i oceny niedopasowania prioru. Nie jest to dowód globalnego pierwszeństwa. Metoda decyzyjna jest klasyczna, a dekompozycja stanowi tożsamość; wkład P01 jest aplikacyjny i ograniczony do konkretnego modelu. Nie stwierdzono potrzeby zmiany siatki ani nowych obliczeń z powodu tego źródła. Niezależny odbiór ostatecznej rewizji pozostaje osobną bramką.
+
+## Uzupełnienie porównania dla v1.4.0 (2026-12-08)
+
+- [Verduzco, Villalobos i Vega (2001)](https://doi.org/10.1016/S0278-6125(01)80016-9): metadane i abstrakt w repozytorium ASU; alokacja kontroli wizyjnej pod ograniczeniem czasu, maksymalizacja informacji. Pełny tekst niezweryfikowany.
+- [Kakade, Valenzuela i Smith (2004)](https://doi.org/10.1080/00207540410001704014): metadane i dostępny opis wydawcy; alokacja wysiłku kontroli w kolejnych etapach montażu. Dostęp do pełnego tekstu zablokowany; bez roszczenia braku pokrycia metodologicznego.
+- [Moliner-Heredia i in. (2021)](https://doi.org/10.3390/s21227524): pełny tekst HTML, sekcje 4 i 5.1–5.2, równania 6–11; sekwencyjny wybór pomiarów po wykryciu rozregulowania, aktualizacja bayesowska i redukcja entropii. P01 stosuje redukcję oczekiwanej straty, nie entropii.
+- [Verna i in. (2021)](https://doi.org/10.1007/s11740-021-01067-x): pełny tekst HTML, abstrakt i sekcje 2.1–2.2; mapy porównujące skuteczność i koszt strategii, prawdopodobieństwa defektów stanowisk. P01 analizuje warunkową decyzję po wspólnym bilansie, z oddzielnym rozkładem oceny.
+
+Zakres porównania jest ograniczony do sprawdzonych fragmentów. Cztery prace potwierdzają precedensy selektywnej i informacyjnej inspekcji; nie dowodzą globalnego pierwszeństwa P01. Wymagany odbiór pełnych tekstów dwóch pierwszych prac przed końcowym rozstrzygnięciem nowości.
