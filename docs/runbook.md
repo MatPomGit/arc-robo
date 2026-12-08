@@ -15,7 +15,7 @@ python3 -B scripts/migration_preflight.py
 
 Testy jednostkowe sprawdzają strukturę w trybie ścisłym, bez wyjątków historycznych. Dowody transferów są sprawdzane niezależnie od aktualnej treści manuskryptów. CI kontroluje spójność wygenerowanego katalogu i buduje stronę w trybie ścisłym bez publikowania.
 
-Kontroluj przypięte gitlinki `manuscripts/` i `software/`. Walidację v3 wykonaj w izolowanym środowisku z `config/schema-requirements.txt`. Kompiluj lokalne plany LaTeX zgodnie z CI; sprawdź wygenerowany `build/site/`, nie publikuj bez odrębnej zgody. Test symulacyjny nie jest potwierdzeniem działania fizycznego robota.
+Kontroluj przypięte gitlinki `manuscripts/` i `software/`. Walidację v3 wykonaj w izolowanym środowisku z `config/schema-requirements.txt`. Kompiluj lokalne plany LaTeX zgodnie z CI (`python3 -B scripts/compile_manuscripts.py --pdf-dir build/ci-manuscripts`, katalog docelowy musi być nowy). CI odtwarza zamrożone wyniki MSC-HUM-P01, porównuje tabelę z CSV i zachowuje PDF tego artykułu przez 7 dni jako artefakt, bez publikacji. Następnie sprawdź wygenerowany `build/site/`, nie publikuj bez odrębnej zgody. Test symulacyjny nie jest potwierdzeniem działania fizycznego robota.
 
 ## Diagnostyka, zatrzymanie i rollback
 Przy błędzie zapisz SHA, wersje narzędzi, pierwszy błąd i polecenie; usuń przyczynę, powtórz kontrolę. Zatrzymuj wyłącznie własne procesy. Zabezpiecz wyniki, odtwórz poprzedni zweryfikowany SHA i przypięte zależności w osobnym katalogu. Nie usuwaj danych i nie wykonuj force-push. W PR zapisz PASS/FAIL/NOT_RUN/UNAVAILABLE oraz decyzję właściciela. Nie zapisuj sekretów i danych uczestników.

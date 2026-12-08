@@ -31,6 +31,20 @@ jobs:
           "$RUNNER_TEMP/arc-v3-schema/bin/python" scripts/validate_v3_metadata.py
       - name: Run Python unit tests
         run: python3 -m unittest discover -s tests -v
+      - name: Reproduce MSC-HUM-P01 and check manuscript table
+        run: |
+          set -euo pipefail
+          root=manuscripts/MSC-HUM-P01
+          out=$(mktemp -d)
+          trap 'rm -rf "$out"' EXIT
+          python3 -B "$root/analysis/simulate.py" --out "$out"
+          python3 -B "$root/analysis/diagnose.py" --out "$out/diagnostics-v1.1.0.json"
+          cmp "$root/results/manifest.json" "$out/manifest.json"
+          cmp "$root/results/diagnostics-v1.1.0.json" "$out/diagnostics-v1.1.0.json"
+          gzip -dc "$root/results/metrics.csv.gz" | cmp - "$out/metrics.csv"
+          python3 -B "$root/analysis/summarize.py" "$out/metrics.csv" --check-tex "$root/main.tex"
+          python3 -B "$root/analysis/plot_diagnostics.py" --check
+          python3 -B -m unittest discover -s "$root/tests" -v
       - name: Audit v2 migration inventory without modifying registries
         run: python3 -B scripts/migration_preflight.py
       - name: Check generated public catalog and branding
@@ -56,7 +70,14 @@ jobs:
       - name: Compile local manuscript plans
         run: |
           set -euo pipefail
-          python3 -B scripts/compile_manuscripts.py
+          python3 -B scripts/compile_manuscripts.py --pdf-dir build/ci-manuscripts
+      - name: Retain compiled MSC-HUM-P01 for review
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4.6.2
+        with:
+          name: MSC-HUM-P01-pdf
+          path: build/ci-manuscripts/MSC-HUM-P01.pdf
+          if-no-files-found: error
+          retention-days: 7
 
   pages-check:
     runs-on: ubuntu-latest
