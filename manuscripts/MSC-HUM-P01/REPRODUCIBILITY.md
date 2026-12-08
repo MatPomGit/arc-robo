@@ -1,6 +1,6 @@
 # Reprodukcja MSC-HUM-P01
 
-Badanie obliczeniowe, bez danych uczestników ani pomiarów przemysłowych. Wymagania: Python 3.10+, biblioteka standardowa; ryciny wektorowe kompilowane w LaTeX. Wersja siatki pozostaje 1.0.0, diagnostyka 1.1.0, źródło robocze manuskryptu 1.3.0.
+Badanie obliczeniowe, bez danych uczestników ani pomiarów przemysłowych. Wymagania: Python 3.10+, biblioteka standardowa; ryciny wektorowe kompilowane w LaTeX. Wersja siatki pozostaje 1.0.0, diagnostyka 1.1.0, źródło robocze manuskryptu 1.4.0.
 
 Uruchom z katalogu manuskryptu. Polecenia nie zapisują wyników w repozytorium:
 
