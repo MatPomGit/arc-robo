@@ -1,6 +1,6 @@
 # Roadmap: MSC-HUM-P01 · Paradoks nadmiarowej śrubki
 
-Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja planu 1.0.0, 2026-12-08. Status: DRAFT, po wykonaniu obliczeń. Cel: Ocena kosztu decyzji o kontroli kompletności montażu przy niepewnym bilansie części.
+Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja planu 1.1.0, 2026-12-08. Status: DRAFT, po wykonaniu obliczeń. Cel: Ocena kosztu decyzji o kontroli kompletności montażu przy niepewnym bilansie części.
 
 Źródła zakresu: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex). Niniejszy plik jest kanonicznym rejestrem wykonawczym. Wszystkie ścieżki artefaktów w tabeli są docelowymi ścieżkami w obrębie manuskryptu; katalogi tworzy się dopiero podczas realizacji odpowiednich zadań.
 
@@ -12,8 +12,8 @@ Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja planu 1.0.0, 2026-12-
 | T04 | Silnik i wspólne scenariusze | Pięć reguł ocenianych na identycznych stanach. Bez losowania. | analysis/simulate.py | T03 | PASS | [Skrypt](analysis/simulate.py) |
 | T05 | Kontrola analityczna i zamrożenie siatki | Siatka zapisana przed główną enumeracją; suma dokładna zastępuje planowane Monte Carlo. | protocol/frozen.json | T04 | PASS | [Konfiguracja](protocol/frozen.json) |
 | T06 | Wykonanie sparowanej oceny | Wykonano 1944 wiersze parametryczne w dwóch trybach priory. | results/manifest.json, results/metrics.csv.gz | T05 | PASS | [Manifest](results/manifest.json) |
-| T07 | Opłacalność i odporność | Granica ceny i zakresy kontrastów przy trafnym oraz stałym priorze. | main.tex, results/manifest.json | T06 | PASS | [Wyniki](main.tex) |
-| T08 | Manuskrypt z wynikami i kontrola PDF | Tekst v1.0.0, rysunek i tabela; format TiAM po odbiorze naukowym. | main.tex, PDF | T07 | PASS | [PDF](MSC-HUM-P01_v1.0.0.pdf), [instrukcje TiAM](journal-targets.md) |
+| T07 | Opłacalność i odporność | Granica ceny, mapa pogorszeń i ścisły rozkład nadwyżki kosztu na decyzje o odczycie i o alarmie. Zamrożona siatka bez zmian. | main.tex, results/manifest.json | T06 | PASS | [Wyniki i przypadki](results/diagnostics-v1.1.0.json) |
+| T08 | Manuskrypt z wynikami i kontrola PDF | Artykuł v1.1.0, dwie ryciny, dwie tabele i przykłady montażowe; format TiAM po odbiorze naukowym. | main.tex, PDF | T07 | PASS | [PDF](MSC-HUM-P01_v1.1.0.pdf), [instrukcje TiAM](journal-targets.md) |
 | T09 | Niezależny odbiór naukowy | Odtworzenie na przypiętej rewizji, sprawdzenie pełnego tekstu Caputo i decyzja o gotowości. | protocol/review.md | T08 | NOT_RUN | [Pakiet odbioru](protocol/review.md) |
 
 ## Bramki i zasady wykonania

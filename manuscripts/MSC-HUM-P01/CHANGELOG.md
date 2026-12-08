@@ -1,5 +1,9 @@
 # Changelog
 
+## Manuskrypt 1.1.0 (2026-12-08)
+
+- Rozbudowano przegląd monitorowania montażu, dowód warunku opłacalności i mechanizm anomalii. Dodano mapę pogorszeń, rozkład nadwyżki kosztu oraz dwa przykłady. Analiza dotyczy niezmienionej siatki v1.0.0, bez nowych pomiarów.
+
 ## Manuskrypt 1.0.0 (2026-12-08)
 
 - Po GO właściciela zawężono pytanie do wartości dodatkowego odczytu przy wspólnym bilansie części. Zamrożono siatkę przed obliczeniami, wykonano dokładną enumerację, włączono wyniki i ograniczenia do tekstu. Odbiór naukowy pozostaje otwarty.

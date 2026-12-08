@@ -1,0 +1,188 @@
+{
+  "analysis": "post-hoc decomposition and stratification of the frozen grid",
+  "frozen_sha256": "bbeed8ec34727ae161dc7843b0cb8097a280d3452ecc5a008b9e5aeef97bb5a9",
+  "analysis_sha256": {
+    "diagnose.py": "23068606052734cb3ae593047a76895c6b7757fbb94f40c3590778cd4db7095e",
+    "model.py": "87c6d8c4f68b88d3bb3c27807538504753007272daf2d01c92ec0f640dfbe841"
+  },
+  "counts": {
+    "cells": 972,
+    "positive_acquisition": 274,
+    "positive_terminal": 255,
+    "positive_both": 89
+  },
+  "harm_counts": {
+    "balance": 116,
+    "balance_acquisition": 97,
+    "balance_terminal": 64,
+    "balance_both": 45,
+    "always": 30,
+    "always_acquisition": 27,
+    "always_terminal": 6,
+    "always_both": 3
+  },
+  "worst_examples": {
+    "balance": {
+      "grid": {
+        "spare": "0",
+        "omission": "0.3",
+        "loss": "0",
+        "accuracy": "0.8",
+        "miss_cost": "5",
+        "read_cost": "0.1"
+      },
+      "penalty": "33/100",
+      "comparator_cost": "0",
+      "selective_cost": "33/100",
+      "oracle_selective_cost": "0",
+      "acquisition_regret": "3/100",
+      "terminal_regret": "3/10",
+      "conditional": [
+        {
+          "balance": 0,
+          "mass": "7/10",
+          "loss_balance": "0",
+          "loss_read": "1/10",
+          "fixed_buys": false,
+          "calibrated_buys": false
+        },
+        {
+          "balance": 1,
+          "mass": "3/10",
+          "loss_balance": "0",
+          "loss_read": "11/10",
+          "fixed_buys": true,
+          "calibrated_buys": false
+        }
+      ]
+    },
+    "always": {
+      "grid": {
+        "spare": "0",
+        "omission": "0.3",
+        "loss": "0.3",
+        "accuracy": "1",
+        "miss_cost": "20",
+        "read_cost": "0.3"
+      },
+      "penalty": "1563/1000",
+      "comparator_cost": "3/10",
+      "selective_cost": "1863/1000",
+      "oracle_selective_cost": "87/500",
+      "acquisition_regret": "379/1000",
+      "terminal_regret": "131/100",
+      "conditional": [
+        {
+          "balance": -1,
+          "mass": "21/100",
+          "loss_balance": "0",
+          "loss_read": "3/10",
+          "fixed_buys": false,
+          "calibrated_buys": false
+        },
+        {
+          "balance": 0,
+          "mass": "29/50",
+          "loss_balance": "90/29",
+          "loss_read": "3/10",
+          "fixed_buys": false,
+          "calibrated_buys": true
+        },
+        {
+          "balance": 1,
+          "mass": "21/100",
+          "loss_balance": "0",
+          "loss_read": "3/10",
+          "fixed_buys": true,
+          "calibrated_buys": false
+        }
+      ]
+    }
+  },
+  "map": [
+    {
+      "accuracy": "0.5",
+      "price": "0",
+      "scenarios": 81,
+      "worse_balance": 0,
+      "worse_always": 0
+    },
+    {
+      "accuracy": "0.5",
+      "price": "0.02",
+      "scenarios": 81,
+      "worse_balance": 0,
+      "worse_always": 0
+    },
+    {
+      "accuracy": "0.5",
+      "price": "0.1",
+      "scenarios": 81,
+      "worse_balance": 0,
+      "worse_always": 0
+    },
+    {
+      "accuracy": "0.5",
+      "price": "0.3",
+      "scenarios": 81,
+      "worse_balance": 0,
+      "worse_always": 0
+    },
+    {
+      "accuracy": "0.8",
+      "price": "0",
+      "scenarios": 81,
+      "worse_balance": 21,
+      "worse_always": 0
+    },
+    {
+      "accuracy": "0.8",
+      "price": "0.02",
+      "scenarios": 81,
+      "worse_balance": 21,
+      "worse_always": 0
+    },
+    {
+      "accuracy": "0.8",
+      "price": "0.1",
+      "scenarios": 81,
+      "worse_balance": 21,
+      "worse_always": 0
+    },
+    {
+      "accuracy": "0.8",
+      "price": "0.3",
+      "scenarios": 81,
+      "worse_balance": 0,
+      "worse_always": 3
+    },
+    {
+      "accuracy": "1",
+      "price": "0",
+      "scenarios": 81,
+      "worse_balance": 0,
+      "worse_always": 0
+    },
+    {
+      "accuracy": "1",
+      "price": "0.02",
+      "scenarios": 81,
+      "worse_balance": 7,
+      "worse_always": 7
+    },
+    {
+      "accuracy": "1",
+      "price": "0.1",
+      "scenarios": 81,
+      "worse_balance": 19,
+      "worse_always": 9
+    },
+    {
+      "accuracy": "1",
+      "price": "0.3",
+      "scenarios": 81,
+      "worse_balance": 27,
+      "worse_always": 11
+    }
+  ]
+}
