@@ -507,7 +507,7 @@
       "owner_repository": "MatPomGit/arc-robo",
       "source_path": "manuscripts/MSC-HUM-P01/main.tex",
       "source_kind": "local_plan",
-      "status": "IDEA_HOLD",
+      "status": "DRAFT",
       "local_plan_path": "manuscripts/MSC-HUM-P01/main.tex",
       "submodule_path": null,
       "source_snapshot_sha": null

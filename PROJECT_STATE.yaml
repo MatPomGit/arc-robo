@@ -187,7 +187,7 @@
     {
       "id": "MSC-HUM-P01",
       "owner_repository": "MatPomGit/arc-robo",
-      "status": "IDEA_HOLD",
+      "status": "DRAFT",
       "status_basis": "ARC portfolio declaration",
       "source_snapshot_sha": null,
       "source_path": "manuscripts/MSC-HUM-P01/main.tex",

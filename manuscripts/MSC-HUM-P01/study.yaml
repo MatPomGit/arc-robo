@@ -3,17 +3,17 @@
   "paper_id": "MSC-HUM-P01",
   "scientific_owner": "Mateusz Pomianek",
   "study_type": "simulation",
-  "research_question": "Czy probabilistyczna kontrola bilansu części obniża koszt błędów montażowych względem prostych reguł?",
+  "research_question": "Kiedy dodatkowy odczyt uzasadnia koszt przy nierozróżnialności stanów o wspólnym bilansie, także przy niedopasowaniu prawdopodobieństw?",
   "hypotheses": [
     {
       "id": "H1",
-      "statement": "A posterior-risk inspection policy is expected to lower mean total cost relative to prespecified count-based policies in some model regimes, including sensitivity to prior misspecification.",
+      "statement": "Selective acquisition minimizes expected cost with calibrated beliefs; its cost advantage may reverse with a fixed misspecified prior.",
       "status": "proposed"
     }
   ],
   "design": {
-    "type": "The proposed simulation compares always-inspect, never-inspect, count-threshold and posterior-risk policies on matched assembly scenarios containing spare, omitted and lost components. Optional sensor fusion is contingent on the novelty audit and is assessed separately with matched information access.",
-    "unit_of_analysis": "One independent assembly scenario",
+    "type": "Exact factorial evaluation of five policies under calibrated and fixed-prior assumptions. Parameter grid frozen before computation.",
+    "unit_of_analysis": "One independent model configuration; scenario states are exactly enumerated",
     "population": null,
     "sample_size": null
   },
@@ -43,12 +43,12 @@
   },
   "analysis": {
     "methods": [
-      "Paired scenario-level cost differences quantify performance; exact enumeration of small state spaces verifies posterior calculations. Sensitivity analysis varies prior probabilities, observation error and cost ratios."
+      "Exact rational enumeration of 16 possible joint states per scenario; contrasts from matched latent states, with no Monte Carlo inference."
     ],
-    "validation": "Freeze protocol and decision thresholds after novelty and feasibility audit; use fixed seeds, matched inputs and independent limiting-case checks. Simulated ground truth is reserved for scoring and independent checks. The model represents component accounting rather than physical assembly certification."
+    "validation": "SHA-256-pinned grid and output, discrete decision-tree oracle, and tests for uninformative and perfect signals."
   },
   "evidence": {
     "empirical_results": "not_available",
-    "protocol_frozen": false
+    "protocol_frozen": true
   }
 }

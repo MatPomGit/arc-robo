@@ -1,12 +1,12 @@
 # T01: Paradoks nadmiarowej śrubki
 
-Data: 2026-12-08. Wersja audytu: 1.0.0. Rewizja bazowa: `437003dfc09ae9e81cdb2f12c3fd1d40c6686da9`. Właściciel naukowy: Mateusz Pomianek.
+Data: 2026-12-08. Wersja audytu: 1.1.0. Rewizja bazowa: `437003dfc09ae9e81cdb2f12c3fd1d40c6686da9`. Właściciel naukowy: Mateusz Pomianek.
 
 ## Decyzja robocza
 
-Warunkowa rekomendacja GO do T02 dla zawężonego wkładu: dopiero po potwierdzeniu porównania z najbliższą pracą i decyzji właściciela.
+GO właściciela z 2026-12-08 do obliczeń dla zawężonego zakresu. Na podstawie dostępnych części źródeł odróżniono cel modelu od celów najbliższych modeli kosztów; kompletność sprawdzenia literatury nadal ogranicza brak dostępu do pełnego tekstu Caputo i in.
 
-To rekomendacja audytu, a nie akceptacja właściciela. Status projektu pozostaje `IDEA_HOLD`. Nie uruchomiono eksperymentu.
+GO obejmuje model i badanie obliczeniowe. To nie jest twierdzenie o pierwszeństwie, odbiór naukowy ani zgoda na zgłoszenie artykułu.
 
 ## Wyszukiwanie i zakres dowodów
 
@@ -17,6 +17,8 @@ Zapytania:
 - `Bayesian inspection cost prior imperfect inspection production assembly kitting errors poka yoke assembly source verification primary paper`
 - `assembly kitting errors Fager Hanson Medbo Johansson kit preparation errors industrial cases`
 - `Caputo Pelagagge Salini kitting error quality cost inspection event trees full text university 2017`
+- `"Modelling human errors and quality issues in kitting" "Caputo" pdf 10.1016/j.cie.2017.04.004 fulltext university repository`
+- `"Modeling Errors in Kitting Processes for Assembly Lines Feeding" filetype:pdf Caputo Salini author event trees`
 
 ## Macierz źródeł
 
@@ -33,4 +35,4 @@ Dla binarnej decyzji o zaakceptowaniu montażu, przy stracie $C_M$ za przeoczeni
 
 **Próba obalająca:** przy wspólnych scenariuszach i identycznych informacjach zestawić najlepszą skalibrowaną regułę korzystającą tylko z $L$, regułę z dodatkową informacją o wykonaniu operacji oraz zawsze/nigdy kontroluj. Porównać koszt łączny po naliczeniu ceny pomiaru, zmieniając częstość kolizji, zakłócenie priory i jakość sygnału. Wkład aplikacyjny słabnie, jeśli koszt zakupu informacji pochłania oszczędność w całej wcześniej uzasadnionej siatce. Porównanie z samym arbitralnym progiem nie wystarczy.
 
-Wykonalność: mały model dyskretny wystarczy do dokładnej enumeracji w Pythonie, bez danych empirycznych i sprzętu. Przed T02 potwierdzić, czy pełny tekst Caputo lub prace cytujące analizują taki sam mechanizm kompensacji pominięć i strat. Nie używać częstości z badań kittingowych jako kalibracji bez odrębnego uzasadnienia.
+Wykonalność: mały model dyskretny wystarczy do dokładnej enumeracji w Pythonie, bez danych empirycznych i sprzętu. [Repozytorium autorów](https://ricerca.univaq.it/handle/11697/121611) oraz dostępne części wersji wydawcy potwierdzają analizę kosztów w łańcuchu dostarczania i poprawiania zestawów. Opisane w nich drzewo zdarzeń śledzi źródła i naprawę błędów; nasz model oblicza wartość informacji warunkowo przy wspólnym odczycie netto. Przed decyzją o zgłoszeniu sprawdzić, czy pełny tekst Caputo lub prace cytujące formalizują ten sam mechanizm kompensacji pominięć i strat. Nie używać częstości z badań kittingowych jako kalibracji bez odrębnego uzasadnienia.

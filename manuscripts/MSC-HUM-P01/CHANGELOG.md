@@ -1,5 +1,9 @@
 # Changelog
 
+## Manuskrypt 1.0.0 (2026-12-08)
+
+- Po GO właściciela zawężono pytanie do wartości dodatkowego odczytu przy wspólnym bilansie części. Zamrożono siatkę przed obliczeniami, wykonano dokładną enumerację, włączono wyniki i ograniczenia do tekstu. Odbiór naukowy pozostaje otwarty.
+
 ## Szkic 0.2.0 i plan realizacji 0.3.0 (2026-12-07)
 
 - E4.0: zsynchronizowano hipotezę, komparatory, jednostkę analizy, metryki i ograniczenia wnioskowania; doprecyzowano kryteria audytu nowości i zredagowano LaTeX. Zachowano IDEA_HOLD.

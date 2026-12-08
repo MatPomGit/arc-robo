@@ -1,32 +1,11 @@
-# Plan badania MSC-HUM-P01
+# Badanie MSC-HUM-P01
 
-Wersja 0.2.0, 2026-12-07. Właściciel naukowy: Mateusz Pomianek.
+Wersja 1.0.0, 2026-12-08. Właściciel naukowy: Mateusz Pomianek.
 
-## Pytanie badawcze
+**Pytanie.** Kiedy warto kupić dodatkowy odczyt, jeśli ten sam bilans części może występować przy montażu poprawnym i przy pominiętej operacji?
 
-Czy probabilistyczna kontrola bilansu części obniża koszt błędów montażowych względem prostych reguł?
+**Model.** Bilans to suma zapasu i pominięcia pomniejszona o stratę. Sygnał zależy od stanu pominięcia i jest obserwowany po opłaceniu. Porównano pięć reguł na tych samych stanach modelu, oddzielnie przy właściwych rozkładach i przy stałym priorze.
 
-## Hipoteza i metoda
+**Wynik główny.** Różnica oczekiwanego łącznego kosztu odczytu, przeoczeń i fałszywych alarmów w jednostkach znormalizowanych na montaż. Jednostką zestawienia jest konfiguracja modelu. Wyniki dodatkowe: częstość odczytu, warunkowa częstość przeoczeń oraz warunkowa częstość fałszywych alarmów.
 
-A posterior-risk inspection policy is expected to lower mean total cost relative to prespecified count-based policies in some model regimes, including sensitivity to prior misspecification.
-
-The proposed simulation compares always-inspect, never-inspect, count-threshold and posterior-risk policies on matched assembly scenarios containing spare, omitted and lost components. Optional sensor fusion is contingent on the novelty audit and is assessed separately with matched information access.
-
-## Wynik główny i analiza
-
-Jednostka analizy: One independent assembly scenario.
-
-Wynik główny: Expected total inspection and assembly-error cost per assembly (normalized cost units per assembly).
-
-Wyniki dodatkowe:
-- Undetected assembly error rate (proportion).
-- False alarm rate among error-free assemblies (proportion).
-- Inspection rate (proportion).
-
-Paired scenario-level cost differences quantify performance; exact enumeration of small state spaces verifies posterior calculations. Sensitivity analysis varies prior probabilities, observation error and cost ratios.
-
-## Granice wnioskowania
-
-Simulated ground truth is reserved for scoring and independent checks. The model represents component accounting rather than physical assembly certification.
-
-Badanie obliczeniowe w Pythonie, bez rekrutacji i aparatury. Parametry liczbowe, liczba replikacji, koszty, progi i reguły decyzji wymagają zamrożenia w protokole po audycie nowości. Status IDEA_HOLD; wykonanie badań wymaga GO. Brak wyników.
+Parametry, kontrasty i kontrolę modelu określa [protokół](protocol/protocol.md), przy użyciu [zamrożonej siatki](protocol/frozen.json). Wykonanie opisuje [manifest wyników](results/manifest.json). Wyniki są warunkowe względem założeń i nie pochodzą z pomiaru stanowiska.
