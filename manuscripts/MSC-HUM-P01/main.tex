@@ -8,7 +8,7 @@
 \setlength{\textfloatsep}{12pt plus 2pt minus 3pt}
 \title{The Leftover Screw Paradox: When Does an Operation-Specific Check Pay for Itself?}
 \author{Mateusz Pomianek}
-\date{Version 1.2.2, 8 December 2026}
+\date{Version 1.3.0, 8 December 2026}
 % scientific_owner: Mateusz Pomianek (MatPomGit)
 \begin{document}
 \maketitle
@@ -18,7 +18,7 @@ A leftover fastener is compatible with both a complete and an incomplete assembl
 \noindent\textbf{Keywords:} assembly verification; component balance; inspection cost; value of information; sensitivity analysis
 
 \section{Introduction}
-Automotive kit preparation can introduce errors in component type, count, position and condition \citep{fager2021}. Cost models trace corrective actions across kit preparation, delivery and assembly \citep{caputo2017}. These studies motivate the costs and failure modes considered here. The present analysis addresses a narrower decision after assembly: whether a net count alone supports an alarm, and when information about the executed operation is worth acquiring. We separate two questions: whether the omission can be determined from the count, and whether a further observation improves the decision enough to cover its cost. The balance collisions follow from the observation map, and the acquisition rule is a direct application of established value-of-information analysis \citep{howard1966,difrancesco2021}. The contribution of this study is a bounded engineering case analysis: it quantifies how misspecified process frequencies can reverse a selective inspection advantage and distinguishes excess cost attributable to the acquisition choice from excess cost attributable to the alarm chosen conditional on that acquisition choice. The study makes no priority claim for the decision rule or the algebraic decomposition.
+A screw left after assembly may be an intentional spare or evidence of an omitted fastening operation. Conversely, loss of an unused component may conceal an omission. This is the leftover screw paradox: identical observations can represent different assembly outcomes. The decision to acquire additional evidence and the decision to raise an alarm are distinct. Automotive kit preparation can introduce errors in component type, count, position and condition \citep{fager2021}. Cost models trace corrective actions across kit preparation, delivery and assembly \citep{caputo2017}. These studies motivate the costs and failure modes considered here. The present analysis addresses a narrower decision after assembly: whether a net count alone supports an alarm, and when information about the executed operation is worth acquiring. We separate two questions: whether the omission can be determined from the count, and whether a further observation improves the decision enough to cover its cost. The balance collisions follow from the observation map, and the acquisition rule is a direct application of established value-of-information analysis \citep{howard1966,difrancesco2021}. The contribution of this study is a bounded engineering case analysis: it quantifies how misspecified process frequencies can reverse a selective inspection advantage and distinguishes excess cost attributable to the acquisition choice from excess cost attributable to the alarm chosen conditional on that acquisition choice. The study makes no priority claim for the decision rule or the algebraic decomposition.
 
 
 \subsection{Position relative to assembly inspection}
@@ -28,13 +28,41 @@ The information collected in assembly quality assurance can describe either the 
 First, which latent states share the same count, and when can additional information change the least-cost action? Second, when do selective, always-on and balance-only inspection differ in paired modeled cost? Third, for a policy designed from fixed frequencies, is excess loss associated with the purchase decision, the alarm decision, or both? We address the third question by diagnosing a previously specified grid after the primary evaluation.
 
 \section{Model and acquisition rule}
-Let $S$, $M$, and $D$ indicate the presence of a spare, an omitted operation, and a lost part. Each is binary. The observed balance is $L=S+M-D$. A negative balance denotes a shortage, not a negative number of counted parts. The desired diagnosis is $M$, not $D$. The state $(0,0,0)$ and the state $(0,1,1)$ both produce $L=0$, with different omission outcomes. Likewise, $(1,0,0)$ and $(0,1,0)$ both produce $L=1$. If count readings depend on the latent state only through $L$, repeated conditionally independent readings still cannot distinguish states with the same balance. This is a property of the observation map, separate from the frequency of collisions.
+Let $S$, $M$, and $D$ indicate the presence of a spare, an omitted operation, and a lost part. Each is binary. The observed balance is $L=S+M-D$. The balance is a signed discrepancy indicator in an abstract accounting model, rather than a physical count of unused fasteners. A negative balance denotes a recorded shortage. In particular, $(S,M,D)=(0,0,1)$ represents a loss contribution despite completion of the target operation; it is not feasible in a closed single-fastener station without replenishment. The independent binary model does not impose closed material-flow constraints. Applying it to such a station requires a different admissible state space. The desired diagnosis is $M$, not $D$. The state $(0,0,0)$ and the state $(0,1,1)$ both produce $L=0$, with different omission outcomes. Likewise, $(1,0,0)$ and $(0,1,0)$ both produce $L=1$. If count readings depend on the latent state only through $L$, repeated conditionally independent readings still cannot distinguish states with the same balance. This is a property of the observation map, separate from the frequency of collisions.
 
-Write $p_l=P(M=1\mid L=l)$ and define the cost of a missed omission as $C_M$ and the cost of a false alarm as $C_F$. The minimum conditional loss of using the count alone is
+The eight latent states are shown in Table~\ref{tab:states}. For positive-mass balance classes, $L=-1$ identifies $M=0$ and $L=2$ identifies $M=1$, whereas the intermediate classes can be ambiguous.
+\begin{table}[htbp]
+\centering
+\caption{Latent states of the abstract discrepancy model, grouped by balance.}
+\label{tab:states}
+\begin{tabular}{rrrr}
+\toprule
+$L$ & $S$ & $M$ & $D$\\
+\midrule
+-1&0&0&1\\
+0&0&0&0\\
+0&0&1&1\\
+0&1&0&1\\
+1&0&1&0\\
+1&1&0&0\\
+1&1&1&1\\
+2&1&1&0\\
+\bottomrule
+\end{tabular}
+\end{table}
+Write $p_l=P(M=1\mid L=l)$ and define the cost of a missed omission as $C_M$ and the cost of a false alarm as $C_F$. Acceptance incurs $C_M$ only when an omission is present; an alarm incurs $C_F$ only when the operation is complete. For $P(L=l)>0$, the conditional omission probability is
+\[
+p_l=\frac{\sum_{s,d:\,s+1-d=l}P(S=s,M=1,D=d)}{P(L=l)}.
+\]
+The minimum conditional loss of using the count alone is
 \[
   r(p_l)=\min\left\{C_Mp_l,\ C_F(1-p_l)\right\}.
 \]
-An operation-specific signal $Y$ has accuracy $P(Y=M\mid M)=a$ and is independent of $S,D$ conditional on $M$. The cost of observing it is $c$. After observing $l$, the maximum justified price is:
+An operation-specific signal $Y$ has accuracy $P(Y=M\mid M)=a$ and is independent of $S,D$ conditional on $M$. The signal has equal sensitivity and specificity $a$. The cost of observing it is $c$. Its positive and negative readings update the omission probability to, respectively, \[
+\frac{ap_l}{ap_l+(1-a)(1-p_l)},\qquad
+\frac{(1-a)p_l}{(1-a)p_l+a(1-p_l)}.
+\]
+These expressions apply only to readings of positive probability; zero-mass branches contribute zero to expected loss. The value of information is the expected reduction in diagnostic loss before paying for the reading. After observing $l$, the maximum justified price is:
 \[
   v(l)=r(p_l)-
   \sum_{y\in\{0,1\}}P(Y=y\mid L=l)\,r\big(P(M=1\mid L=l,Y=y)\big).
@@ -49,7 +77,7 @@ For positive error costs, the best alarm decision from the balance raises an ala
 \[
     \frac{c}{C_M}<p_l<1-\frac{c}{C_F}.
 \]
-The interval is empty when $c\ge C_MC_F/(C_M+C_F)$. This characterization identifies both boundaries: low-risk assemblies may be accepted and high-risk assemblies flagged directly, without paying for information. The upper boundary is important because a failure probability close to one may justify an alarm before any second reading. An imperfect signal has a lower ceiling for the same posterior, since its optimal terminal decision still incurs nonnegative expected loss.
+The interval is empty when $c\ge C_MC_F/(C_M+C_F)$. This characterization identifies both boundaries: low-risk assemblies may be accepted and high-risk assemblies flagged directly, without paying for information. The upper boundary is important because a failure probability close to one may justify an alarm before any second reading. An imperfect signal has a ceiling no greater than that of a perfect signal for the same posterior, since its optimal terminal decision still incurs nonnegative expected loss.
 \begin{figure}[htbp]
 \centering
 \setlength{\unitlength}{0.95mm}
@@ -115,7 +143,7 @@ Let $R_l(j)$ be the true conditional loss of acquisition choice $j\in\{0,1\}$ wh
  &\quad+\underbrace{\widehat R_l(\hat j_l)-R_l(\hat j_l)}_{\text{terminal regret}} .
 \end{split}
 \]
-Both terms are nonnegative. They are averaged over the true probabilities of the observed balances. The reference here is calibrated selective inspection, not either fixed-prior baseline. The decomposition measures the cost gap relative to that reference under the stipulated true world; it does not estimate causal contributions in a factory.
+The first term measures the cost of choosing whether to read, assuming an optimal subsequent alarm; the second measures the additional cost of the actual alarm rule conditional on that acquisition choice. Both terms are nonnegative. They are averaged over the true probabilities of the observed balances. The reference here is calibrated selective inspection, not either fixed-prior baseline. The decomposition measures the cost gap relative to that reference under the stipulated true world; it does not estimate causal contributions in a factory.
 
 The diagnostic map groups the same 972 fixed-prior configurations by signal accuracy and read price, with 81 combinations of spare, omission and loss rates and missed-omission cost per cell. It counts strict cost increases relative to each fixed-prior comparator. No policies, parameters or cost metrics were chosen anew. All regret identities were checked with exact rational arithmetic before output rounding.
 
@@ -207,7 +235,7 @@ The binary balance model assumes independent causes, single components and a cor
 
 
 \subsection{Use in an assembly audit}
-An operational evaluation would start by defining what the count measures at the assembly boundary and recording deliberate spares separately where possible. A sample with direct confirmation of the operation could then establish how often ambiguous counts hide omissions and how frequently each candidate observation gives a wrong verdict. Separating this reference audit from the routine count avoids treating agreement with the count as independent evidence. The decision to sample, inspect or escalate should also include the local price of interruption and consequences of missed omissions. The toy model does not supply these values.
+An operational evaluation would start by defining what the count measures at the assembly boundary and recording deliberate spares separately where possible. A sample with direct confirmation of the operation could then establish how often ambiguous counts hide omissions and how frequently each candidate observation gives a wrong verdict. Separating this reference audit from the routine count avoids treating agreement with the count as independent evidence. The decision to sample, inspect or escalate should also include the local price of interruption and consequences of missed omissions. These parameters require local empirical estimation.
 
 A balance-only rule makes sense where an existing process prevents the ambiguous states, or where the added observation is too costly relative to the available evidence. The examples identify two reasons to evaluate a different rule: paying for a signal that cannot improve an already identifying count, and failing to read the signal where cancellations leave the count apparently normal. An expensive error does not automatically make either rule economical; its effect depends on the state probabilities and on whether information changes the action.
 
