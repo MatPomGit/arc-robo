@@ -189,12 +189,14 @@ Fixed prior & Always read & 690 & 252 & 30 & $-1.563$ to $0.600$ \\
 
 
 \subsection{Where selective inspection costs more}
-Figure~\ref{fig:diagnostic} shows that the comparison depends on both the price and the baseline. With an uninformative signal, the fixed-prior rule never reads and therefore ties the balance-only rule. For accuracy $0.8$ and any of prices 0, 0.02 and 0.1, 21 of the 81 configurations are worse than balance-only. The failures at zero price show that the expense of acquiring the signal is insufficient to explain all increases in cost: a fixed-prior terminal alarm can become worse after conditioning on the imperfect signal. With a perfect signal, the number of cases worse than balance-only increases from 0 to 27 across the tested prices. This pattern characterizes the evaluated parameter grid.
+Figure~\ref{fig:diagnostic} shows that the comparison depends on both the price and the baseline. With an uninformative signal, the fixed-prior rule never reads and therefore ties the balance-only rule. For accuracy $0.8$ and any of prices 0, 0.02 and 0.1, 21 of the 81 configurations are worse than balance-only. The failures at zero price show that the expense of acquiring the signal is insufficient to explain all increases in cost: a fixed-prior terminal alarm can become worse after conditioning on the imperfect signal. With a perfect signal, the number of cases worse than balance-only increases from 0 to 27 across the tested prices. This pattern characterizes the evaluated parameter grid. The lower panel distinguishes frequency from severity: with perfect information at price 0.3, the maximum excess cost is 0.140 against balance-only but 1.563 against always-read, despite fewer adverse configurations against the latter baseline.
 
 \begin{figure}[htbp]
 \centering
 \input{figures/fixed-prior-harm.tex}
-\caption{Number of configurations in which selective inspection designed with the fixed prior has a strictly higher expected cost than (A) fixed-prior balance-only inspection or (B) fixed-prior always-read inspection. Each cell represents 81 configurations; both panels use the same grayscale and exact counts. The totals across the 972 configurations are 116 and 30, respectively.}
+\par\medskip
+\input{figures/harm-magnitude.tex}
+\caption{Number of configurations in which selective inspection designed with the fixed prior has a strictly higher expected cost than (A) fixed-prior balance-only inspection or (B) fixed-prior always-read inspection. Each cell represents 81 configurations; both panels use the same grayscale and exact counts. The totals across the 972 configurations are 116 and 30, respectively. The lower panel reports the maximum positive excess cost in each cell, rounded to three decimal places.}
 \label{fig:diagnostic}
 \end{figure}
 
