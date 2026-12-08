@@ -1,12 +1,12 @@
 # Roadmap: MSC-HUM-P04 · Nauka o produktywnym bałaganie
 
-Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja planu 0.3.0, 2026-12-07. Status: IDEA_HOLD. Cel: Ocena kompromisu pomiędzy kosztem organizacji stanowiska i kosztem odnajdywania komponentów.
+Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja planu 0.4.0, 2026-12-08. Status: IDEA_HOLD. Cel: Ocena kompromisu pomiędzy kosztem organizacji stanowiska i kosztem odnajdywania komponentów.
 
 Źródła zakresu: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex). Niniejszy plik jest kanonicznym rejestrem wykonawczym. Wszystkie ścieżki artefaktów w tabeli są docelowymi ścieżkami w obrębie manuskryptu; katalogi tworzy się dopiero podczas realizacji odpowiednich zadań.
 
 | ID | Zadanie | Mierzalny rezultat i kryterium odbioru | Planowany artefakt | Zależność | Stan | Dowód ukończenia |
 | --- | --- | --- | --- | --- | --- | --- |
-| T01 | Audyt literatury: assembly workstation design, slotting, tool retrieval, 5S i dynamic storage assignment. | Macierz źródeł i sprawdzona luka względem statycznego rozmieszczenia oraz okresowej reorganizacji; decyzja GO/NO-GO. Rejestr baz, dokładnych zapytań i dat, identyfikatorów źródeł, najbliższego komparatora oraz falsyfikowalnego wkładu; samo dopasowanie tematyczne nie uzasadnia GO. | protocol/novelty.md | brak | NOT_RUN | NOT_RUN |
+| T01 | Audyt literatury: assembly workstation design, slotting, tool retrieval, 5S i dynamic storage assignment. | Macierz źródeł i sprawdzona luka względem statycznego rozmieszczenia oraz okresowej reorganizacji; decyzja GO/NO-GO. Rejestr baz, dokładnych zapytań i dat, identyfikatorów źródeł, najbliższego komparatora oraz falsyfikowalnego wkładu; samo dopasowanie tematyczne nie uzasadnia GO. | protocol/novelty.md | brak | BLOCKED | [Audyt i rekomendacja](protocol/novelty.md); decyzja GO/NO-GO właściciela nieodnotowana |
 | T02 | Zdefiniować stanowisko, miejsca, częstotliwości pobrań, koszty wyszukiwania i relokacji. | Estymand: różnica całkowitego czasu obsługi niezależnego obciążenia; rozdzielone koszty i jawny model informacji. | protocol/protocol.md | T01 + GO właściciela | BLOCKED | NOT_RUN |
 | T03 | Wyprowadzić przypadki graniczne optymalnego rozmieszczenia i progu reorganizacji. | Sprawdzenie zerowych kosztów relokacji, jednorodnego popytu, statycznego rozkładu i małych układów przez enumerację. | analysis/model.py, tests/test_model.py | T02 | BLOCKED | NOT_RUN |
 | T04 | Zaimplementować symulację zdarzeń dyskretnych: brak porządkowania, okresowe pełne porządkowanie, statyczny układ częstotliwościowy i adaptacja selektywna. | Zachowany bilans komponentów, identyczne żądania pobrań, brak wglądu w przyszły popyt, także dla statycznego układu częstotliwościowego; testy kosztów i zajętości. | analysis/simulate.py, tests/test_simulate.py | T03 | BLOCKED | NOT_RUN |
@@ -23,4 +23,4 @@ Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja planu 0.3.0, 2026-12-
 - T06–T09: raportować także wyniki zerowe i niekorzystne. Dowód zadania zawiera rzeczywistą ścieżkę, SHA oraz wynik testu lub odbioru. Zgłoszenie artykułu i publikacja Pages wymagają osobnej zgody.
 - Issues służą wyłącznie konkretnym usterkom, blokadom i wspólnym zależnościom. E0–E8 opisuje wykonanie zadania, nie zastępuje jego ID.
 
-Następne dopuszczalne zadanie: T01. Wszystkie dowody pozostają NOT_RUN.
+Następne dopuszczalne zadanie: domknąć T01. NO-GO w obecnej postaci. Sama opłacalność selektywnego porządkowania jest już badana w okresowym rozmieszczaniu zapasów. T02 pozostaje zablokowane.

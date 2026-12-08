@@ -1,0 +1,69 @@
+{
+  "version": "1.0.0",
+  "arithmetic": "exact rational; CSV values rounded to nine decimal places",
+  "metrics_rows": 1944,
+  "groups": {
+    "calibrated": {
+      "gain_vs_balance": {
+        "better": 367,
+        "tie": 605,
+        "worse": 0,
+        "minimum": "0.000000000",
+        "maximum": "0.615000000"
+      },
+      "gain_vs_always_read": {
+        "better": 729,
+        "tie": 243,
+        "worse": 0,
+        "minimum": "0.000000000",
+        "maximum": "0.300000000"
+      }
+    },
+    "fixed_prior": {
+      "gain_vs_balance": {
+        "better": 360,
+        "tie": 496,
+        "worse": 116,
+        "minimum": "-0.330000000",
+        "maximum": "1.800000000"
+      },
+      "gain_vs_always_read": {
+        "better": 690,
+        "tie": 252,
+        "worse": 30,
+        "minimum": "-1.563000000",
+        "maximum": "0.600000000"
+      }
+    }
+  },
+  "worst_fixed_prior": {
+    "gain_vs_balance": {
+      "gain": "-0.330000000",
+      "scenario": {
+        "spare": "0",
+        "omission": "0.3",
+        "loss": "0",
+        "accuracy": "0.8",
+        "miss_cost": "5",
+        "read_cost": "0.1"
+      }
+    },
+    "gain_vs_always_read": {
+      "gain": "-1.563000000",
+      "scenario": {
+        "spare": "0",
+        "omission": "0.3",
+        "loss": "0.3",
+        "accuracy": "1",
+        "miss_cost": "20",
+        "read_cost": "0.3"
+      }
+    }
+  },
+  "sha256": {
+    "frozen.json": "bbeed8ec34727ae161dc7843b0cb8097a280d3452ecc5a008b9e5aeef97bb5a9",
+    "simulate.py": "49b5e009fa9b35ca052f62e143ff46ed4000575eed2d253bc68e320199f61609",
+    "model.py": "87c6d8c4f68b88d3bb3c27807538504753007272daf2d01c92ec0f640dfbe841",
+    "metrics.csv": "083bc0e1951679b811d6dfade46b9272cab8b643c98e3b773bffd7b00e9bcf3c"
+  }
+}

@@ -1,20 +1,112 @@
-\documentclass[11pt,a4paper]{article}
-\usepackage[T1]{fontenc}
-\usepackage{lmodern}
-\usepackage[margin=27mm]{geometry}
-\title{The Leftover Screw Paradox: A Probabilistic Approach to Assembly Completeness Verification}
+\documentclass[10pt,a4paper]{article}
+\usepackage{iftex}
+\ifPDFTeX\usepackage[T1]{fontenc}\usepackage{lmodern}\fi
+\usepackage[margin=25mm]{geometry}
+\usepackage{amsmath,booktabs}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
+\setlength{\textfloatsep}{12pt plus 2pt minus 3pt}
+\title{The Leftover Screw Paradox: When Does an Independent Check Pay for Itself?}
 \author{Mateusz Pomianek}
-\date{Version 0.2.0, 7 December 2026}
+\date{Version 1.0.0, 8 December 2026}
 % scientific_owner: Mateusz Pomianek (MatPomGit)
 \begin{document}
 \maketitle
 \begin{abstract}
-A component left over after assembly may indicate an intentional spare, an omitted operation, or an ambiguous component balance. The proposed simulation compares always-inspect, never-inspect, count-threshold and posterior-risk policies on matched assembly scenarios containing spare, omitted and lost components. Optional sensor fusion is contingent on the novelty audit and is assessed separately with matched information access. The proposed primary endpoint is expected total inspection and assembly-error cost per assembly.
+A leftover fastener is compatible with both a complete and an incomplete assembly. We formalize this ambiguity through a component balance that combines spare parts, omissions, and losses. A conditionally independent check is worthwhile when its price is below the expected reduction in decision loss. Exact enumeration compared five inspection policies across 972 synthetic scenarios under both calibrated and fixed-prior assumptions. With calibrated probabilities, selective inspection lowered cost in 367 scenarios relative to a balance-only decision and tied in the remaining 605. With a fixed prior, it lowered cost in 360 scenarios but increased it in 116. The result identifies when a second check is useful and shows why a threshold computed from inaccurate frequencies can be costly. The estimates describe a finite computational model; they are not physical inspection performance estimates.
 \end{abstract}
-\section{Research question and hypothesis}
-A posterior-risk inspection policy is expected to lower mean total cost relative to prespecified count-based policies in some model regimes, including sensitivity to prior misspecification.
-\section{Proposed method}
-Paired scenario-level cost differences quantify performance; exact enumeration of small state spaces verifies posterior calculations. Sensitivity analysis varies prior probabilities, observation error and cost ratios. The independent unit of analysis is one independent assembly scenario. Secondary endpoints comprise undetected assembly error rate, false alarm rate among error-free assemblies, inspection rate.
-\section{Scope}
-The planned evaluation uses computational experiments in Python. Simulated ground truth is reserved for scoring and independent checks. The model represents component accounting rather than physical assembly certification.
+\noindent\textbf{Keywords:} assembly verification; component balance; inspection cost; value of information; sensitivity analysis
+
+\section{Introduction}
+Automotive kit preparation can introduce errors in component type, count, position and condition \citep{fager2021}. Cost models trace corrective actions across kit preparation, delivery and assembly \citep{caputo2017}. These studies motivate the costs and failure modes considered here. The present analysis addresses a narrower decision after assembly: whether a net count alone supports an alarm, and when information about the executed operation is worth acquiring. We separate two questions: whether the omission can be determined from the count, and whether a further observation improves the decision enough to cover its cost. The decision rule uses standard value-of-information analysis \citep{howard1966}; the contribution is its application to a component-count ambiguity and a comparison under calibrated and misspecified probabilities.
+
+\section{Model and acquisition rule}
+Let $S$, $M$, and $D$ indicate the presence of a spare, an omitted operation, and a lost part. Each is binary. The observed balance is $L=S+M-D$. A negative balance denotes a shortage, not a negative number of counted parts. The desired diagnosis is $M$, not $D$. The state $(0,0,0)$ and the state $(0,1,1)$ both produce $L=0$, with different omission outcomes. Likewise, $(1,0,0)$ and $(0,1,0)$ both produce $L=1$. If count readings depend on the latent state only through $L$, repeated conditionally independent readings still cannot distinguish states with the same balance. This is a property of the observation map, separate from the frequency of collisions.
+
+Write $p_l=P(M=1\mid L=l)$ and define the cost of a missed omission as $C_M$ and the cost of a false alarm as $C_F$. The minimum conditional loss of using the count alone is
+\[
+  r(p_l)=\min\left\{C_Mp_l,\ C_F(1-p_l)\right\}.
+\]
+An operation-specific signal $Y$ has accuracy $P(Y=M\mid M)=a$ and is independent of $S,D$ conditional on $M$. The cost of observing it is $c$. The maximum justified price after observing $l$ is
+\[
+  v(l)=r(p_l)-
+  \sum_{y\in\{0,1\}}P(Y=y\mid L=l)\,r\big(P(M=1\mid L=l,Y=y)\big).
+\]
+The selective policy buys when $c<v(l)$ and otherwise uses the count alone. After the purchase it chooses the lower-loss alarm decision at the updated probability. For $a=1$, the posterior loss after reading is zero and $v(l)=r(p_l)$. For $a=0.5$, the signal is uninformative and $v(l)=0$. Figure~\ref{fig:price} shows the perfect-signal case under equal error costs. Under the assumed model the selective policy takes the less expensive of the two optimized conditional actions for every $l$. Thus it cannot exceed the expected cost of either optimized fixed acquisition choice when evaluated using that same model. We examine whether this protection survives changes in the true state distribution within a specified stress grid.
+
+\begin{figure}[htbp]
+\centering
+\setlength{\unitlength}{0.85mm}
+\begin{picture}(112,61)(-10,-9)
+  \put(0,0){\vector(1,0){89}}
+  \put(0,0){\vector(0,1){45}}
+  \put(0,0){\line(1,1){40}}
+  \put(40,40){\line(1,-1){40}}
+  \multiput(0,8)(4,0){21}{\line(1,0){2}}
+  \put(82,8){\makebox(0,0)[l]{\scriptsize Price $0.1$}}
+  \put(0,40){\line(-1,0){2}}
+  \put(-2,40){\makebox(0,0)[r]{\scriptsize $0.5$}}
+  \put(0,-3){\makebox(0,0){\scriptsize $0$}}
+  \put(40,-3){\makebox(0,0){\scriptsize $0.5$}}
+  \put(80,-3){\makebox(0,0){\scriptsize $1$}}
+  \put(40,-8){\makebox(0,0){\small Omission probability after count, $p_l$}}
+  \put(0,48){\makebox(0,0)[l]{\small Maximum price (normalized cost units)}}
+\end{picture}
+\caption{Analytical price ceiling for a perfect operation signal with equal unit losses. A price of $0.1$ justifies acquisition for $0.1<p_l<0.9$; equality does not trigger a purchase.}
+\label{fig:price}
+\end{figure}
+
+\section{Computational experiment}
+The modeled population consists of synthetic assembly scenarios. Independent Bernoulli probabilities for a spare, an omission and a loss were respectively $\{0,0.2,0.5\}$, $\{0.02,0.1,0.3\}$, and $\{0,0.05,0.3\}$. Signal accuracy was $\{0.5,0.8,1\}$, $C_M$ was $\{1,5,20\}$, $C_F=1$, and the reading price was $\{0,0.02,0.1,0.3\}$. The factorial design yields 972 scenarios. Under calibration, policies use the generating probabilities. In the fixed-prior stress test all posterior policies instead use $(0.2,0.1,0.05)$ for $(S,M,D)$; costs and signal accuracy remain correctly specified. In both regimes the ground-truth states and signal realizations are identical across policies, and a policy obtains the signal only if it pays for it.
+
+We compare selective reading with optimized balance-only and always-read decisions, a descriptive count alarm ($L\ne0$), and a no-alarm rule. The endpoint is the expected sum of reading, missed-omission and false-alarm costs per assembly. Secondary outputs are reading rate, the miss rate conditional on an omission, and the false-alarm rate conditional on no omission. Exact rational arithmetic sums the same 16 states per scenario. The grid was specified before evaluation. Tie-breaking favors no alarm and no purchase. Exhaustive enumeration of small decision trees and the perfect and uninformative signal limits verify implementation. The scenario counts are descriptive, not frequencies inferred from a population. Computation can be reproduced from the frozen configuration, Python source and hashed output manifest.
+
+\section{Results}
+Table~\ref{tab:contrast} shows the signs and ranges of the primary contrasts. A positive gain means the selective option cost less. The absence of calibrated penalties follows from minimizing conditional risk, rather than providing evidence of field superiority. The fixed-prior test reveals sensitivity: relative to balance-only, costs rose in 116 scenarios and by up to 0.330 normalized units per assembly. Relative to always-read, costs rose in 30 scenarios and by up to 1.563 units. In the latter worst case the true omission and loss probabilities were each 0.3, the spare probability was zero, the signal was perfect, the missed-omission cost was 20 and the signal price was 0.3.
+
+\begin{table}[htbp]
+\centering
+\caption{Selective-reading cost gain (comparator minus selective), normalized units per assembly. Each row summarizes 972 matched scenarios.}
+\label{tab:contrast}
+\small
+\begin{tabular}{llrrrl}
+\toprule
+Beliefs & Comparator & Better & Tied & Worse & Gain range \\
+\midrule
+Calibrated & Balance only & 367 & 605 & 0 & $0$ to $0.615$ \\
+Calibrated & Always read & 729 & 243 & 0 & $0$ to $0.300$ \\
+Fixed prior & Balance only & 360 & 496 & 116 & $-0.330$ to $1.800$ \\
+Fixed prior & Always read & 690 & 252 & 30 & $-1.563$ to $0.600$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion}
+A discrepancy can motivate an inspection, but equality between observed and planned counts does not certify completion. A lost part can cancel the count effect of a missed operation, while a spare can mimic one. The gate for a second observation therefore depends on the posterior cost after the count, not on the sign of the discrepancy alone. The comparison to optimized fixed policies shows that both inspection price and prior accuracy matter. A large penalty under the fixed-prior policy is compatible with a perfect secondary signal, because an inaccurate prior can prevent the signal from being acquired.
+
+The binary balance model assumes independent causes, single components and a correctly specified signal accuracy. Actual assembly processes can have several parts per operation, dependent causes, inspection delays and errors that are not represented by count or omission. The analysis does not estimate any of these parameters, certify equipment, nor establish realized savings. An application would require evidence about the local prevalence of compensated omissions, the cost of checking and the signal's conditional error rates. The complete grid and both calibrated and misspecified costs are retained to support reassessment under different assumptions.
+
+\section{Conclusion}
+A component count can have the same value after a complete and an incomplete assembly. Acquiring a second observation pays when the reduction in expected decision loss exceeds its price. Under misspecified cause probabilities this decision can cost more than either always inspecting or relying on the count alone, so the acquisition threshold should be assessed against plausible changes in the underlying process.
+
+\begin{thebibliography}{99}
+\raggedright
+\small
+\bibitem[Caputo et al.(2017)]{caputo2017}
+Caputo, A. C., Pelagagge, P. M., \& Salini, P. (2017).
+Modelling human errors and quality issues in kitting processes for assembly lines feeding.
+\textit{Computers \& Industrial Engineering, 111}, 492--506.
+\href{https://doi.org/10.1016/j.cie.2017.04.004}{https://doi.org/10.1016/j.cie.2017.04.004}
+
+\bibitem[Fager et al.(2021)]{fager2021}
+Fager, P., Hanson, R., Medbo, L., \& Johansson, M. I. (2021).
+Links between kit quality and kit preparation design.
+\textit{International Journal of Production Research, 59}(18), 5525--5539.
+\href{https://doi.org/10.1080/00207543.2020.1785035}{https://doi.org/10.1080/00207543.2020.1785035}
+
+\bibitem[Howard(1966)]{howard1966}
+Howard, R. A. (1966). Information value theory.
+\textit{IEEE Transactions on Systems Science and Cybernetics, 2}(1), 22--26.
+\href{https://doi.org/10.1109/TSSC.1966.300074}{https://doi.org/10.1109/TSSC.1966.300074}
+\end{thebibliography}
 \end{document}

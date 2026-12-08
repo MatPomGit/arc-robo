@@ -1,12 +1,12 @@
 # Roadmap: MSC-HUM-P02 · Problem zaginionej skarpetki
 
-Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja planu 0.3.0, 2026-12-07. Status: IDEA_HOLD. Cel: Optymalizacja kompletowania par elementów przy brakach i niejednoznacznych deskryptorach.
+Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja planu 0.4.0, 2026-12-08. Status: IDEA_HOLD. Cel: Optymalizacja kompletowania par elementów przy brakach i niejednoznacznych deskryptorach.
 
 Źródła zakresu: [study.md](study.md), [study.yaml](study.yaml), [main.tex](main.tex). Niniejszy plik jest kanonicznym rejestrem wykonawczym. Wszystkie ścieżki artefaktów w tabeli są docelowymi ścieżkami w obrębie manuskryptu; katalogi tworzy się dopiero podczas realizacji odpowiednich zadań.
 
 | ID | Zadanie | Mierzalny rezultat i kryterium odbioru | Planowany artefakt | Zależność | Stan | Dowód ukończenia |
 | --- | --- | --- | --- | --- | --- | --- |
-| T01 | Audyt literatury: partial matching, assignment with rejection, record linkage, kitting i pair matching. | Macierz źródeł; sprawdzenie nowości poza algorytmem węgierskim i prostym dodaniem węzłów fikcyjnych; decyzja GO/NO-GO. Rejestr baz, dokładnych zapytań i dat, identyfikatorów źródeł, najbliższego komparatora oraz falsyfikowalnego wkładu; samo dopasowanie tematyczne nie uzasadnia GO. | protocol/novelty.md | brak | NOT_RUN | NOT_RUN |
+| T01 | Audyt literatury: partial matching, assignment with rejection, record linkage, kitting i pair matching. | Macierz źródeł; sprawdzenie nowości poza algorytmem węgierskim i prostym dodaniem węzłów fikcyjnych; decyzja GO/NO-GO. Rejestr baz, dokładnych zapytań i dat, identyfikatorów źródeł, najbliższego komparatora oraz falsyfikowalnego wkładu; samo dopasowanie tematyczne nie uzasadnia GO. | protocol/novelty.md | brak | BLOCKED | [Audyt i rekomendacja](protocol/novelty.md); decyzja GO/NO-GO właściciela nieodnotowana |
 | T02 | Zdefiniować generator partii z ukrytymi identyfikatorami par, brakami i zaszumionymi deskryptorami. | Koszt błędnej pary i odrzucenia, jednostka partia, estymand: różnica kosztu partii; niezależna prawda referencyjna. | protocol/protocol.md | T01 + GO właściciela | BLOCKED | NOT_RUN |
 | T03 | Sformalizować dopuszczalne dopasowania i koszt pozostawienia elementu bez pary. | Dla ogólnego zbioru użyć nieskierowanego dopasowania o rozłącznych krawędziach; model dwudzielny wyłącznie przy rzeczywistym podziale klas. Enumeracja małych przypadków weryfikuje optimum funkcji obserwowalnej; odrębny orakl z prawdziwymi parami stanowi uprzywilejowaną dolną granicę kosztu. | analysis/model.py, tests/test_matching.py | T02 | BLOCKED | NOT_RUN |
 | T04 | Porównać dopasowanie zachłanne, dopasowanie maksymalnej liczności z optymalizacją wspólnej punktacji obserwowalnej oraz globalne dopasowanie z opcjonalnym odrzuceniem. | Wspólny graf dopuszczalnych krawędzi i punktacja; rozliczyć strukturalnie niesparowane elementy. Testy partii nieparzystych, grafów bez doskonałego dopasowania, duplikatów i pustych zbiorów. | analysis/simulate.py, tests/test_simulate.py | T03 | BLOCKED | NOT_RUN |
@@ -23,4 +23,4 @@ Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja planu 0.3.0, 2026-12-
 - T06–T09: raportować także wyniki zerowe i niekorzystne. Dowód zadania zawiera rzeczywistą ścieżkę, SHA oraz wynik testu lub odbioru. Zgłoszenie artykułu i publikacja Pages wymagają osobnej zgody.
 - Issues służą wyłącznie konkretnym usterkom, blokadom i wspólnym zależnościom. E0–E8 opisuje wykonanie zadania, nie zastępuje jego ID.
 
-Następne dopuszczalne zadanie: T01. Wszystkie dowody pozostają NOT_RUN.
+Następne dopuszczalne zadanie: domknąć T01. NO-GO w obecnej postaci. Zachować HOLD i zawęzić pytanie przed powrotem do T01. T02 pozostaje zablokowane.
