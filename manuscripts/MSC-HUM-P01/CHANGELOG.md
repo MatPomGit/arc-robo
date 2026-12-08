@@ -1,5 +1,9 @@
 # Changelog
 
+## Manuskrypt 1.4.1 (2026-12-08, roboczy)
+
+- Korekta V01–V05: oznaczenia paneli rysunku 3, rozmieszczenie obiektów pływających, opis osi rysunku 5, legenda rysunku 1 oraz odstępy w panelu nadmiernego kosztu. Zsynchronizowano źródła i generatory oraz rozszerzono CI o kontrolę wszystkich rycin. Zamrożony protokół, model i wyniki bez zmian. Ponowny odbiór PDF oczekuje.
+
 ## Manuskrypt 1.4.0 (2026-12-08, roboczy)
 
 - Uzupełniono interpretację materialną bilansu o ewidencjonowane pobrania zastępcze, podano jawne wzory posteriorów dla L=0 i L=1, uzasadniono nominalny prior, rozróżniono wyniki analityczne i obliczeniowe, rozszerzono porównanie z czterema pracami o inspekcji i skrócono dyskusję. Zaktualizowano rycinę 1. Protokół, model obliczeniowy i wyniki zamrożone bez zmian. Odbiór techniczny i naukowy oczekują.
