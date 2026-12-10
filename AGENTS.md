@@ -41,3 +41,11 @@ Dostarcz wykonywalny `run.sh` do dwukliku; deleguje do launchera `.venv` i domy�
 ## Plan realizacji manuskryptu
 
 Przed pracą nad MSC odczytaj jego kanoniczny plan, aktualne study.md, dokumentację, Issues i PR. Zachowaj istniejący plan, jeśli spełnia kontrakt; w przeciwnym razie uzupełnij go, preferując `manuscripts/MSC-*/ROADMAP.md` w repozytorium właściciela. ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów. Issues tylko dla konkretnych usterek, blokad i wspólnych zależności, bez osobnego epiku dla artykułu. Plan zawiera indywidualne zadania w kolejności zależności, identyfikatory, status, mierzalny rezultat, kryterium odbioru, dowód ukończenia oraz następne dopuszczalne zadanie. Oddziel audyt nowości, metodologię, narzędzia, pilotaż, badanie, analizę i redakcję według potrzeb pracy; nie wymuszaj etapów nieadekwatnych. Dla IDEA/HOLD najpierw ustal wykonalność i GO/NO-GO; nie uruchamiaj pomiarów ani nie zmieniaj statusu bez zgody. Wybieraj pierwsze nieukończone zadanie z dostępnymi zależnościami i uprawnieniami; E0–E8 opisuje cykl wykonania, nie zastępuje planu naukowego. Aktualizuj dowody i stan w kanonicznym źródle w tym samym PR. Dla submodułów pracuj u właściciela, nie kopiuj planu. Brak dostępu oznacz UNAVAILABLE, brak dowodu NOT_RUN. Nie ujawniaj prywatnych planów w publicznych repozytoriach ani Pages.
+
+## Wkład naukowy (2026-12-10)
+
+W planach i audytach wszystkich artykułów oceniaj udokumentowaną wartość naukową zamiast bezwzględnej nowości. Wkładem może być przyrost wiedzy, rozszerzenie lub porównanie metod, replikacja, walidacja, analiza ograniczeń albo zastosowanie metody w innym kontekście.
+
+Wskaż źródła, podobieństwa, pytanie badawcze i adekwatną metodę. Ogranicz wnioski do dowodów i zachowaj odrębność publikacji. Sama zbieżność z literaturą nie uzasadnia blokady. Oceń ponownie blokady oparte wyłącznie na nowości. Uzasadnij decyzję przed przejściem do pierwszego dopuszczalnego zadania.
+
+Wymogi metodologiczne, etyczne, bezpieczeństwa, uprawnień, CI i publikacji pozostają w mocy. Ocena wkładu nie potwierdza wyników ani nie zastępuje zgody na pomiary, scalenie lub publikację.
