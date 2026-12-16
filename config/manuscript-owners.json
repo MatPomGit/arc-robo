@@ -3,6 +3,16 @@
   "notes": "Exactly one canonical owner per position. External plans are stored in the owning project; archived prospective designs are not competing canonical manuscripts. Transfer receipts record the original Git blob SHA, verified against merged source main. Private source access remains optional. Publication/research approval unchanged.",
   "papers": [
     {
+      "id": "MSC-AD-P02",
+      "owner_repository": "MatPomGit/arc-robo",
+      "source_path": "manuscripts/MSC-AD-P02/main.tex",
+      "source_kind": "local_plan",
+      "status": "IDEA_HOLD",
+      "local_plan_path": "manuscripts/MSC-AD-P02/main.tex",
+      "submodule_path": null,
+      "source_snapshot_sha": null
+    },
+    {
       "id": "MSC-AFFECT-P07",
       "owner_repository": "MatPomGit/arc-robo",
       "source_path": "manuscripts/MSC-AFFECT-P07/main.tex",

@@ -1,0 +1,31 @@
+{
+  "id": "MSC-AD-P02",
+  "title": "Robot asystujący osobom z otępieniem w czynnościach życia codziennego",
+  "area": "hri-safety",
+  "research_state": "deferred",
+  "publication_stage": "concept",
+  "relation": "primary",
+  "owner": {
+    "mode": "local",
+    "repository": "MatPomGit/arc-robo",
+    "project_id": null
+  },
+  "manuscript": {
+    "path": "manuscripts/MSC-AD-P02/main.tex",
+    "format": "latex"
+  },
+  "study_plan": "manuscripts/MSC-AD-P02/study.md",
+  "public_listing": false,
+  "public_summary": null,
+  "doi": null,
+  "preprint_url": null,
+  "preregistration_url": null,
+  "publication_url": null,
+  "stage_evidence": null,
+  "schema_version": 3,
+  "dependencies": {
+    "tools": [],
+    "equipment": [],
+    "datasets": []
+  }
+}

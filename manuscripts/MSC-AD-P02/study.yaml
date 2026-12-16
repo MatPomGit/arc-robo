@@ -1,0 +1,44 @@
+{
+  "schema_version": 1,
+  "paper_id": "MSC-AD-P02",
+  "scientific_owner": "Mateusz Pomianek",
+  "study_type": "simulation",
+  "research_question": "Czy robot korzystający z jawnej eskalacji i potwierdzania poleceń ogranicza niebezpieczne interwencje przy zachowaniu samodzielności użytkownika?",
+  "hypotheses": [
+    {
+      "id": "H1",
+      "statement": "Polityka pomocy z potwierdzeniem i eskalacją zmniejsza częstość niewłaściwych interwencji względem stałego harmonogramu przy porównywalnym zakresie pomocy.",
+      "status": "proposed"
+    }
+  ],
+  "design": {
+    "type": "Symulowane, bezpieczne scenariusze czynności domowych; porównać przypomnienia stałe, kontekstowe i kontekstowe z potwierdzaniem. Najpierw model i scenariusze, bez fizycznego wdrożenia.",
+    "unit_of_analysis": "Niezależna replikacja scenariusza; zdarzenia zagnieżdżone",
+    "population": null,
+    "sample_size": null
+  },
+  "outcomes": {
+    "primary": {
+      "name": "Niewłaściwe interwencje na zaplanowaną okazję",
+      "unit": "proporcja",
+      "definition": "Liczba interwencji sprzecznych z uprzednio ustaloną rubryką potrzeb i bezpieczeństwa podzielona przez liczbę okazji."
+    },
+    "secondary": [
+      {
+        "name": "Skuteczne wsparcie, niepotrzebne przerwania i eskalacje do opiekuna",
+        "unit": null,
+        "definition": "Ustalić osobne definicje i sposób raportowania w protokole."
+      }
+    ]
+  },
+  "analysis": {
+    "methods": [
+      "Sparowane symulacje na tych samych scenariuszach; analiza wrażliwości na błędy detekcji i preferencje pomocy. Odrębnie ocenić ryzyko niepodjęcia działania."
+    ],
+    "validation": "Potwierdzić wartość naukową, wykonalność, uprawnienia, kryteria odbioru i wymagane zgody przed zamrożeniem protokołu."
+  },
+  "evidence": {
+    "empirical_results": "not_available",
+    "protocol_frozen": false
+  }
+}
