@@ -72,6 +72,11 @@ Use paired scenario-level bootstrap intervals or a hierarchical binomial model f
 \section{Evidence gates, reproducibility and ethical boundary}
 No deployment to live robot actuation. Require independent monitoring, replayability of all injected faults and a separate hardware safety case if physical trials are proposed. Each study phase will preserve source SHA or release, configuration, labels, independent oracle, random seeds, raw event timing, and an auditable trace from inputs to computed figures. Simulated evidence is distinct from measured hardware outcomes. Participant studies require prior ethical review and consent.
 
+\section{Interpretation of the simulated interface contrast}
+The cited uncertainty-aware recognition work \cite{source1} motivates treating an uncertain gesture estimate as information about the input rather than permission to move. The proposed study instead holds the independent governor fixed and varies only the request interface. This design makes a difference in task completion interpretable as a difference between interface policies under the tested simulation conditions. It does not isolate a contribution from a changed motion planner or establish conformity with the requirements discussed in \cite{source2}.
+
+Report the request, interface decision and episode outcome as distinct events. Conflicting or unavailable observations may increase abstentions without changing the count of safety violations, and a reduction in unsafe requests may coincide with reduced completion. Matching fault traces across interface conditions makes these trade-offs visible without attributing differences in the frequency of disturbances to the interface. Inference is limited to the defined simulation envelope and does not justify relaxing the independent governor.
+
 \section{Results}
 The proposed simulation and optional human feasibility pilot have not supplied results for this manuscript.
 

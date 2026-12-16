@@ -15,6 +15,12 @@ Organizing an assembly workstation consumes time while potentially accelerating 
 Demand-adaptive selective organization is expected to reduce total workload time relative to prespecified fixed organization policies in some heterogeneous demand and relocation-cost regimes.
 \section{Proposed method}
 The proposed analysis would pair policy results within each independently generated retrieval workload. Total time would include initial organization, retrieval and relocation under the prespecified terminal condition. Analytical limiting cases and enumeration for small layouts would check the model; sensitivity analyses would vary demand concentration, layout and relocation cost. Secondary outcomes include retrieval time, relocation time and the number of reorganizations.
+\section{Related work and decision boundary}
+Hausman, Schwarz and Graves (1976, doi:10.1287/mnsc.22.6.629) studied storage assignment in automatic warehousing and provide a precedent for placing frequently requested items in advantageous locations. Here the object of comparison is the total effort over a finite assembly workload, which includes the time spent changing a layout as well as time saved during retrieval. The presence of selective placement alone does not distinguish it from earlier storage models. The comparison asks under which workload and relocation conditions adaptation is worth its cost.
+
+\section{Proposed experiment and interpretation}
+Within one independent workload, policies would receive the same request sequence and account for the same start and endpoint conventions. The static rule would use only prior frequency information; the adaptive rule would update only from requests available at its decision time. Stable demand is a useful diagnostic because differences can arise from initial organization and unnecessary moves even without changes in popularity. When demand shifts, a lower retrieval time could coexist with a higher total if the sequence ends before relocation costs are recovered. Reporting both components exposes that trade-off without treating the simulated workstation as an empirical model of worker search.
+
 \section{Scope}
 The planned evaluation uses computational experiments in Python. The simulation concerns retrieval and organization costs under specified layouts. Empirical conclusions about human ergonomics require separate evidence.
 \end{document}
