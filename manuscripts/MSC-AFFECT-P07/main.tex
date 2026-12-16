@@ -13,7 +13,7 @@
 \maketitle
 
 \begin{abstract}
-Multimodal hand and screen-based gaze observations may simplify teleoperation commands, but ambiguous intent must never bypass an independent motion-safety governor. Can multimodal intent requests increase simulated teleoperation throughput without violating predeclared proximity, speed and collision constraints under ambiguous or missing sensor inputs? The prospective design is as follows: Use a ROS 2 and Gazebo replay or simulation with deterministic speed and distance guards. Represent hand or gaze recognition as a request-only input and inject conflicting commands, packet loss and missing observations. The primary outcome is Count of independently monitored safety-constraint violations per scenario; task completion rate and p99 command-to-abort latency are secondary. The manuscript defines a research question and an evaluation strategy; it does not report experimental estimates.
+Hand gestures and screen-based gaze may simplify teleoperation, but uncertain intent estimates must not bypass an independent motion-safety governor. The proposed ROS 2 and Gazebo evaluation would compare request interfaces under identical governor constraints and inject conflicting commands, packet loss and missing observations. Only configurations with no independently detected safety-constraint violations in the prespecified simulation envelope would qualify for the comparison of task-completion probabilities. Command-to-abort latency at the 99th percentile is a secondary outcome. No experimental estimates are reported.
 \end{abstract}
 
 \section{Introduction}
@@ -29,7 +29,7 @@ The following comparison anchors the scope in selected independently verifiable 
 Difference in task-completion probability between fused and best eligible unimodal interfaces, conditional on independently passing a prespecified safety-invariant test envelope. This planned contrast is the candidate independent contribution. A literature overlap audit must confirm that prior publications have not already demonstrated an equivalent contrast under comparable measurement conditions.
 
 \section{Primary estimand and prospective decision rules}
-Difference in task-completion probability between fused and best eligible unimodal interfaces, conditional on independently passing a prespecified safety-invariant test envelope. Episode-level randomized crossover; safety failures are binary disqualifiers, not evidence of safe operation at population scale. H1 is the primary scientific hypothesis unless the source protocol states a different frozen confirmatory contrast. H2 and H3 are supporting or exploratory until a prospective multiplicity strategy (e.g., Holm adjustment) is selected. Any sample size, quality boundary, non-inferiority margin, effect threshold or confidence limit not grounded in existing evidence is explicitly pending approval before confirmatory evaluation.
+The proposed randomized crossover would compare episode-level task-completion probabilities for the fused interface and the best eligible unimodal interface. A configuration would be ineligible if the independent monitor detected a safety-invariant violation within the prespecified simulation envelope. Passing this gate would not establish safe operation beyond that envelope. H1 is the primary scientific hypothesis unless the source protocol states a different frozen confirmatory contrast. H2 and H3 are supporting or exploratory until a prospective multiplicity strategy (e.g., Holm adjustment) is selected. Any sample size, quality boundary, non-inferiority margin, effect threshold or confidence limit not grounded in existing evidence is explicitly pending approval before confirmatory evaluation.
 
 \section{Detailed scientific scope and novelty boundary}
 The independent scientific contribution is the separation of uncertain human intent inference from a deterministic robot safety governor. Hand and screen-gaze estimates are request-only commands; the governor independently checks separation, speed, deadman and watchdog invariants. This is not a general gesture-classification benchmark or a physical safety certification.
@@ -49,9 +49,9 @@ One scripted task episode; repeated frames and actuator updates remain nested wi
 Versioned ROS 2/Gazebo scenes, request and supervisor logs, independent geometry traces, fixed random seeds, event timestamps and declared device interfaces. Tobii Eye Tracker 5 is a monitor-based tracker; its use depends on verified permission and timing rather than an assumed headset integration. Data and models will be versioned with checksums, licensing information, instrument parameters, selection rules and clock provenance. The held-out test cohort must be independent at the acquisition-session, scene or participant level rather than at the individual frame level.
 
 \subsection{Primary and secondary endpoints}
-The primary estimand is defined as follows: A hard acceptance gate of zero observed independent safety-invariant violations in the defined simulation envelope, followed by the comparative episode-level task-completion probability among configurations meeting that gate.
+The safety gate requires zero violations detected by the independent monitor in the defined simulation envelope. Among configurations that pass this gate, the primary comparison concerns the probability of completing a task episode.
 
-The secondary measurements will be: Unsafe-request rejection, rate of abstention, number of near misses, command recovery, latency p50/p95/p99 and participant workload if ethically collected. The exact numerator, denominator, outcome threshold and permitted exclusions must be fixed in the protocol before inferential analysis.
+Secondary outcomes include unsafe-request rejection, abstention rate, number of near misses, command recovery and the p50, p95 and p99 latency quantiles. The optional human pilot may also assess workload if approved. The exact numerator, denominator, outcome threshold and permitted exclusions must be fixed in the protocol before inferential analysis.
 
 \section{Planned experiments and research sequence}
 \subsection{A. Command and hazard contract}
@@ -73,7 +73,7 @@ Use paired scenario-level bootstrap intervals or a hierarchical binomial model f
 No deployment to live robot actuation. Require independent monitoring, replayability of all injected faults and a separate hardware safety case if physical trials are proposed. Each study phase will preserve source SHA or release, configuration, labels, independent oracle, random seeds, raw event timing, and an auditable trace from inputs to computed figures. Simulated evidence is distinct from measured hardware outcomes. Participant studies require prior ethical review and consent.
 
 \section{Results}
-Empirical results, tables and uncertainty intervals will be incorporated after execution of the documented evaluation protocol and independent verification of the input evidence.
+The proposed simulation and optional human feasibility pilot have not supplied results for this manuscript.
 
 \section{Discussion}
 The planned comparison is intended to determine whether the proposed mechanism yields an identifiable gain over the stated controls. Interpretation must distinguish failure of a scientific hypothesis from an incomplete implementation, and should describe practical operating conditions under which conclusions remain valid.

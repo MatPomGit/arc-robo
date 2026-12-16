@@ -13,7 +13,7 @@
 \maketitle
 
 \begin{abstract}
-Operator decisions about mission completion can be tested using inspection reports that either conceal or explicitly expose missing and mismatched visual evidence. Does a structured evidence-and-omissions report reduce false acceptance of incomplete inspection missions compared with a success notification or binary status? The prospective design is as follows: Generate independently labelled complete, incomplete and wrong-object cases from versioned offline RVI fixtures. Randomize report presentation across declarative, binary and evidence-explicit formats with balanced information volume. The primary outcome is False-acceptance proportion among objectively incomplete missions, measured at the mission-decision level. The manuscript defines a research question and an evaluation strategy; it does not report experimental estimates.
+The proposed experiment would test whether a structured report that identifies inspection evidence and omissions reduces false acceptance of incomplete missions. Independently labelled offline cases would cover complete missions, incomplete missions and wrong-object evidence. Participants would see declarative, binary-status or evidence-explicit reports matched for information volume. The primary outcome is the proportion of objectively incomplete missions that participants accept as complete. No experimental estimates are reported.
 \end{abstract}
 
 \section{Introduction}
@@ -29,7 +29,7 @@ The following comparison anchors the scope in selected independently verifiable 
 Marginal difference in false acceptance of objectively incomplete inspection missions between evidence-explicit and information-length-controlled status reports. This planned contrast is the candidate independent contribution. A literature overlap audit must confirm that prior publications have not already demonstrated an equivalent contrast under comparable measurement conditions.
 
 \section{Primary estimand and prospective decision rules}
-Marginal difference in false acceptance of objectively incomplete inspection missions between evidence-explicit and information-length-controlled status reports. Use participant/case crossed effects, a prespecified non-inferiority margin for true completion acceptance and an ethics-approved pilot to set precision and sample size. H1 is the primary scientific hypothesis unless the source protocol states a different frozen confirmatory contrast. H2 and H3 are supporting or exploratory until a prospective multiplicity strategy (e.g., Holm adjustment) is selected. Any sample size, quality boundary, non-inferiority margin, effect threshold or confidence limit not grounded in existing evidence is explicitly pending approval before confirmatory evaluation.
+The primary estimand is the marginal difference in false-acceptance probability between evidence-explicit reports and control reports matched for information volume, evaluated among objectively incomplete missions. The planned analysis would account for crossed participant and mission effects. Correct acceptance of complete missions would be evaluated against a prespecified non-inferiority margin; an ethics-approved pilot would inform the precision target and sample size. H1 is the primary scientific hypothesis unless the source protocol states a different frozen confirmatory contrast. H2 and H3 are supporting or exploratory until a prospective multiplicity strategy (e.g., Holm adjustment) is selected. Any sample size, quality boundary, non-inferiority margin, effect threshold or confidence limit not grounded in existing evidence is explicitly pending approval before confirmatory evaluation.
 
 \section{Detailed scientific scope and novelty boundary}
 The human endpoint is erroneous acceptance of an objectively unfinished robot inspection mission. The visual report can provide an unqualified completion message, binary status, or a provenance-linked inventory of required photographs and omissions. Mission truth is computed independently of what the interface shows. The study does not estimate objective robot inspection success or camera quality.
@@ -49,9 +49,9 @@ One participant-by-mission decision; participant and case are crossed clustering
 Immutable offline RVI manifests, independent required-shot truth, versioned screenshots and report-generation code, randomized case and display assignments, consent-approved decision logs. Data and models will be versioned with checksums, licensing information, instrument parameters, selection rules and clock provenance. The held-out test cohort must be independent at the acquisition-session, scene or participant level rather than at the individual frame level.
 
 \subsection{Primary and secondary endpoints}
-The primary estimand is defined as follows: False-acceptance rate among objectively incomplete mission cases, defined as the count of accepted incomplete cases divided by all evaluated incomplete cases.
+Within a report condition, the false-acceptance proportion is the number of decisions accepting an objectively incomplete mission divided by the total number of evaluated decisions on objectively incomplete missions.
 
-The secondary measurements will be: True acceptance of complete cases, wrong-object error identification, decision time, confidence calibration and cognitive workload if justified. The exact numerator, denominator, outcome threshold and permitted exclusions must be fixed in the protocol before inferential analysis.
+Secondary measures include correct acceptance of complete missions, identification of wrong-object errors, decision time and confidence calibration. Cognitive workload would be included if justified. The exact numerator, denominator, outcome threshold and permitted exclusions must be fixed in the protocol before inferential analysis.
 
 \section{Planned experiments and research sequence}
 \subsection{A. Inspection fixture ground truth}
@@ -64,7 +64,7 @@ Build a browser viewer with response time and confidence capture. Assess compreh
 Randomize report variant and mission case in a balanced incomplete block. Prevent the same participant from seeing the same mission in more than one display format. Collect accept/reject, confidence and latency after required consent.
 
 \subsection{D. Independent confirmatory analysis}
-Compare false acceptance on incomplete cases while also reporting true acceptance on complete cases and effects by error type. Analyse a text-length-matched control to rule out verbosity as the only explanatory mechanism.
+Compare false acceptance on incomplete cases while also reporting true acceptance on complete cases and effects by error type. Use the text-length-matched control to assess whether report length alone explains any observed difference.
 
 \section{Comparative design and statistical inference}
 Use a mixed-effects logistic model with participant and mission effects, reporting marginal risk differences. Predefine the primary evidence-rich versus strongest report-control contrast, an information-volume control and a non-inferiority margin for complete missions. When human participants or independent trajectories are needed, their number must follow a documented power simulation or precision calculation after a feasible pilot. Report uncertainty, negative results and sensitivity to failure strata. Thresholds, model configurations and exclusion criteria must be frozen before final testing.
@@ -73,7 +73,7 @@ Use a mixed-effects logistic model with participant and mission effects, reporti
 Requires prior ethics/consent approvals for human decisions. Scenarios remain browser-based offline fixtures and do not imply Unitree G1 motion or physical inspection results. Each study phase will preserve source SHA or release, configuration, labels, independent oracle, random seeds, raw event timing, and an auditable trace from inputs to computed figures. Simulated evidence is distinct from measured hardware outcomes. Participant studies require prior ethical review and consent.
 
 \section{Results}
-Empirical results, tables and uncertainty intervals will be incorporated after execution of the documented evaluation protocol and independent verification of the input evidence.
+No participant outcomes or effect estimates are reported. The offline fixtures specify mission truth for the proposed evaluation; they are not observations of operator decisions.
 
 \section{Discussion}
 The planned comparison is intended to determine whether the proposed mechanism yields an identifiable gain over the stated controls. Interpretation must distinguish failure of a scientific hypothesis from an incomplete implementation, and should describe practical operating conditions under which conclusions remain valid.

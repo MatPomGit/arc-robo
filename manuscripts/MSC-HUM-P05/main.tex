@@ -14,7 +14,7 @@ Intentional idling may reduce changeovers in automated assembly at the expense o
 \section{Research question and hypothesis}
 State-dependent waiting is expected to reduce mean job cost relative to immediate dispatch and fixed batching in some setup-cost and arrival regimes while meeting prespecified delay constraints.
 \section{Proposed method}
-Paired replication-level cost differences, throughput, tail latency and delay violations characterize performance. Exact small-instance schedules supply an offline lower bound rather than an online comparator; sensitivity analysis varies arrival intensity, setup costs and waiting penalties. The independent unit of analysis is one independently generated job-arrival replication. Secondary endpoints comprise throughput, 95th percentile job latency, changeover count, latency limit violation rate.
+The proposed analysis would compare policies on the same job-arrival sequence in each independent replication. The primary cost comparison would account for queue drainage under the default finite-workload design. Exact schedules for small instances would provide an offline lower bound, not an online comparator. Sensitivity analyses would vary arrival intensity, setup costs and waiting penalties. Secondary outcomes include throughput, the 95th percentile of job latency, the number of changeovers and the rate of delay-limit violations.
 \section{Scope}
 The planned evaluation uses computational experiments in Python. Online policies share the same information about arrivals and cannot access future jobs. The study assesses simulated scheduling, with physical robotic performance outside its current scope.
 \end{document}
