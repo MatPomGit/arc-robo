@@ -15,6 +15,12 @@ Intentional idling may reduce changeovers in automated assembly at the expense o
 State-dependent waiting is expected to reduce mean job cost relative to immediate dispatch and fixed batching in some setup-cost and arrival regimes while meeting prespecified delay constraints.
 \section{Proposed method}
 The proposed analysis would compare policies on the same job-arrival sequence in each independent replication. The primary cost comparison would account for queue drainage under the default finite-workload design. Exact schedules for small instances would provide an offline lower bound, not an online comparator. Sensitivity analyses would vary arrival intensity, setup costs and waiting penalties. Secondary outcomes include throughput, the 95th percentile of job latency, the number of changeovers and the rate of delay-limit violations.
+\section{Batch service and the cost of waiting}
+Deb and Serfozo (1973, doi:10.2307/1426040) studied the control of batch size and service timing for a batch-service queue. Intentional waiting is therefore an established scheduling option. In this application the relevant contrast is the cost of idle time and latency against setup costs on finite assembly traces. A result would establish where a specified policy performs better under those modeled constraints, not that strategic inactivity is a new scheduling principle.
+
+\section{Proposed comparison and diagnostic cases}
+Each independent arrival sequence would serve all online policies, and the final jobs would remain in the accounting until the queue drains. Distinguish the cost components so that a lower mean cost cannot conceal failure to meet the delay constraint. A low setup-cost regime tests whether any batching advantage survives when saving transitions matters little. A sparse-arrival regime exposes latency costs when a second compatible job is slow to arrive. On small instances an offline optimum may quantify the remaining cost gap, but advance knowledge of arrivals makes it unsuitable as a deployable baseline.
+
 \section{Scope}
 The planned evaluation uses computational experiments in Python. Online policies share the same information about arrivals and cannot access future jobs. The study assesses simulated scheduling, with physical robotic performance outside its current scope.
 \end{document}

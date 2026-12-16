@@ -15,6 +15,12 @@ Consulting assembly instructions consumes time but may reduce the expected cost 
 Risk-adaptive consultation is expected to reduce expected episode time relative to always-read and never-read strategies in some heterogeneous task graphs, accounting for incomplete episodes.
 \section{Proposed method}
 The proposed analysis would compare total time for the same simulated assembly episode across policies, including any penalty for non-completion. Analytical break-even conditions would complement the paired contrasts. Enumeration or dynamic programming would provide a check on small task graphs; sensitivity analyses would vary instruction effectiveness, task dependencies and error in the risk estimates. Secondary outcomes include consultation time, rework time and the proportion of episodes completed.
+\section{Instruction consultation as an information decision}
+Howard's account of information value (1966, doi:10.1109/TSSC.1966.300074) evaluates information by its consequences for a decision, not simply by how much uncertainty it removes. An instruction can be informative yet have negligible operational value when the step is unlikely to fail or a failure is inexpensive to reverse. Conversely, guidance at a dependency bottleneck may prevent rework on several successor steps. The contribution sought here is a comparison under explicit dependency and failure accounting, rather than a new general principle of information value.
+
+\section{Proposed comparison and diagnostic cases}
+The same generated task graph and exogenous draws would underpin all consultation policies; one policy's realized failures would not become inputs to another policy. The analysis would pair episode totals, separating consultation from downstream rework and unfinished-episode penalties. A graph of independent steps provides a reference for the local break-even comparison. A graph with a shared prerequisite illustrates where identical local error probabilities may have different downstream consequences. At equal overall time, the decomposition can distinguish a policy that spends time reading from one that spends it recovering. This planned contrast addresses model dependence and does not establish how people actually use instructions.
+
 \section{Scope}
 The planned evaluation uses computational experiments in Python. The model supports conclusions about simulated policies, while claims about actual human reading behavior require independent empirical evidence.
 \end{document}
