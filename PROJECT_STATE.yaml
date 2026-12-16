@@ -5,8 +5,8 @@
   "scientific_owner": "Mateusz Pomianek",
   "phase": "integrated_portfolio",
   "projects_registered": 4,
-  "papers_registered": 37,
-  "local_papers": 8,
+  "papers_registered": 38,
+  "local_papers": 9,
   "external_papers": 29,
   "applications": 3,
   "libraries": 2,
@@ -74,6 +74,16 @@
     }
   ],
   "papers": [
+    {
+      "id": "MSC-AD-P02",
+      "owner_repository": "MatPomGit/arc-robo",
+      "status": "IDEA_HOLD",
+      "status_basis": "ARC portfolio declaration",
+      "source_snapshot_sha": null,
+      "source_path": "manuscripts/MSC-AD-P02/main.tex",
+      "submodule_path": null,
+      "source_state": null
+    },
     {
       "id": "MSC-AFFECT-P07",
       "owner_repository": "MatPomGit/arc-robo",

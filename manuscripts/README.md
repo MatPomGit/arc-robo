@@ -1,9 +1,10 @@
 # Manuskrypty i koncepcje badawcze ARC Robo
 
-37 pozycji: 8 lokalnych i 29 w czterech repozytoriach źródłowych podłączonych jako submoduły. Jeden kanoniczny właściciel każdej pozycji. [Rejestr aktualnych właścicieli i migawki](../config/manuscript-owners.json) oraz [historyczny manifest](source_manifest.json) zachowują pochodzenie. Katalog obejmuje przeniesione historyczne plany oraz nowe lokalne koncepcje MSC-HUM; statusy określają bieżącą gotowość, niezależnie od pochodzenia. Prywatne źródła wymagają uprawnień.
+38 pozycji: 9 lokalnych i 29 w czterech repozytoriach źródłowych podłączonych jako submoduły. Jeden kanoniczny właściciel każdej pozycji. [Rejestr aktualnych właścicieli i migawki](../config/manuscript-owners.json) oraz [historyczny manifest](source_manifest.json) zachowują pochodzenie. Katalog obejmuje przeniesione historyczne plany oraz nowe lokalne koncepcje MSC-HUM i MSC-AD; statusy określają bieżącą gotowość, niezależnie od pochodzenia. Prywatne źródła wymagają uprawnień.
 
 | Identyfikator | Temat | Status | Źródło kanoniczne |
 | --- | --- | --- | --- |
+| MSC-AD-P02 | Robot asystujący osobom z otępieniem w czynnościach życia codziennego | `IDEA_HOLD` | [main.tex](MSC-AD-P02/main.tex) |
 | MSC-AFFECT-P07 | Intencje dłoni i gaze dla bezpiecznej teleoperacji robota | `PLANNED` | [main.tex](MSC-AFFECT-P07/main.tex) |
 | MSC-HRI-P01 | Scenowe pola ryzyka dla wielu osób w predykcyjnym bezpieczeństwie humanoida | `PLANNED` | [main.tex](https://github.com/MatPomGit/msc-hri-safety/blob/1840a7416f80fc612c7c4ac3d451cc2858c0202a/manuscripts/MSC-HRI-P01/main.tex) |
 | MSC-HRI-P02 | Estymacja świadomości, intencji i adresata interakcji człowiek-humanoid | `PLANNED` | [main.tex](https://github.com/MatPomGit/msc-hri-safety/blob/1840a7416f80fc612c7c4ac3d451cc2858c0202a/manuscripts/MSC-HRI-P02/main.tex) |
