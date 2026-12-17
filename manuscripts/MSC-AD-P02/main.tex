@@ -38,6 +38,14 @@ Wspomaganie czynności codziennych wymaga rozróżnienia potrzeby pomocy, prefer
 Dla $N$ zaplanowanych okazji wskaźnik niewłaściwych interwencji wynosi $R=N^{-1}\sum_t I_t$, gdzie $I_t$ oznacza naruszenie wcześniej ustalonej rubryki. Odrębny wskaźnik pominięcia wymaganej pomocy należy obliczać względem okazji wymagających interwencji. Zakres pomocy i liczba próśb o potwierdzenie są raportowane osobno. Trzy polityki należy uruchamiać na identycznych scenariuszach i porównywalnych realizacjach zakłóceń. Analiza wrażliwości obejmuje błędy obserwacji, różne preferencje i częstość sytuacji wymagających pomocy. Wskaźniki są właściwościami modelu symulacyjnego; nie stanowią pomiaru autonomii ani bezpieczeństwa klinicznego.
 \section{Hipotezy mechanistyczne i wkład naukowy}
 Mechanizm projektowanej polityki polega na ograniczeniu interwencji podejmowanych przy niepewnej potrzebie pomocy. Dla polityki $\pi$ można opisać kompromis wektorem $(R_{\pi},M_{\pi},C_{\pi})$, gdzie składniki oznaczają ryzyko niewłaściwej interwencji, ryzyko pominięcia wymaganej pomocy i zakres pomocy. Redukcja pierwszego składnika przez całkowite wycofanie pomocy nie stanowi sukcesu. Hipoteza wymaga porównania przy wspólnym osiągalnym zakresie pomocy i raportowania pominięć. Wkład względem przeglądów \cite{abdi2018,yu2022} dotyczy kontrolowanego benchmarku polityk, nie klinicznej skuteczności robota. Model nie reprezentuje zweryfikowanej autonomii pacjenta.
+\section{Plan analiz statystycznych (SAP)}
+\subsection{Operacjonalizacja zmiennych}
+Niewłaściwa interwencja na okazję (0/1); trzy polityki; scenariusz, potrzeba pomocy i zakłócenia. Drugorzędowo pominięcie wymaganej pomocy, zakres pomocy i liczba potwierdzeń.
+\subsection{Hipotezy i estymandy}
+$H_0:\Delta=0$, $H_1:\Delta\ne0$ dla sparowanej różnicy ryzyka polityki kontekstowej z potwierdzeniem względem stałej; oczekiwany kierunek ujemny. Bootstrap całych scenariuszy, z zachowaniem par. Porównanie trzeciej polityki jako dodatkowe; korekta Holma dla rodziny potwierdzających kontrastów dodatkowych, jeśli zostaną zadeklarowane.
+\subsection{Planowanie liczebności}
+Referencyjna precyzja niezależnego ryzyka przy połowie szerokości 95\% CI równej 0,03 wymaga 385, 683, 897 okazji dla ryzyka 0,10, 0,20, 0,30. Siatka 400, 700, 900 stanowi punkt startowy, nie liczbę niezależnych scenariuszy. Docelowa liczba replikacji zależy od wariancji sparowanego kontrastu i błędu Monte Carlo.
+Przyjęto dwustronne $\alpha=0{,}05$, moc docelową 0,80 i 95\% przedziały ufności. Analizy drugorzędowe są eksploracyjne, chyba że wcześniej określono rodzinę hipotez potwierdzających. Przed badaniem należy zamrozić reguły analizy, wersje oprogramowania i ziarna losowe.
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}
