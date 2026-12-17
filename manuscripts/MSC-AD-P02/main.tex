@@ -18,6 +18,10 @@ Czy robot korzystający z jawnej eskalacji i potwierdzania poleceń ogranicza ni
 Polityka pomocy z potwierdzeniem i eskalacją zmniejsza częstość niewłaściwych interwencji względem stałego harmonogramu przy porównywalnym zakresie pomocy.
 \section{Proponowana metoda}
 Symulowane, bezpieczne scenariusze czynności domowych; porównać przypomnienia stałe, kontekstowe i kontekstowe z potwierdzaniem. Najpierw model i scenariusze, bez fizycznego wdrożenia. Badanie symulacyjne bez uczestników.
+\subsection{Procedura symulacyjna}
+Rejestr scenariuszy określa etapy czynności, ukrytą potrzebę pomocy, preferencje i zakłócenia obserwacji. Porównuje się przypomnienia stałe, kontekstowe oraz kontekstowe z potwierdzeniem na tych samych scenariuszach i wspólnych realizacjach losowych. Rubryka bezpieczeństwa jest ustalana niezależnie od polityk. Scenariusze strojenia i testowania pozostają rozłączne. Nie przewiduje się udziału pacjentów ani fizycznego wdrożenia.
+\subsection{Architektura i analiza}
+Symulator obejmuje generator stanów, model obserwacji, interfejs polityki, model odpowiedzi użytkownika i niezależny ewaluator. Polityka nie ma dostępu do ukrytej etykiety potrzeby pomocy. Dla scenariusza $s$ oblicza się sparowaną różnicę ryzyka $\delta_s=R_{s,A}-R_{s,K}$. Estymand zależy od wcześniej określonego rozkładu scenariuszy; należy raportować średnią różnicę i przedział niepewności z resamplingiem całych scenariuszy. Osobno raportuje się pominięcia wymaganej pomocy i zakres interwencji. Analiza wrażliwości obejmuje błędy detekcji, częstość potrzeby pomocy i model potwierdzania. Liczbę replikacji należy dobrać do wymaganej precyzji Monte Carlo. Wyniki pozostają warunkowe względem założeń symulatora.
 \section{Wskaźnik i analiza}
 Niewłaściwe interwencje na zaplanowaną okazję. Liczba interwencji sprzecznych z uprzednio ustaloną rubryką potrzeb i bezpieczeństwa podzielona przez liczbę okazji. Sparowane symulacje na tych samych scenariuszach; analiza wrażliwości na błędy detekcji i preferencje pomocy. Odrębnie ocenić ryzyko niepodjęcia działania.
 \section{Zakres i ograniczenia}
