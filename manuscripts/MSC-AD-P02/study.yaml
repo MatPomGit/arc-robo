@@ -33,7 +33,8 @@
   },
   "analysis": {
     "methods": [
-      "Sparowane symulacje na tych samych scenariuszach; analiza wrażliwości na błędy detekcji i preferencje pomocy. Odrębnie ocenić ryzyko niepodjęcia działania."
+      "Sparowane symulacje na tych samych scenariuszach; analiza wrażliwości na błędy detekcji i preferencje pomocy. Odrębnie ocenić ryzyko niepodjęcia działania.",
+      "Dedykowana analiza wrażliwości dla właściwego estymandu: zob. study.md."
     ],
     "validation": "Potwierdzić wartość naukową, wykonalność, uprawnienia, kryteria odbioru i wymagane zgody przed zamrożeniem protokołu."
   },
