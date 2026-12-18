@@ -35,3 +35,7 @@ Sparowane symulacje na tych samych scenariuszach; analiza wrażliwości na błę
 Jest to symulacyjna koncepcja polityki HRI, nie zweryfikowany robot opiekuńczy. Nie wolno automatyzować działań medycznych. MSC-AAL-P06 dotyczy alertów opiekunów, a MSC-AD-P01 pamięci użytkownika.
 
 Protokół i etyka: Niepotwierdzone; plan nie upoważnia do rekrutacji, pomiarów ani publikacji. Plan maszynowy: [study.yaml](study.yaml).
+
+## Dedykowana analiza wrażliwości (E1.19)
+
+Kalibracja GLMM E1.18 dotyczy innych punktów końcowych. W dedykowanej symulacji należy generować sparowane trajektorie trzech polityk w tych samych scenariuszach, różnicując częstość potrzeby pomocy, błędne rozpoznanie intencji, brak potwierdzenia i korelację okazji wewnątrz scenariusza. Bootstrap całych scenariuszy musi zachowywać wszystkie trzy polityki; obok ryzyka niewłaściwej interwencji raportować pominiętą pomoc i zakres pomocy. Liczba niezależnych scenariuszy wymaga własnej kalibracji.
