@@ -1,6 +1,6 @@
 # Plan badania MSC-HUM-P04
 
-Wersja 0.2.0, 2026-12-07. Właściciel naukowy: Mateusz Pomianek.
+Wersja 0.3.0, 2026-12-23. Właściciel naukowy: Mateusz Pomianek.
 
 ## Pytanie badawcze
 
@@ -30,3 +30,8 @@ Paired workload-level time differences quantify the trade-off. Analytical limiti
 The simulation concerns retrieval and organization costs under specified layouts. Empirical conclusions about human ergonomics require separate evidence.
 
 Badanie obliczeniowe w Pythonie, bez rekrutacji i aparatury. Parametry liczbowe, liczba replikacji, koszty, progi i reguły decyzji wymagają zamrożenia w protokole po audycie nowości. Status IDEA_HOLD; wykonanie badań wymaga GO. Brak wyników.
+
+
+## Kandydat rozszerzenia T01 (REVISE/HOLD)
+
+Przed akceptacją zakresu rozpatrzyć koszt oczekiwanej korekty błędu pobrania, oddzielnie od pobrania i relokacji. W modelu prospektywnym dodatkowy czas korekty jest warunkowy na pomyłkę; nie stanowi pomiaru ergonomii. Dla pary układów wartość relokacji G = B + Q - M: B to zmiana czasu pobrań, Q zmiana oczekiwanego czasu korekt, M koszt zmiany i różnica kosztów końcowych. Rozważyć politykę zachowawczą, wymagającą dodatniej dolnej granicy G, względem mocnej polityki selektywnej używającej oszacowania punktowego ryzyka, z identycznym zbiorem ruchów i informacją. Przy zerowym wpływie sąsiedztwa wykonać kontrolę ujemną; gdy zbiór niepewności jest singletonem obie polityki muszą się zgadzać. Propozycja robocza: 4/8 miejsc, 40/160 pobrań, stabilny i zmienny rozkład żądań, wspólne ślady i zmienne losowe, koszty końcowe pełnego odtworzenia układu, sparowany estymand czasu na obciążenie i precyzja po pilotażu. Parametry i N pozostają niezamrożone. Uzupełnienie precedensów znajduje się w protocol/novelty.md. Nie uruchomiono eksperymentu, T02 nadal BLOCKED.

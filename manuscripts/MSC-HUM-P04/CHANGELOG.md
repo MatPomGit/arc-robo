@@ -1,5 +1,9 @@
 # Changelog
 
+## Szkic 0.3.0 (2026-12-23)
+
+- Uzupełniono T01: modele kosztu jakości i przedział decyzji relokacji, trzy zweryfikowane źródła (jedno abstrakt), przykłady rachunkowe, mocny komparator i warunkowy plan metodologiczny. REVISE/HOLD; bez uruchamiania badania.
+
 ## Szkic 0.2.0 i plan realizacji 0.3.0 (2026-12-07)
 
 - E4.0: zsynchronizowano hipotezę, komparatory, jednostkę analizy, metryki i ograniczenia wnioskowania; doprecyzowano kryteria audytu nowości i zredagowano LaTeX. Zachowano IDEA_HOLD.

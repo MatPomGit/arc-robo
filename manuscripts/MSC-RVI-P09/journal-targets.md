@@ -15,3 +15,5 @@ Fałszywa akceptacja nieukończonej misji przez operatora przy dopasowanej dług
 ## Warunki zgłoszenia
 
 Zweryfikować nowość, dowody empiryczne lub symulacyjne, odtwarzalność, warunki etyczne i bezpieczeństwo. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat; OA wymaga pokrycia kosztów lub zwolnienia. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+
+23.12.2026: [oficjalna instrukcja IJHCS](https://www.sciencedirect.com/journal/international-journal-of-human-computer-studies/publish/guide-for-authors) potwierdza abstrakt do 250 słów, 1–7 słów kluczowych, 3–5 highlights do 85 znaków oraz edytowalne źródła LaTeX i PDF. Dobór pozostaje warunkowy; nie przygotowano zgłoszenia.

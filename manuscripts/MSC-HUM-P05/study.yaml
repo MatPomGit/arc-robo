@@ -48,7 +48,8 @@
   },
   "analysis": {
     "methods": [
-      "Paired replication-level cost differences, throughput, tail latency and delay violations characterize performance. Exact small-instance schedules supply an offline lower bound rather than an online comparator; sensitivity analysis varies arrival intensity, setup costs and waiting penalties."
+      "Paired replication-level cost differences, throughput, tail latency and delay violations characterize performance. Exact small-instance schedules supply an offline lower bound rather than an online comparator; sensitivity analysis varies arrival intensity, setup costs and waiting penalties.",
+      "Proposed T01 concept: explicit directional setup expenses, total flow-time and discretionary idle cost, divided by admitted jobs after drainage. Paired trace-level comparison including Balance and a matched setup-aware work-conserving policy; separate training/test traces. Cost benefit conditional on frozen delay constraints; replication count after pilot. Analytical illustration only, no simulation or GO."
     ],
     "validation": "Freeze protocol and decision thresholds after novelty and feasibility audit; use fixed seeds, matched inputs and independent limiting-case checks. Online policies share the same information about arrivals and cannot access future jobs. The study assesses simulated scheduling, with physical robotic performance outside its current scope."
   },

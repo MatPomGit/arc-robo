@@ -2,25 +2,153 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage[round,authoryear]{natbib}
+\usepackage[hidelinks]{hyperref}
 \title{To Read or Not to Read: Optimization of Instruction Consultation in Assembly Processes}
 \author{Mateusz Pomianek}
-\date{Version 0.2.0, 7 December 2026}
+\date{Prospective manuscript, version 0.3.0, 23 December 2026}
 % scientific_owner: Mateusz Pomianek (MatPomGit)
 \begin{document}
 \maketitle
 \begin{abstract}
-Consulting assembly instructions consumes time but may reduce the expected cost of errors and rework. The proposed study would compare always-read, never-read and risk-adaptive consultation on matched simulated assembly task graphs, varying instruction time, error probability and rework cost. Before evaluation, the protocol would specify a finite stopping rule and a time or time-equivalent penalty for unfinished episodes. The primary comparison would include all assigned episodes. The proposed primary endpoint is expected total assembly episode time including consultation, rework and prespecified failure handling.
+Consulting assembly instructions consumes time but may avert costly errors. The importance of a given consultation depends not only on the probability of error at the current operation, but also on the work subsequently invalidated by that error. This manuscript defines a finite, directed-acyclic assembly model in which multiple defects can invalidate the same operation. It derives the marginal value of consultation from the union of affected operations and proposes a direct comparison between local-risk and dependency-aware decisions, with exhaustive enumeration as a small-instance reference. The proposed experiments would vary task structure, instruction time, effectiveness, delayed detection and misspecification of estimated risks. The primary endpoint is total episode time, including consultation, rework and a prespecified penalty for incomplete episodes. No experimental measurements or simulation results are reported. The model addresses optional guidance for non-hazardous assembly tasks, not the omission of mandatory instructions or safety checks.
 \end{abstract}
-\section{Research question and hypothesis}
-Risk-adaptive consultation is expected to reduce expected episode time relative to always-read and never-read strategies in some heterogeneous task graphs, accounting for incomplete episodes.
-\section{Proposed method}
-The proposed analysis would compare total time for the same simulated assembly episode across policies, including any penalty for non-completion. Analytical break-even conditions would complement the paired contrasts. Enumeration or dynamic programming would provide a check on small task graphs; sensitivity analyses would vary instruction effectiveness, task dependencies and error in the risk estimates. Secondary outcomes include consultation time, rework time and the proportion of episodes completed.
-\section{Instruction consultation as an information decision}
-Howard's account of information value (1966, doi:10.1109/TSSC.1966.300074) evaluates information by its consequences for a decision, not simply by how much uncertainty it removes. An instruction can be informative yet have negligible operational value when the step is unlikely to fail or a failure is inexpensive to reverse. Conversely, guidance at a dependency bottleneck may prevent rework on several successor steps. The contribution sought here is a comparison under explicit dependency and failure accounting, rather than a new general principle of information value.
 
-\section{Proposed comparison and diagnostic cases}
-The same generated task graph and exogenous draws would underpin all consultation policies; one policy's realized failures would not become inputs to another policy. The analysis would pair episode totals, separating consultation from downstream rework and unfinished-episode penalties. A graph of independent steps provides a reference for the local break-even comparison. A graph with a shared prerequisite illustrates where identical local error probabilities may have different downstream consequences. At equal overall time, the decomposition can distinguish a policy that spends time reading from one that spends it recovering. This planned contrast addresses model dependence and does not establish how people actually use instructions.
+\section{Introduction}
+Reading an instruction is useful only insofar as it contributes to successful task performance. In conventional household or light industrial assembly, an instruction may clarify a part's orientation, reveal a prerequisite for a subsequent operation, or reduce ambiguity between similar components. Making the instruction available, however, does not imply that consulting it at every operation is efficient. When the task is familiar, information retrieval and the transition between the instruction and the workpiece consume time without necessarily preventing an error. When verification is delayed, an initially inexpensive mistake can instead invalidate several otherwise correct operations.
 
-\section{Scope}
-The planned evaluation uses computational experiments in Python. The model supports conclusions about simulated policies, while claims about actual human reading behavior require independent empirical evidence.
+The problem therefore concerns the decision \emph{when} to consult a fixed, correct and available instruction. Instruction design and interface selection are related but separate problems. A person may benefit from an instruction even when another person does not; the present model represents variation in error risk and effectiveness without interpreting those parameters as measured individual cognitive characteristics. The analysis is deliberately limited to optional assistance in benign assembly, such as a flat-pack furniture model or the assembly of interchangeable practice fixtures.
+
+\section{Related research}
+\subsection{Instruction design and selective assistance}
+\citet{agrawala2003} developed visual assembly instructions from geometric and ordering constraints, drawing on experiments concerning the mental representation and usability of assembly procedures. Their work connects assembly planning with the design of instructions. By contrast, the present question holds the content and correctness of the instruction fixed and examines whether incurring the cost of consulting it is justified.
+
+\citet{maier2024} studied evaluation of manual-assembly learning. In a preliminary study their assistance system reduced the detail of instructions after successful performance; in the principal study they kept instructions fixed across five repetitions to permit measurement comparisons. This illustrates both the feasibility of changing assistance and the need to distinguish immediate task performance from the acquisition of competence. The proposed computational model does not measure learning or infer worker expertise from a simulated cycle time.
+
+\citet{mangin2022} converted a hierarchical task model into a partially observable decision process for supportive robot behaviour. Their approach includes replanning and error recovery in a furniture-assembly context. Such planning is a close conceptual comparator: adaptive assistance and structured task representations are already established. The narrower question here is whether the explicit cost of consultation and the overlapping downstream consequences of errors change a decision relative to a local-risk policy. The restriction to a fixed assembly order and optional human consultation also makes exhaustive, independently checked small cases practicable.
+
+\subsection{Decision theory and dependent rework}
+The information-value framework of \citet{howard1966} makes the consequences of uncertainty central to an information-acquisition decision. In the present setting consultation is modeled as an intervention on the probability of an error, rather than a pure observation followed by an independently optimized decision. The elementary break-even condition is a standard expected-cost comparison and is not claimed as a theoretical novelty.
+
+\citet{smith1997} used a work transformation matrix to represent rework induced by interactions between design tasks. Dependency-induced rework is consequently not a novel phenomenon. The proposed contribution is a bounded comparative study of instruction consultation in a finite assembly graph. It explicitly prevents multiple charging of a rework operation affected by more than one defect. It tests not only against the two extreme policies but also against a local expected-cost policy and a simpler graph policy that ignores overlap.
+
+\section{Formal model}
+\subsection{Operations, decisions and observations}
+Let $G=(V,E)$ be a directed acyclic graph of $n$ operations, with an edge $i\to j$ when the correctness of $j$ depends on $i$. The execution order is a fixed topological order shared by all policies, not an optimization variable. For operation $i$, $t_i>0$ is its nominal duration, $r_i\geq0$ its restoration time, and $c_i\geq0$ the additional time spent consulting the instruction. Restoration includes the removal and correct replacement of the affected operation; packaging, material wastage and injury are outside the modeled costs. All three costs are expressed in seconds.
+
+Let $a_i\in\{0,1\}$ denote whether the instruction is consulted. Given the observable task features $x$ and its latent difficulty $z$, the conditional probability of an intrinsic assembly error is $p_i(a_i\mid x,z)$. In the primary idealization, $0\leq p_i(1)\leq p_i(0)\leq1$. Conditional on $x,z$ and the decisions, independent uniforms $U_i$ define the intrinsic error indicators:
+\[
+ F_i=\mathbb{1}\{U_i<p_i(a_i\mid x,z)\}.
+\]
+The generator uses true probabilities to produce outcomes. A deployable comparison uses estimated probabilities $\hat p_i(a)$ derived from the same observation $x$ for every policy; hidden difficulty, future uniforms and realized defects are unavailable at consultation time. Holding estimated risks fixed during the episode makes this a selection policy for a known task, not online learning.
+
+\subsection{Consequences and overlapping repairs}
+Define the inclusive successor set $D_i=\{i\}\cup\{j:i\leadsto j\}$. The core case assumes detection at final verification and no successful recovery before that checkpoint. The set requiring repair is
+\[
+ A(F)=\bigcup_{i:F_i=1}D_i,\qquad
+ R(F)=\sum_{j\in A(F)}r_j .
+\]
+$R(F)$ charges each affected operation once, rather than independently summing the full downstream cost of each defect. The terminal reference check is assumed to identify the intrinsic source errors and all required repairs without error; this optimistic assumption is examined as a limitation, not treated as actual inspection performance. Repairs are deterministic and performed in the same fixed topological order. No new defects are generated during this one repair pass.
+
+In the non-binding time-budget case the full time is
+\[
+ T(a,F)=\sum_{i\in V}(t_i+c_i a_i)+R(F).
+\]
+Let $A_j=\{i:j\in D_i\}$ denote the inclusive prerequisite set. Conditional independence gives
+\begin{equation}
+ \operatorname{E}[T(a,F)\mid x,z]=
+ \sum_{i\in V}(t_i+c_i a_i)+
+ \sum_{j\in V}r_j\left[1-\prod_{i\in A_j}(1-p_i(a_i\mid x,z))\right].
+ \label{eq:expected}
+\end{equation}
+The formula follows by computing the probability that none of the possible source errors affects operation $j$. Marginalizing over shared difficulty is necessary before claiming unconditional independence. A simpler additive downstream approximation replaces the bracket by the sum of error probabilities, and can overstate the expected amount of rework when different causes affect the same operation.
+
+\subsection{Consultation criterion}
+For fixed decisions at the other operations, write $\Delta p_i=p_i(0)-p_i(1)$. The expected time avoided by consulting at $i$, net of consultation, is
+\begin{equation}
+ \Delta_i=\Delta p_i
+ \sum_{j\in D_i}r_j\prod_{k\in A_j\setminus\{i\}}(1-p_k(a_k))-c_i .
+ \label{eq:marginal}
+\end{equation}
+Consultation lowers the expected total time in this conditional model when $\Delta_i>0$. If all operations are independent in the graph, $D_i=\{i\}$ and the criterion becomes $c_i<\Delta p_i r_i$. With a shared downstream operation, the expected benefit of averting one source error depends on the chances that another error would require that operation to be repaired anyway. This introduces an interaction between decisions even if the intrinsic error indicators are conditionally independent. The condition in Eq.~\eqref{eq:marginal} is a single-coordinate comparison, not a proof of global optimality.
+
+\subsection{Illustrative two-operation case}
+Suppose assembly of a bracket ($A$) precedes installation of a shelf ($B$), with $r_A=10$~s and $r_B=20$~s. Use illustrative probabilities $p_A(0)=0.30$, $p_A(1)=0.10$, $p_B(0)=p_B(1)=0.05$ and $c_A=3$~s. The local rule would decline consultation, since $0.20\times10=2$~s is less than $3$~s. The dependency-aware marginal benefit, including the possibility of a separate error at $B$, is
+\[
+ 0.20(10+20\times0.95)-3=2.8~\text{s}.
+\]
+The conditional expected additional time above nominal execution is $9.7$~s without consultation and $6.9$~s with consultation at $A$. These values are deductions from stipulated inputs and are not estimates from a worker, a factory or simulation runs. They exhibit the mechanism that the broader comparison is designed to falsify.
+
+\section{Proposed computational experiment}
+\subsection{Policies and reference}
+All policies receive the same graph, known restoration costs, consultation costs and estimated probabilities. The five prespecified candidate rules are:
+\begin{enumerate}
+\item Never consult: $a_i=0$ for every operation.
+\item Always consult: $a_i=1$ for every operation.
+\item Local risk: consult where $c_i< (\hat p_i(0)-\hat p_i(1))r_i$.
+\item Additive graph risk: use the same test with $r_i$ replaced by $\sum_{j\in D_i}r_j$.
+\item Overlap-aware graph risk: initialize with the local policy and visit operations in fixed topological order. Flip a single decision only when the estimated objective in Eq.~\eqref{eq:expected} decreases; repeat to a fixed point or the proposed limit of ten passes. Resolve ties by retaining the current decision.
+\end{enumerate}
+For graphs of at most eight operations, enumeration of all $2^n$ decision vectors under the same estimated probabilities would provide an exact comparator for the non-binding budget objective. A second enumeration using the true outcome-generating probabilities would quantify the information deficit, not serve as a deployable method. The objective must be checked by independently enumerating the $2^n$ possible vectors of intrinsic errors for small fixtures. With calibrated risks, a non-binding budget and exact objective evaluation, the overlap-aware rule cannot increase this expectation relative to its local initialization. The informative quantity is therefore the magnitude and prevalence of a strict improvement, and its robustness when the estimated model is wrong, rather than a test of the built-in weak dominance. Coordinate descent can terminate at a local optimum; its difference from exhaustive enumeration is an explicit diagnostic.
+
+\subsection{Candidate scenario space}
+Table~\ref{tab:grid} defines candidate levels for a small, reproducible benchmark, to be fixed in the protocol after approval and before any assessment. All numerical values are hypothetical engineering units, not empirical calibrations.
+\begin{table}[htbp]
+\centering
+\caption{Candidate factors for a prospective simulation.}
+\label{tab:grid}
+\small
+\begin{tabular}{p{0.36\linewidth}p{0.55\linewidth}}
+\hline
+Factor & Candidate levels or rule \\
+\hline
+Graph family & Independent, chain, fork, diamond; fixed order \\
+Operations & 4 and 8; larger sizes only in sensitivity analyses \\
+Nominal time & $t_i=10$~s \\
+Restoration time & $r_i/t_i=0.5, 2, 5$ \\
+Consultation time & $c_i/t_i=0.05, 0.3, 0.8$ \\
+Intrinsic error risk & Low $0.05$, mixed $0.05/0.30$, high $0.30$ \\
+Instruction effectiveness & $p_i(1)/p_i(0)=1,0.5,0.2$ \\
+Risk information & Correct estimates, shrinkage toward $0.15$, reversed risk classes \\
+Detection & Final checkpoint; immediate detection as negative control \\
+Time budget & Non-binding; sensitivity at $1.5\sum_i t_i$ and $3\sum_i t_i$ \\
+\hline
+\end{tabular}
+\end{table}
+
+The graph families must contain actual shared or distinct descendants rather than merely differ in node count. The diamond fixture has two branches joining at one operation, which exposes double counting of shared repairs. In mixed-risk scenarios, high-risk operations would be allocated independently of the graph or preferentially to early high-descendant nodes in a separate prespecified stress condition. The generation procedure would report distributions of the number of edges, descendants and expected intrinsic errors, to make structural comparisons interpretable. Policy-specific tuning on the evaluation cases would not be permitted.
+
+\subsection{Accounting and termination}
+A complete episode consists of the nominal pass, any consultation and the final repair pass. Consultation and operation events consume their full declared times. In a budgeted sensitivity condition the episode stops before starting the first event that would exceed the common budget $B$. The terminal score is
+\[
+ Y=T_{\mathrm{elapsed}}+\lambda\mathbb{1}\{\text{incomplete}\},
+\]
+where $\lambda$ is a common time-equivalent failure penalty. Candidate values are $\lambda=B$ and $2B$; their influence on conclusions would be reported expressly rather than optimized. Therefore an incomplete episode cannot disappear from the denominator or be called fast solely because it ends early. Under the primary non-binding budget all episodes complete by construction; completion rate is then a diagnostic. In the sensitivity cases it becomes an indispensable companion to the cost measure. A one-repair-pass model bounds work; it does not represent persistent repair failures.
+
+\subsection{Reproducibility and analysis}
+A planned Python implementation would assign each independent episode an explicit seed. Within that episode all policies would share the same graph, difficulty allocation and intrinsic uniforms. For a fixed policy, lowering an error probability cannot increase the intrinsic error set under this coupling. Realized defects, affected repairs and termination decisions remain policy-specific, so no policy reads information generated by another policy.
+
+Let $Y_{e,g}$ and $Y_{e,l}$ denote total scores for the overlap-aware and local policies on episode $e$. The primary contrast is $\operatorname{E}(Y_g-Y_l)$, in seconds per assigned episode, with negative values favouring overlap-aware selection. The proposed hypotheses are:
+\begin{description}
+\item[H1.] With calibrated risks, nonzero downstream repair costs and delayed detection, the candidate overlap-aware policy reduces mean score relative to the local policy.
+\item[H2.] Its advantage is smaller when immediate detection or independence removes downstream invalidation. The independent graph should yield exactly identical decisions between the local and graph rules.
+\item[H3.] Against the additive graph rule, accounting for shared restoration reduces expected total time in regimes where the additive approximation induces unnecessary consultations. A lower number of consultations alone does not establish a lower total cost.
+\end{description}
+The principal structural comparison would use chain, fork and diamond families with mixed risk, consultation cost $0.3t_i$ and repair time $2t_i$. The remaining factor settings provide a prespecified sensitivity map, not interchangeable hypotheses chosen after seeing favourable outcomes.
+
+Independent episodes are the sampling units. Report paired mean differences, Monte Carlo standard errors and pointwise $95\%$ intervals for individual cells, together with the actual number of episodes, not an interval over individual operations. For the primary contrast, use an equal-weight average of the prespecified graph-family, size and effectiveness cells in which instruction has a nonzero effect. Report the cell-specific estimates and simultaneous or multiplicity-adjusted comparisons for additional confirmatory contrasts; sensitivity maps remain descriptive. The sample size would be set before evaluation using a separate pilot: for a desired Monte Carlo half-width $h$, the estimate $N\geq (1.96s_D/h)^2$ from the pilot paired standard deviation $s_D$ provides a planning rule. A candidate target is $h=0.2$~s per episode, with a predeclared upper computational budget. If that precision is not obtained, report the achieved uncertainty.
+
+Secondary outputs separate time spent consulting, time spent restoring work, completion proportion, intrinsic errors and affected operations. Include disagreement rates between each rule, objective-evaluation counts and optimality gaps on small cases. Runtime is descriptive and recorded with the software and platform versions. The experimental record would list parameters, seeds, code version and raw aggregate inputs sufficient to reproduce the tables without human data.
+
+\section{Expected diagnostic behavior and limitations}
+Several checks provide opportunities to reject the implementation or the proposed explanation. In an independent graph with a non-binding budget, overlap-aware and local decisions coincide. With no instructional effect and a strictly positive consultation cost, all adaptive rules decline consultation. At zero consultation cost and nonincreasing intrinsic risk, consulting everywhere is weakly favourable against never consulting in the primary objective. Repeated counting of restoration of the shared node in a diamond would violate the union definition. For immediate detection and perfect local repair, downstream propagation is disabled; the local rule is again the correct separable reference in the non-binding budget. Strong misspecification may reverse an apparent advantage of any risk-based policy. All adverse and null estimates must be retained.
+
+The model assumes a known fixed assembly order, correct instructions and a complete representation of dependencies. It omits cognitive switching effects beyond a fixed time, fatigue, skill acquisition over repetitions, selection of part order, material loss, parallel workers and ecological variation. The estimated risks are hypothetical rather than validated predictors of real human conduct. Moreover, changing consultation can alter the quality of an operation and the probability of detecting a defect, whereas the core model separates these mechanisms. A future empirical study would have to estimate the relevant probabilities and event-specific times with appropriate safeguards and could evaluate whether the graph abstraction accurately represents real work. The proposed comparison neither demonstrates improved real-world productivity nor warrants skipping safety-related or obligatory guidance.
+
+\section{Conclusion}
+The analytical model distinguishes the intrinsic cost of an assembly error from the additional work invalidated by that error. A local expected-cost decision follows as a limiting case. Shared dependencies require more careful accounting because avoiding one error may no longer avoid a particular repair when another source error has occurred. The proposed benchmark tests whether that distinction changes consultation choices and total cost under transparent assumptions, against meaningful competing policies. This is a prospective study; no empirical or simulated performance claim is made.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
 \end{document}

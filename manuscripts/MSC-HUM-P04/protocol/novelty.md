@@ -34,3 +34,14 @@ Jeśli całkowity czas ma składać się tylko z dostępu do lokalizacji i koszt
 **Warunek zmiany decyzji:** uzasadnić obserwowalną cechę stanowiska niewystępującą w obecnym modelu, np. mylenie podobnych, sąsiadujących części przy zachowaniu tego samego czasu dojścia. Porównać politykę uwzględniającą tę cechę z mocnym selektywnym rozmieszczaniem, a nie tylko z porządkiem statycznym i pełną reorganizacją. Kontrola ujemna wyłącza efekt sąsiedztwa. Gdy koszt pomyłek pozostaje nieznany, rozpatrywać zakresy modelowe zamiast wniosków ergonomicznych.
 
 Wykonalność: symulacja małych układów jest prosta, ale publikowalny wkład wymaga uprzedniego operacjonalizowania mechanizmu i poszukania jego odpowiednika w badaniach nad kittingiem i prezentacją podobnych części.
+
+
+## Uzupełnienie T01 (2026-12-23): jakość i niepewność decyzji
+
+Dodatkowe zapytania: `order picking similar items adjacent storage location picking errors experiment visual similarity warehouse picking mispick research full text`, `storage assignment similar looking products picking errors optimization mispick storage location assignment confusion risk`, `warehouse storage location allocation look alike items picking error separation optimization visual similarity`.
+
+- Kofler i in. (2010), [pełny tekst](https://www.msc-les.org/proceedings/emss/2010/EMSS2010_77.pdf), sekcje 1–2, równania 8–10: dostępność i powinowactwo komponentów; nie zastępuje walidacji kosztu błędów. Współbieżność zamówień to nie podobieństwo wizualne.
+- Fager i in. (2021), [pełny tekst](https://research.chalmers.se/publication/521355/file/521355_Fulltext.pdf), wyniki Case A/B, analiza „Storage policy” i tabela 5: trzy przypadki motoryzacyjne, rozdzielanie wizualnie podobnych części oraz ograniczenie przez kolejność montażu. Dane jakościowe nie wyznaczają modelowej wartości przyrostu prawdopodobieństwa pomyłki.
+- Diefenbach i Glock, [abstrakt konferencyjny](https://publications.waset.org/abstracts/142787/storage-assignment-strategies-to-reduce-manual-picking-errors-with-an-emphasis-on-an-ageing-workforce), akapity o modelowaniu środków zapobiegania błędom i porównaniu obliczeniowym. Bez pełnego tekstu nie potwierdzono obsługi niepewności. Sam składnik ryzyka sąsiedztwa nie spełnia warunku nowości.
+
+**REVISE / HOLD, nie GO.** W wersji 0.3.0 manuskryptu zaproponowano porównanie odporności decyzji relokacji na niepewne ryzyko i korektę, z mocnym komparatorem uwzględniającym błędy punktowo. Przed T02 konieczny dokładniejszy audyt optymalizacji odpornej i dynamicznej z kosztami jakości, wybór zakresu i decyzja właściciela. Wykonano wyłącznie rozumowanie projektowe, bez realizacji T02–T09. Granice przedziałowe nie są przedziałami ufności i nie stanowią estymat ryzyka człowieka.

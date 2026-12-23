@@ -1,28 +1,35 @@
 schema_version: 1
 paper_id: MSC-ZAH-P05
+scientific_owner: "Mateusz Pomianek (MatPomGit)"
 study_type: empirical
-research_question: "Czy naturalne zachowanie mechanicznego robota zwiększa akceptację czy pogłębia niesamowitość?"
+research_question: "Czy kontrast naturalności ruchu w niesamowitości przenosi się pomiędzy nagraniem robota a dopasowanym renderingiem?"
 hypotheses:
   - id: H1
-    statement: "Naturalność ruchu współdziała z wyglądem i typem ucieleśnienia."
+    statement: "Różnica kontrastów wysokiej i niskiej naturalności pomiędzy pochodzeniami bodźca może być większa od praktycznej granicy równoważności."
     status: proposed
   - id: H2
-    statement: "Wzrost naturalności ruchu nie musi monotonicznie zwiększać akceptacji."
+    statement: "Gotowość do interakcji i niesamowitość mogą zmieniać się niezależnie wraz z naturalnością."
     status: proposed
 design:
-  type: "Randomizowane oceny klipów, późniejszy warunkowy transfer do robota fizycznego"
-  unit_of_analysis: "Ocena klipu przez obserwatora"
-  population: null
+  type: "Kandydacki plan: 2 pochodzenia bodźców × 3 poziomy naturalności; 2 mechaniczne formy × 6 sekwencji; 6 zrównoważonych list, 12 klipów na osobę. Pilotaż niezależny od badania głównego."
+  unit_of_analysis: "Ocena klipu przez obserwatora; zależności obserwator i sekwencja"
+  population: "Kandydatura: dorośli z możliwością poprawnego oglądania klipów"
   sample_size: null
 outcomes:
   primary:
-    name: "Embodiment by motion interaction"
-    unit: null
-    definition: "Zmiana akceptacji i eeriness zależna od naturalności ruchu i formy ucieleśnienia"
-  secondary: []
+    name: "Transport contrast in eerie score"
+    unit: "response-category points"
+    definition: "Różnica między kontrastami high-minus-low w nagraniu i renderingu, średnia czterech pozycji podskali eerie, -3..3."
+  secondary:
+    - name: "Willingness to interact"
+      unit: "seven-point rating"
+      definition: "Pojedyncza deklarowana gotowość do interakcji osobno od niesamowitości."
+    - name: "Intermediate-level contrast"
+      unit: "response-category points"
+      definition: "Pośredni poziom minus średnia niskiego i wysokiego poziomu w każdym pochodzeniu."
 analysis:
-  methods: ["Model hierarchiczny, analiza nieliniowości, przedziały niepewności"]
-  validation: "Wierność scen, etyka i bezpieczeństwo fizycznego robota wymagają odrębnych bramek"
+  methods: ["Model skrzyżowany obserwator × sekwencja, kontrast różnicy high-minus-low, TOST po zatwierdzeniu granicy ±0,5 punktu, 90%/95% przedziały, analizy wrażliwości."]
+  validation: "Nie zamrożono protokołu. Najpierw prawa i komplet dopasowanych bodźców, kwalifikacja skali, niezależny pilotaż i precyzja; jeżeli nagrania niedostępne, brak badania transferu."
 evidence:
   empirical_results: not_available
   protocol_frozen: false
