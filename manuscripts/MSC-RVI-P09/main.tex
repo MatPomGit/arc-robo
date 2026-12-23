@@ -3,12 +3,13 @@
 \usepackage[utf8]{inputenc}
 \usepackage[english]{babel}
 \usepackage{lmodern}
+\usepackage{amsmath}
 \usepackage[margin=27mm]{geometry}
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 \title{Detecting False Mission Completion from Robot Inspection Evidence: An Operator-Centered Study}
 \author{Mateusz Pomianek}
-\date{Version 0.3.0 -- 21 November 2026}
+\date{Version 0.4.0 -- 23 December 2026}
 \begin{document}
 \maketitle
 
@@ -18,6 +19,8 @@ The proposed experiment would test whether a structured report that identifies i
 
 \section{Introduction}
 Operator decisions about mission completion can be tested using inspection reports that either conceal or explicitly expose missing and mismatched visual evidence. The scientific contribution under consideration is a falsifiable comparison in which alternative explanations, measurement limitations and distinct hypotheses from related ARC Robo studies can be assessed independently. Both the source of observations and the assumptions needed to interpret results must be documented before any confirmatory comparison.
+
+The present scope is limited to human review of offline, fictional civilian maintenance records, such as a package of photographs verifying that labelled components in a building or industrial test fixture were inspected. No robot planning, autonomous navigation, targeting, physical testing or live operational integration is studied. The central distinction is between the integrity of what is recorded and the perception of that integrity by a reviewer.
 
 \section{Related research and novelty assessment}
 The following comparison anchors the scope in selected independently verifiable existing work. The citations are not evidence of completed experiments or of established originality:
@@ -77,7 +80,37 @@ The transparency study cited above \cite{source1} motivates testing whether diag
 
 The same fact pattern would underlie all report formats for a case, and the independent labels would remain unavailable to participants. Comparing distinct report variants of matched informational volume helps separate the format effect from a simple increase in content. Complete cases serve an additional purpose: fewer false acceptances are not necessarily an improvement if operators reject correctly completed missions more often. Paired reporting of these outcomes would separate a possible improvement in discrimination from an overall shift toward stricter acceptance.
 
+\section{Formal distinction between discrimination and acceptance bias}
+Let $Y=1$ denote a correctly completed fictional maintenance record and $A=1$ the reviewer's acceptance of that record. For any presentation $j$, the true- and false-acceptance probabilities are $h_j=P(A=1\mid Y=1,j)$ and $f_j=P(A=1\mid Y=0,j)$. The primary contrast is $f_E-f_C$ for the evidence-explicit format $E$ and preselected control $C$. A stringent acceptance criterion could reduce $f_E$ even when the report conveys no additional diagnostic evidence. Under an illustrative equal-variance Gaussian model, let $X\mid Y=0\sim N(-d/2,1)$, $X\mid Y=1\sim N(d/2,1)$ and accept if $X>c$. Then
+\[
+h=\Phi(d/2-c),\qquad f=\Phi(-d/2-c).
+\]
+Consequently $d=\Phi^{-1}(h)-\Phi^{-1}(f)$ and $c=-[\Phi^{-1}(h)+\Phi^{-1}(f)]/2$ \cite{sdt}. This interpretation is conditional on equal variance and normality, not a directly identified causal model of the reviewer. Report both observed probabilities without assuming those distributions; describe these transformed statistics only as diagnostic summaries if meaningful. Prior experimental work has reported both improved discrimination and a change in response bias when the rationale of advice was shown \cite{source1}; neither effect identifies the effect of this civilian document presentation.
+
+For specified hypothetical loss weights $L_{FA},L_{FR}>0$ and prevalence $p=P(Y=0)$, define
+\[
+R_j=p L_{FA}f_j+(1-p)L_{FR}(1-h_j).
+\]
+If $f_E<f_C$ but $h_E<h_C$, the loss decreases only when $p L_{FA}(f_C-f_E)>(1-p)L_{FR}(h_C-h_E)$. The threshold in $p$ equals
+\[
+\frac{L_{FR}(h_C-h_E)}{L_{FA}(f_C-f_E)+L_{FR}(h_C-h_E)}.
+\]
+This is a sensitivity illustration, not a proposed decision threshold, institution-specific estimate or substitute for H3. A balanced case set does not establish real-world prevalence: any extrapolation would require independent estimates of case mix and costs.
+
+\section{Proposed review protocol and identifiability}
+The independent document truth will be specified by two adjudicators using a frozen inventory of four requirements per fictitious record: the requested component, required documented attribute, unique record identifier, and acceptability label for the image. Each component identity is a fictional identifier unrelated to real infrastructure. Disagreement will be resolved before presentation creation; unresolved cases will not enter the evaluation set. Provenance is a relation between the documentary entity, the reported source, and the activity producing it, conceptually consistent with the distinction of entities, activities and derivations in PROV-DM \cite{prov}. It is not a guarantee of document accuracy.
+
+A proposed feasibility set comprises 24 records, six each of complete, absent evidence, unacceptable-quality evidence, and inconsistent document associations. These are offline mock documents only. Each record would receive four presentations: declarative status, binary summary, omission list without explicit associations, and explicit evidence with associations. The first two controls are candidates for the strongest preselected comparator in H1; the omission-list comparison supports H2. The omission and explicit variants must differ in relational organization and not in factual content or evidence availability. All presentations should have fixed image count, typography, display area and matched reading load; text-token count alone is insufficient. A separate comprehension pilot, after approvals, will record time and perceived burden, assess unintended clues and select the strongest status control on held-out pilot records without examining confirmatory effects. No revision of reporting conditions after confirmatory observations.
+
+Each participant would review 12 distinct records, yielding three presentations of each format, with complete/incomplete and error-type frequencies balanced across assignment lists. Every record must appear equally often under each format across participants, never repeated within a participant. Order and assignment must be stored reproducibly. Participants record a binary judgement followed by probability that the record is complete (0--100 percent) and then optionally indicate the reason. No feedback between trials; practice trials must use disjoint fictitious examples. The candidate population comprises adults able to interpret the documents; no professional claim is made from convenience sampling. A separate recruitment criterion and consent process are required before collection.
+
+For H1 a logistic mixed model restricted to incomplete cases would use format as a fixed term, prespecified error-type covariates and crossed participant and record random intercepts. Prediction under both formats over the same frozen case distribution provides a marginal probability difference and uncertainty interval. Candidate random slopes should be evaluated on pilot data, with a predeclared simplification rule for singular fits. H2 estimates the format-by-error-type interaction in a prespecified comparison to the omission-list variant; the specific moderation contrast is the difference of marginal risk differences for association error versus other incomplete cases. H3 examines a non-inferiority interval for $h_E-h_C$ and reports calibration using the mean squared probability error $(q-Y)^2$, decomposed by true class. The margin, multiplicity hierarchy and precision must be approved before testing. The candidate design has no fixed sample size: pilot variance must determine whether the design can achieve useful interval widths without an unrealistic recruitment target. Report also the full cross-tabulation by case type and the corresponding class-wise confidence distributions.
+
+For missing decisions the denominator is all assigned records of the relevant truth category, rather than only completed responses. With $n$ assigned records, $a$ acceptances observed and $m$ missing responses, the possible acceptance probability is bounded by $[a/n,(a+m)/n]$. Contrast bounds arise by subtracting opposite endpoints. These are assumption-free finite-sample bounds, not confidence intervals. The mixed model assumes ignorable missingness conditional on observed terms; if bounds change the direction of the conclusion, the result must be qualified. The analysis plan, exclusion rules and uncertainty computation require the prospective owner gate.
+
 \section{Results}
+\subsection{Analytical illustration, not participant data}
+For equal loss weights and $p=0.5$, compare a hypothetical control $(h_C,f_C)=(0.8,0.3)$, a stricter format $(0.6,0.15)$, and a more discriminating format $(0.85,0.15)$. The control has loss $0.25$; stricter presentation has loss $0.275$ despite halving false acceptance; more discriminating presentation has loss $0.15$. The stricter presentation improves loss only when $p>4/7$. These exact calculations illustrate why both classes and H3 matter. They neither select the report format nor establish any experimental result. No participant decisions have been collected.
 No participant outcomes or effect estimates are reported. The offline fixtures specify mission truth for the proposed evaluation; they are not observations of operator decisions.
 
 \section{Discussion}
@@ -89,7 +122,9 @@ This study defines a testable research problem, matched comparators and a primar
 \section{Data and code availability}
 The source project \texttt{MatPomGit/arc-robo} remains the authority for the underlying research protocol; this local document is an ARC Robo prospective research plan, not a duplicate final manuscript. Dataset permissions, input manifests, source commits, evaluation scripts and permitted public artifacts will be identified in the final version. No participant records or proprietary instrumentation details are included here.
 \begin{thebibliography}{9}
-\bibitem{source1} Transparency improves the accuracy of automation use, but automation confidence information does not. Cognitive Research: Principles and Implications (2024). \url{https://doi.org/10.1186/s41235-024-00599-x}.
-\bibitem{source2} Trust as a design principle in human-robot collaboration: a review of explainable and adaptive control. Artificial Intelligence Review (2026). \url{https://doi.org/10.1007/s10462-026-11554-1}.
+\bibitem{sdt} Stanislaw, H., and Todorov, N. (1999). Calculation of signal detection theory measures. Behavior Research Methods, Instruments, \& Computers, 31, 137--149. \url{https://doi.org/10.3758/BF03207704}.
+\bibitem{prov} Moreau, L., and Missier, P. (eds.) (2013). PROV-DM: The PROV Data Model. W3C Recommendation. \url{https://www.w3.org/TR/prov-dm/}.
+\bibitem{source1} Tatasciore, M., Strickland, L., and Loft, S. (2024). Transparency improves the accuracy of automation use, but automation confidence information does not. Cognitive Research: Principles and Implications, 9, 67. \url{https://doi.org/10.1186/s41235-024-00599-x}.
+\bibitem{source2} Elgohr, A. T., Rashad, M., El-Gendy, E. M., Shaaban, W., and Saafan, M. M. (2026). Trust as a design principle in human-robot collaboration: a review of explainable and adaptive control. Artificial Intelligence Review, 59, 134. \url{https://doi.org/10.1007/s10462-026-11554-1}.
 \end{thebibliography}
 \end{document}

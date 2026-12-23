@@ -4,7 +4,7 @@
 
 Właściciel naukowy (scientific_owner): Mateusz Pomianek (MatPomGit). Repozytorium kanoniczne: `MatPomGit/arc-robo`.
 
-Status: `IDEA_HOLD`. Koncepcja prospektywna, bez wyników i potwierdzonej nowości.
+Status: `IDEA_HOLD`. Koncepcja prospektywna, bez wyników i potwierdzonej nowości. Wersja 0.3.0: warunkowa analiza kosztu korekt i niepewności decyzji relokacyjnej; REVISE/HOLD.
 
 W jakich warunkach selektywne porządkowanie stanowiska minimalizuje łączny koszt wyszukiwania i organizacji?
 

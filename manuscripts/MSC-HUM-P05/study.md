@@ -1,6 +1,6 @@
 # Plan badania MSC-HUM-P05
 
-Wersja 0.2.0, 2026-12-07. Właściciel naukowy: Mateusz Pomianek.
+Wersja 0.3.0, 2026-12-23. Właściciel naukowy: Mateusz Pomianek.
 
 ## Pytanie badawcze
 
@@ -31,3 +31,10 @@ Paired replication-level cost differences, throughput, tail latency and delay vi
 Online policies share the same information about arrivals and cannot access future jobs. The study assesses simulated scheduling, with physical robotic performance outside its current scope.
 
 Badanie obliczeniowe w Pythonie, bez rekrutacji i aparatury. Parametry liczbowe, liczba replikacji, koszty, progi i reguły decyzji wymagają zamrożenia w protokole po audycie nowości. Status IDEA_HOLD; wykonanie badań wymaga GO. Brak wyników.
+
+
+## Uzupełnienie koncepcyjne T01 (do odbioru)
+
+Model dwóch gałęzi rozdziela przejście A→B i B→A, sumę czasów przepływu oraz celową bezczynność. Próg opłacalności w ograniczonym przykładzie wynosi q*=H/(G_A/2+H), przy G_A>0 i H=(h+c)w>0; mianownik uwzględnia dwa zlecenia w pierwszej gałęzi i jedno w drugiej. Zysk kosztowy nie oznacza spełnienia ograniczenia opóźnienia B. Przykłady rachunkowe w main.tex nie są symulacją ani wynikiem pomiarów.
+
+Porównanie po GO: FIFO, stały limit grupowania, Balance (oryginał dla symetrycznego przypadku), strategia zależna od przezbrojeń bez dobrowolnego oczekiwania oraz odpowiadająca jej strategia z możliwością oczekiwania. Wspólne strumienie, jawny budżet strojenia, rozłączne ślady testowe, opróżnienie skończonej kolejki. Proponowany koszt: (suma bezpośrednich kosztów przezbrojeń + h·suma czasów przepływu + c·celowa bezczynność)/n; próg opóźnień i wagi wymagają zamrożenia. Podstawowa jednostka to niezależny ślad, nie pojedyncze zlecenie. Analiza sparowanych różnic i oddzielnych miar kosztowych, p95 oraz odsetka przekroczeń; bootstrap na poziomie śladów. Szczegóły projektowe i proponowane kontrole są w main.tex. Stan T01 BLOCKED, T02–T09 NOT_RUN; nie aktywowano badania.

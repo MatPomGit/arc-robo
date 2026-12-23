@@ -13,3 +13,15 @@ Plan prospektywny, NEW_CROSS_PROGRAM_IDEA_HOLD. Źródła: [study.md](study.md),
 | T07 | Zredagować i skompilować manuskrypt; oddzielić wyniki operatora od inspekcji robota. | PDF, audyt zgodności twierdzeń z dowodami i decyzja właściciela. | T06 | BLOCKED | NOT_RUN; wskazać artefakt i SHA po weryfikacji |
 
 Następne zadanie: T01, po odczycie istniejących dowodów i Issues. Zachować HOLD; GO nie jest zgodą na rekrutację, sterowanie robotem ani publikację.
+
+## Dopracowanie koncepcyjne 2026-12-23
+
+T01 nadal NOT_RUN jako pełna bramka; częściowo opracowano [audyt literatury](protocol/novelty.md) oraz formalny model i propozycję metody w main.tex. Nie zamrożono protokołu, nie wdrożono narzędzia, nie zebrano danych. Wymaga decyzji właściciela, audytu odrębności i legalności fixture; T02–T07 bez zmian.
+
+## Zgłoszenie do czasopisma
+
+| ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+| --- | --- | --- | --- | --- |
+| PUB1 | Zweryfikować zakres tematyczny, aktualne wymagania, szablon i opłaty czasopisma; potwierdzić wybór z właścicielem. | Oficjalne źródła z datą, zaakceptowany format i koszty, przestrzeganie zero-spend bez odrębnej zgody. | T07 PASS | BLOCKED |
+| PUB2 | Zakończyć niezależny odbiór naukowy oraz przygotować kompletny pakiet dla redakcji. | Recenzja i odtworzenie dowodów na dokładnej wersji, poprawny PDF, źródła i wymagane oświadczenia; akceptacja autora. | PUB1 i T07 PASS | BLOCKED |
+| PUB3 | Autor zgłasza zaakceptowaną wersję. | Potwierdzenie redakcji: identyfikator, data, czasopismo, dokładna wersja; status zgłoszenia odnotowany bez twierdzenia o akceptacji. | PUB2, osobna decyzja autora | BLOCKED |

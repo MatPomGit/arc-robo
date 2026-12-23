@@ -1,3 +1,3 @@
 # Czasopisma docelowe
 
-Nie ustalono. W T01 należy zweryfikować zakres, wymagania, koszty oraz typ artykułu. Zgłoszenie wymaga odrębnej decyzji autora i odpowiednich dowodów.
+Kandydat: [Assistive Technology](https://www.tandfonline.com/journals/uaty20/about-this-journal), zweryfikowany zakres 2026-12-23. Czasopismo przyjmuje badania stosowane i noty techniczne dotyczące technik wspierających osoby z niepełnosprawnościami. Potencjalny typ: nota techniczna po wykonaniu benchmarku i odbiorze wartości metody. Oczekiwany jest tekst anglojęzyczny. Koszt, format i aktualne wytyczne konkretnych typów artykułu pozostają do potwierdzenia przed decyzją o zgłoszeniu; wydawca oferuje opcjonalny Open Select. Brak decyzji o czasopiśmie, brak zgłoszenia i brak zgody na wydatki.

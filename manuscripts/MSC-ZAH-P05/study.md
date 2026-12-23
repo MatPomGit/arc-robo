@@ -1,30 +1,19 @@
-# MSC-ZAH-P05 — Czy ludzkie zachowanie mechanicznego robota zwiększa akceptację czy poczucie niesamowitości?
+# MSC-ZAH-P05 — Naturalność ruchu mechanicznego robota a niesamowitość
 
-**Program:** `arc-robo` · **obszar:** `robot-social-motion-transfer` · **rodzaj:** `IDEA` · **etap źródłowy:** `NEW_RESEARCH_PROGRAM_IDEA_HOLD`.
+Wersja opisu 0.2.0, 2026-12-23. Właściciel naukowy: Mateusz Pomianek (MatPomGit). Program ARC Robo, status IDEA_HOLD.
 
-## Projekt badania
+## Pytanie badawcze
 
-**Przedmiot:** Czy ludzkie zachowanie mechanicznego robota zwiększa akceptację czy poczucie niesamowitości?.
+Czy kontrast wysokiej i niskiej naturalności ruchu dla niesamowitości przenosi się pomiędzy nagraniem mechanicznego robota a dopasowanym renderingiem? Czy gotowość do interakcji może wzrastać mimo większej niesamowitości?
 
-- **Proponowany wynik główny:** Interakcja naturalności zachowania i fizycznego versus wirtualnego ucieleśnienia robota
-- **Odrębność i ograniczenia:** Trafność zewnętrzna HRI; badanie fizycznego robota warunkowe
-- **Plan metodologii:** należy ustalić hipotezy, próbę lub scenariusze, procedurę, metryki, plan weryfikacji i analizę wrażliwości; samo istnienie pliku nie oznacza ukończenia badania.
-- **Powiązane MSC:** nie wskazano jawnej relacji.
+## Kandydacki projekt
 
-## Stanowisko badawcze
+W pierwszej kolejności kwalifikacja praw i istniejących bodźców: dwie mechaniczne formy, po sześć niezależnych sekwencji, trzy warianty ruchu (niski, pośredni, wysoki) i dwa pochodzenia bodźca (rzeczywiste nagranie, dopasowany rendering). 72 klipy, 12 wyświetleń na obserwatora, sześć zrównoważonych list; każdy obserwator widzi jedną wersję danej sekwencji. Brak wymogu uruchomienia robota. Po wymaganych zgodach niezależny pilotaż kalibracji, następnie ewentualne badanie dorosłych. Kandydacka liczebność 36–84 w wielokrotnościach 6; przed rekrutacją ustalić liczebność na podstawie wariancji i docelowej precyzji.
 
-**`ST-08`**: status `DIRECT_PLAN`, kwalifikacja aparatury `NOT_VERIFIED`. Jest to mapa planistyczna, nie raport uruchomionego stanowiska.
+## Wyniki i analiza
 
-## Aplikacje
+Główny: różnica między kontrastami wysoki–niski poziom naturalności w dwóch pochodzeniach bodźca, dla czteropozycyjnej podskali eerie zrewidowanego indeksu Ho i MacDormana. Skala -3..3, wyższy wynik oznacza większą niesamowitość. Kandydacka granica praktycznej równoważności ±0,5 punktu do zatwierdzenia. Oddzielny wynik dodatkowy: gotowość do interakcji (pojedyncza ocena), pośredni poziom jako kontrast nieliniowości. Model skrzyżowany obserwator × sekwencja; raportować przedziały 95% oraz 90% dla równoważności, brakujące obserwacje i analizy wrażliwości. Pełne definicje w [main.tex](main.tex); [audyt literatury i wykonalności](protocol/novelty.md).
 
-Brak przypisanej aplikacji w mapie APP–MSC. Nie oznacza to braku możliwych narzędzi, ale ich integracja wymaga kwalifikacji.
+## Ograniczenia i bramki
 
-## Biblioteki
-
-Brak udokumentowanego powiązania z biblioteką w znormalizowanej macierzy. Nie przypisywać fikcyjnego kodu.
-
-## Proweniencja i bramki
-
-Źródło opisuje publiczny projekt [`arc-robo`](https://github.com/MatPomGit/arc-robo); pierwotny identyfikator `MSC-ZAH-P05`.
-
-Weryfikacja badania wymaga oceny praw do danych, niezależności wyniku, sposobu doboru próby, etyki i bezpieczeństwa stanowiska, o ile dotyczą tematu. Wszystkie zależności oprogramowania są **kandydaturami**, nie zatwierdzonymi wdrożeniami. Nie przedstawiono nieistniejących pomiarów ani statystyk.
+ST-08: DIRECT_PLAN, NOT_VERIFIED. Nie ustalono legalnego pełnego zestawu bodźców, aparatury ani zatwierdzonego protokołu. Bez sparowanych nagrań render-only pozostaje kwalifikacją techniczną, nie badaniem transferu. Nie wnioskować o fizycznej współobecności, rzeczywistym zachowaniu uczestnika, sprawności i bezpieczeństwie robota. Brak EEG i okulografii. Nie ma wyników. T01 wymaga decyzji właściciela.

@@ -162,3 +162,11 @@ Stan: NOT_VERIFIED. Dowód odbioru: do ustalenia.
 **Location:** `main.tex` (or manuscript source directory), `results/P07-reproducibility.md`, `results/P07-evidence.md`.
 
 **Acceptance:** Simulation-only safety evidence clearly described; no robot safety certification. Close M6 only when G0–G4 evidence and journal-specific manuscript package have passed review; submission event is recorded separately if it takes place.
+
+## Zamknięcie ścieżki zgłoszenia
+
+| ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+| --- | --- | --- | --- | --- |
+| PUB1 | Uzupełnić M6-T06 o sprawdzenie bieżącego zakresu, formatu, opłat i warunków publikacji czasopisma. | Oficjalne wymagania z datą weryfikacji i decyzja właściciela o wyborze oraz kosztach. | M6-T06, G0–G4 | NOT_RUN |
+| PUB2 | Po odbiorze M6 przekazać autorowi zweryfikowany pakiet zgodny z wymaganiami wybranego czasopisma. | Wersja PDF i źródła z SHA; protokół odbioru M6, wymagane pliki oraz oświadczenia. | PUB1, M6 PASS | BLOCKED |
+| PUB3 | Autor zgłasza zaakceptowany pakiet. | Zapis identyfikatora, daty i dokładnej wersji z potwierdzenia redakcji, bez utożsamiania zgłoszenia z akceptacją. | PUB2, decyzja autora | BLOCKED |

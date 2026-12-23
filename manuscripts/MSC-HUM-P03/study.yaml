@@ -12,7 +12,7 @@
     }
   ],
   "design": {
-    "type": "The study compares always-read, never-read and risk-adaptive consultation on matched simulated assembly task graphs, varying instruction time, error probability and rework cost. Before evaluation the protocol specifies a finite termination rule and the time or time-equivalent penalty for unfinished episodes; all assigned episodes enter the primary comparison.",
+    "type": "Prospective comparison of always-read, never-read, local risk, additive graph risk and overlap-aware graph risk on matched simulated assembly task graphs. At final verification, repair costs count the union of affected operations. All assigned episodes enter analysis; termination and failure penalties are frozen only after GO.",
     "unit_of_analysis": "One independent assembly task-graph episode",
     "population": null,
     "sample_size": null
@@ -43,7 +43,7 @@
   },
   "analysis": {
     "methods": [
-      "Paired episode-level time differences and analytical break-even conditions quantify the trade-off. Small task graphs are verified by enumeration or dynamic programming; sensitivity analysis varies instruction effectiveness, dependencies and risk estimation error."
+      "Primary contrast: paired total episode score, overlap-aware versus local risk. Analytical break-even controls and exact enumeration for small graphs; sensitivity varies instruction effectiveness, dependencies, detection, time budgets and risk estimation error. Candidate scenario factors in main.tex are not a frozen protocol."
     ],
     "validation": "Freeze protocol and decision thresholds after novelty and feasibility audit; use fixed seeds, matched inputs and independent limiting-case checks. The model supports conclusions about simulated policies, while claims about actual human reading behavior require independent empirical evidence."
   },

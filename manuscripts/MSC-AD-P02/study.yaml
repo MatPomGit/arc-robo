@@ -34,7 +34,8 @@
   "analysis": {
     "methods": [
       "Sparowane symulacje na tych samych scenariuszach; analiza wrażliwości na błędy detekcji i preferencje pomocy. Odrębnie ocenić ryzyko niepodjęcia działania.",
-      "Dedykowana analiza wrażliwości dla właściwego estymandu: zob. study.md."
+      "Dedykowana analiza wrażliwości dla właściwego estymandu: zob. study.md.",
+      "Prospektywne porównanie przy wyrównanym pokryciu potrzeb na danych strojenia, osobne pytania, odmowy i eskalacje; matematyczny kontrast selektywności a−b. Tolerancja i liczba replikacji wymagają zatwierdzenia T02."
     ],
     "validation": "Potwierdzić wartość naukową, wykonalność, uprawnienia, kryteria odbioru i wymagane zgody przed zamrożeniem protokołu."
   },

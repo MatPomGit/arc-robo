@@ -5,53 +5,156 @@
 \usepackage{lmodern}
 \usepackage[margin=27mm]{geometry}
 \usepackage{microtype}
-\usepackage{amsmath}
+\usepackage{amsmath,amssymb}
+\usepackage[round,authoryear]{natbib}
 \usepackage[hidelinks]{hyperref}
 \title{Human-Like Social Motion in Mechanically Embodied Robots: Benefit or Uncanny Mismatch?}
 \author{Mateusz Pomianek}
-\date{Concept manuscript 0.1.0, 21 November 2026}
+\date{Prospective manuscript, version 0.2.0, 23 December 2026}
+% scientific_owner: Mateusz Pomianek (MatPomGit)
 \begin{document}
 \maketitle
 \begin{abstract}
-Increasing the naturalness of social behaviour in an overtly mechanical robot might increase perceived acceptance, but it may also intensify appearance--behaviour mismatch. The proposed study would test whether the effect of motion naturalness depends on the visual embodiment and whether findings from computer-rendered avatars transfer to recorded physical robots. The primary analysis concerns the interaction between motion naturalness and embodiment in ratings of acceptance and eeriness. No empirical results are asserted.
+A mechanical robot can exhibit smooth, human-like social movements without possessing a human-like appearance. Greater motion naturalness may increase perceived acceptance, but does not necessarily reduce unease. Existing experiments support both beneficial and adverse responses to naturalistic robot movement, and effects found with computer-generated characters may not transfer to actual robot recordings. This prospective study proposes a within-observer, counterbalanced video experiment crossing three levels of motion naturalness with two stimulus origins: a recording of a physical mechanical robot and a visually matched rendering of that robot. The primary estimand is the difference between the high-versus-low motion contrast on an eerie-response index in the recorded and rendered conditions, with a separate acceptance outcome. Appearance, scene, duration and source action are matched wherever technically feasible. A finite, prespecified stimulus set and a precision-based recruitment rule constrain the interpretation and cost of the study. Physical robot operation is unnecessary if suitable licensed footage exists. No participant observations, robot experiments or acceptance effects are reported.
 \end{abstract}
+
 \section{Introduction}
-Uncanny-valley accounts typically focus on appearance or the incompatibility of appearance and movement. In practical social robotics, the reverse mismatch is also relevant: a clearly mechanical platform may exhibit smooth, expressive and human-like interaction. It remains an empirical question whether this improves acceptance or creates a different form of prediction error. The present study approaches the question with controlled video stimuli rather than assuming that a humanoid robot is socially equivalent to a human-looking avatar. The study belongs to a shared stimulus-generation programme, ST-08, but has a distinct robotics-oriented outcome.
+The human likeness of a robot can be expressed through its shape, voice, gestures and movement rather than only through a realistic human face. These characteristics are partially independent design choices. For example, an openly mechanical receptionist may greet an observer with a movement resembling a human gesture, while an android may exhibit visibly segmented movement. Both situations differ from the assumption that appearance and behaviour always increase in realism together.
+
+In social robotics, a highly fluid gesture may be preferred because it appears intentional and socially appropriate. Equally, a form that looks deliberately mechanical may establish expectations that an unexpected manner of movement violates. These possibilities matter when virtual prototypes are used to make decisions about physical robots: an animation may look excellent in a renderer but lead to different perceptions when a real robot performs an equivalent action. An experiment that uses only rendered agents cannot establish whether the same motion contrast applies to a video of the corresponding hardware.
+
+The question examined here is therefore not whether the entire uncanny-valley function exists, or whether smooth motion is universally desirable. It is whether the effect of human-like social motion on the perceived eeriness of visibly mechanical robots is sufficiently similar in two screen-based stimulus origins to justify transporting that contrast from virtual prototypes to matched physical-robot recordings. The distinction between stimulus origin and physical co-presence is important: an observer watching a video of a physical robot is not interacting with a physically present robot.
+
+\section{Theoretical background and prior evidence}
+\subsection{Appearance, motion and expectation}
+\citet{saygin2012} compared a human, a mechanically appearing robot and an android with a human-like surface but the same mechanical movement as the robot. Their functional MRI experiment found a distinctive repetition-suppression response in the appearance--motion incongruent condition. This supports investigation of perceived mismatch, but the neural measure is not a direct measure of preference or eeriness. The three conditions did not constitute a complete factorial test of appearance and biological motion.
+
+The assumption that added movement generally worsens the uncanny valley also has contrary evidence. In computer-animated characters, \citet{piwek2014} varied motion quality and found that improvement in motion could improve acceptability instead of deepening the static valley. The results imply that appearance and movement cannot be treated as a single psychological scale whose increase has an invariant consequence.
+
+More directly, \citet{castro2016} investigated both body form and naturalistic movement in an interactive robot game. Their experiment compared an exposed robot arm with a more humanoid whole-body form, and compared naturalistic with mechanistic movements. Smooth motion increased likability irrespective of the body form; the more humanoid configuration was also rated as more disturbing with naturalistic motion. The authors explicitly discussed the possibility of unease associated with naturalistic behaviour in robotic agents. Thus the reverse mismatch and the coexistence of positive and negative responses have important precedents. Neither of these observations can be treated as a novel discovery in the proposed study.
+
+One explanation is an expectation mismatch. Let $A$ denote perceived visual human likeness and $M$ perceived movement naturalness, on separately calibrated scales. An illustrative mismatch hypothesis is
+\[
+ R(A,M)=\left(M-g(A)\right)^2,
+\]
+where $g(A)$ is the movement naturalness an observer expects from an agent of appearance $A$. Higher $R$ could increase unease even when greater $M$ improves other aspects of appraisal. This is a conceptual mechanism, not a fitted psychological measurement model. Neither the functional form $g$ nor the sign of a mismatch effect is assumed to be established. A competing fluency account predicts that visually coherent movement directly lowers perceptual difficulty, even when it departs from an observer's initial expectations. The proposed experiment does not identify which cognitive mechanism mediates an effect.
+
+\subsection{Embodiment, stimulus origin and transportability}
+\citet{mara2021} compared a humanoid robot shown in person, in immersive virtual reality and in stereoscopic and ordinary video. For their controlled observational scenario, presentation mode affected perceived immediacy but did not yield statistically detectable differences in eeriness, likability or purchase intentions. This result is neither proof of equivalence nor evidence that a rendered version of a different mechanical robot retains the same response to motion manipulation. Their design compared presentation conditions for a common behaviour; it did not test a manipulation of movement within each presentation origin.
+
+For the proposed study, a physical recording and a digital rendering can be displayed on the same monitor. This avoids confounding stimulus origin with the use of an immersive device or physical proximity. Nevertheless, texture, lighting, fine temporal details and the observer's inferred authenticity may differ. The relevant comparison is consequently one of practical stimulus transportability under the tested conditions rather than a universal causal effect of physical embodiment. It should not be called a validation of human--robot interaction in person.
+
+\subsection{Distinct contribution and scope}
+The proposed contribution is a bounded methodological test: quantify the difference in a motion contrast across matched rendered and recorded stimuli while holding the visible mechanical appearance and action content as constant as possible. The study treats the two directions of appraisal independently and includes a criterion for meaningful agreement, rather than equating a nonsignificant difference with agreement. The question is orthogonal to the general mapping of appearance-by-motion responses in MSC-ZAH-P02 and to experimentally induced expectations in MSC-ZAH-P03. A virtual-only experiment would be a stimulus feasibility stage, not a second answer to either neighbouring research question.
 
 \section{Research question and hypotheses}
-How does the naturalness of motion change the perceived acceptance of mechanically embodied robots? Can the direction and magnitude of this effect be transported from rendered avatars to videos of actual robots?
-\paragraph{H1.} Motion naturalness interacts with embodiment and visual human-likeness when predicting acceptance and eeriness.
-\paragraph{H2.} Increasing the biological fluidity of mechanical robots is not necessarily a monotonic improvement in social acceptance; a mismatch penalty remains possible.
-These hypotheses are prospective and require prespecified contrasts and adequate uncertainty estimation before confirmatory testing.
+Let $s\in\{R,P\}$ indicate rendered and physically recorded stimulus origins, and $m\in\{L,I,H\}$ denote low, intermediate and high apparent motion naturalness. Define $\mu_{s,m}$ as the expected eerie-response score for the specified stimulus set and observer population. The high-versus-low contrast and its transport difference are
+\begin{equation}
+ \Delta_s=\mu_{s,H}-\mu_{s,L},\qquad
+ \delta=\Delta_P-\Delta_R .
+ \label{eq:contrast}
+\end{equation}
+Higher scores mean greater eeriness. A negative $\Delta_s$ would favour the fluency account for that stimulus origin; a positive value would indicate more unease for the high-naturalness condition. The sign of $\delta$ is not prespecified because the relevant prior evidence does not establish a reliable direction for the transport effect.
 
-\section{Operationalization and study population}
-In the proposed first stage, adult observers would be presented with validated short videos of mechanically rendered robot avatars created using ST-08. The source behaviour is derived from legally usable, contextualized videos of social interactions. Motion conditions vary independently from visual appearance while preserving the original event order, speech timing, camera, illumination and scenario. Motion variation must be independently calibrated so that the numerical parameter of the renderer is not treated as the observer's psychological rating of naturalness.
+The primary hypothesis concerns $\delta$ rather than the presence of significant effects in one condition but not another. Three interpretations are distinguished in advance:
+\begin{enumerate}
+\item A material transport difference would indicate that the rendered motion contrast is not a precise substitute for the recorded one in this stimulus set.
+\item A sufficiently narrow interval around a small $\delta$ would support practical agreement for the motion contrast, not for the absolute perception of the robot.
+\item An interval encompassing both meaningful agreement and divergence would leave the question unresolved.
+\end{enumerate}
+A proposed secondary contrast tests nonlinearity within each stimulus origin:
+\[
+ C_s=\mu_{s,I}-\tfrac12(\mu_{s,L}+\mu_{s,H}).
+\]
+This examines deviation from equally spaced condition means, not the shape of the full human-likeness continuum. Since the three motion levels are ordinal unless calibration establishes equal spacing, this contrast is descriptive and is not sufficient to locate a mathematical valley. A separate acceptance response tests whether an apparent improvement in willingness to interact coexists with increased eeriness.
 
-The unit of analysis is an observer-by-clip rating with participant-, clip- and robot-level dependencies. Primary measures are perceived acceptance and eeriness recorded with prespecified rating instruments. Secondary outcomes include willingness to interact, perceived social competence and trust. A small technical pilot would check audiovisual comparability without providing confirmatory estimates.
+\section{Proposed method}
+\subsection{Stage A: technical qualification of video stimuli}
+The study begins with rights and feasibility checks, not participant recruitment. Eligible source material consists of existing licensed recordings of non-hazardous social gestures by visibly mechanical robots. Possible actions include greeting, acknowledgement, nodding and neutral directional or conversational gestures. Manipulation, weaponry, industrial hazards, contact with observers and clinical functions are outside the study. Recordings must be free of identifying bystanders or separately cleared for the intended use. The study must not assume public availability implies rights to edit, distribute or derive animated content.
 
-\section{Study procedure}
-In stage one, observers would be randomly assigned scenes spanning several levels of kinematic naturalness, with counterbalancing to limit habituation and order effects. At least two robot appearances and multiple independent source sequences are needed to distinguish stimulus-specific features from the target interaction. For each clip, record the exact renderer parameters, source-clip identifier, versioned motion description, visual integrity assessment and timebase.
+The smallest full design would contain two distinct, visibly mechanical embodiments and six independent short action sequences per embodiment, for twelve base sequences. Every base sequence must have three genuine recorded motion variants that are comparable in communicative meaning and duration and corresponding rendered versions. The corresponding render uses the same visible geometry and timing as the source recording, derived from lawful motion description or a transparent, reviewed reconstruction. The physical variants should exist in the source material: changing video speed, adding synthetic frames or reanimating a physical image cannot create a genuine newly observed physical-robot performance. If the requisite matched footage cannot be found, a render-only stage can qualify the stimulus method, but confirmatory transport testing must remain on hold. The design does not require or authorize running a robot.
 
-A conditional second stage would evaluate the corresponding behaviour using recordings of a physical robot, but only if actuator range, velocity, synchronisation, autonomy and safety constraints allow a matched comparison. This stage does not require observers to encounter a moving robot. Successful simulation, a vendor demonstration and video playback do not constitute hardware validation.
+Motion naturalness is not defined by the rendering engine. Low, intermediate and high categories are provisional condition labels. Candidate descriptors are temporal segmentation, smoothness and correspondence of the represented action to familiar human gestures. Source files are inspected at a common frame rate and duration. Position observations for corresponding visible landmarks are normalized to frame dimensions and sampled at comparable action phases; this allows a descriptive alignment error in normalized image coordinates and an event-time difference in seconds to be reported. These are quality measures for visual matching, not estimates of robot joint accuracy, biologically optimal motion or observer-perceived naturalness.
 
-\section{Primary estimand and statistical analysis}
-The first-stage estimand is the difference in the association of motion naturalness with acceptance across levels of appearance realism, including a test for nonlinearity. The second-stage estimand, only after readiness approval, is the difference in this relationship between rendered and physically instantiated embodiments. A hierarchical model will incorporate observer, stimulus and source-sequence effects. Model comparisons will test monotonic and nonmonotonic hypotheses, with confidence intervals, prespecified exclusion rules and validation on held-out sequences. Sample size will be established by simulation-based precision or power analysis before the experiment.
+Each sequence family maintains consistent viewpoint, crop, background, body scale, event ordering, motion endpoint and visual contrast. The specification proposes 6--10~s silent clips with a fixed chosen duration per family, 30 frames/s or a justified common native frame rate, and identical video encoding settings for recorded and rendered stimuli. Muting all clips avoids audio synchronisation and voice realism as confounds; the scope therefore concerns visible social motion without speech. Cropping must preserve the same visible extent of the body across all cells. Gross differences in camera shake, compression, obstruction or event timing trigger technical review. For reproducibility a manifest records source rights, file hash, transformation, clipping interval, measured duration, frame dimensions, motion condition, origin, embodiment and base family. Exact thresholds for acceptance of visual mismatch are set using the technical pilot before ratings are collected.
 
-\section{Independent validation and safety}
-Source-data licenses, the rights to publish derivative animated stimuli, and any MetaHuman or third-party model terms must be checked separately. The physical study requires explicit approval of the platform, emergency stop, mechanical motion limits, capture permissions and a reproducible control procedure. No robot movement, participant recruitment, clinical inference or cost-bearing service is authorized merely by this concept manuscript.
+\subsection{Stage B: independent manipulation check}
+After the necessary ethics and recruitment approvals, a small independent pilot of approximately 12--18 adult observers would judge motion naturalness, action identity, the mechanical character of the visible agent and perceived technical quality. The pilot observes the task, not the primary response hypothesis. Candidate acceptance rules are: a high-versus-low naturalness contrast of at least one category on a seven-point motion scale in both stimulus origins, at least 80\% correct action identification and no systematic technical-quality deficit in a single motion-origin cell. The intermediate level must fall between the low and high mean ratings in each origin. These are proposed screening thresholds, not established standards. A small pilot provides calibration feedback, not precise confirmation of equivalence. If manipulation fails, clips are revised or the study is halted before confirmatory recruitment.
 
-\section{Prior evidence and direction of mismatch}
-Saygin and colleagues (2012, doi:10.1093/scan/nsr025) used repetition-suppression fMRI to study perception of human and robot actions, including a human-looking android with nonbiological movement. Their operationalization did not test the reverse mismatch of a mechanical appearance and fluid social motion, and the neural response is not a direct measure of social acceptance. The proposed stimulus comparison changes motion naturalness independently of embodiment and asks whether observer ratings show a corresponding interaction rather than inferring it from a neural effect.
+Appearance ratings are obtained using static representative frames separate from motion ratings; dynamic humanness scores include motion and therefore cannot establish a controlled static appearance. Pilot observers do not enter the main sample, and the accepted set, rating instructions, scoring and exclusion criteria are frozen before the main study. Main-study responses are not used to select successful clips. Motion-naturalness and authenticity checks may be collected after the outcome ratings, but are never used as post-randomization inclusion criteria or as covariates in the primary contrast.
 
-\section{Planned diagnostic comparison}
-When two renderings share the same source behaviour, paired stimulus construction limits differences in timing or the social context that could otherwise coincide with naturalness. Observers' independent ratings are needed to verify the meaning of the manipulation: a larger renderer setting is not itself evidence that a clip looks more natural. Report acceptance and eeriness separately because stronger acceptance does not logically require less eeriness. A comparison with recorded hardware, if feasible, would test whether the same contrast survives a change of stimulus medium for the tested embodiments, not whether the study generalizes to live social interaction.
+\subsection{Participants and balanced incomplete blocks}
+The proposed main population consists of consenting adults aged 18 years or older, with normal or corrected-to-normal vision sufficient to view short clips, recruited through a feasible convenience sample rather than presented as representative of all potential robot users. Prior robot experience and relevant demographics are recorded in coarse categories for description; they are not required expertise or exclusions. The study avoids clinical screening and does not infer a clinical condition from subjective unease.
 
-\section{Results}
-No empirical results are available. Neither rendered animations nor unvalidated robot demonstrations are evidence of an observed acceptance effect. Results shall report the effect size, precision, negative findings and all prespecified quality failures, rather than only visually successful trials.
+With two origins, three movement levels and twelve base sequences, there are $12\times 6=72$ distinct clips. Each participant sees only one version of each base sequence, twelve clips in total. For each of the two embodiments separately, number its six sequences $j=0,\ldots,5$, and the six origin-motion cells $k=0,\ldots,5$. Assign sequence $j$ to cell $(j+b)\bmod 6$ in counterbalancing list $b\in\{0,\ldots,5\}$. This gives one observation per cell per embodiment and two per cell in the participant's complete list. Across all six equally represented lists, every base sequence appears in every cell exactly once. Within a list the twelve presentations are randomized independently for each observer, subject to no immediate duplicate action family. The six lists are allocated in randomized balanced blocks. This avoids direct repetition of the same scene within an observer while preserving matched base identities across observers. The randomization seed and assignments are retained; they are not altered using outcome data.
 
-\section{Discussion and limitations}
-The mechanism may involve social expectation, anthropomorphism, familiarity and physical morphology, and a single subjective scale cannot resolve these causes. A difference between physical and rendered robots could also arise from lighting, audiovisual synchronisation or restrictions imposed by real motors. This work is distinct from MSC-ZAH-P02, which maps a general appearance-by-motion surface, and from MSC-ZAH-P03, which manipulates expectations. Its independent contribution requires a transportability test relevant to social robot design.
+The participant sees a standardized instruction: view each robot as depicted, and rate the subjective reaction to that clip. There is no suggestion that a particular movement is desirable. All clips are presented in the same display context, without origin labels; participants may infer the origin from the image. An initial unscored practice clip introduces the response format. Observers rate the primary and secondary outcomes after each full playback. A short break after six clips and a withdrawal option reduce fatigue; the complete procedure should be feasible in approximately 15--20 minutes after pilot verification.
+
+\subsection{Measures}
+The primary outcome is the four-item \emph{eerie} subfactor of the revised index developed by \citet{ho2017}, rather than a combination of eeriness, attractiveness and humanness. Their revised instrument distinguishes an eerie subfactor and a spine-tingling subfactor. The latter can include forms of stimulation that do not necessarily imply rejection; it is not combined into the primary score. Subject to rights and language verification, the four published bipolar items are administered on the original seven-point format from $-3$ to $+3$, consistently coded toward higher eeriness. The mean is calculated only when all four items have valid responses, preserving the original response units. The source instrument's prior psychometric evaluation is not evidence that these exact video stimuli or an unverified translation have equivalent measurement properties. The approved language version, wording and scoring are frozen in a separate instrument record; no item is selected or discarded after inspecting treatment effects.
+
+Acceptance is a separate, explicitly single-item willingness-to-interact rating, on a seven-point scale. Its interpretation is an immediate self-report of willingness, not actual interaction behaviour, long-term acceptance, trust or proof of robot competence. It is a secondary outcome, with a separate uncertainty interval. Candidate manipulation checks use single ratings of movement naturalness and of visually perceived origin; body-form equivalence is assessed in Stage B. Report item distributions, score reliability and evidence of differential item response across conditions. A low reliability estimate or obvious differential item functioning limits the conclusion; no post hoc revision of the primary score is used to restore statistical significance.
+
+\section{Statistical analysis and precision planning}
+\subsection{Analysis model}
+The experimental unit for inference about observers is the participant, not twelve independent clips from that participant. Let $Y_{ij}$ be the eerie score for observer $i$ and base sequence $j$. A candidate crossed mixed model is
+\[
+ Y_{ij}=\beta_0+\beta_s S_{ij}+\boldsymbol\beta_m^\top\mathbf{M}_{ij}
+ +\boldsymbol\beta_{sm}^{\top}(S_{ij}\mathbf{M}_{ij})+\gamma_{e(j)}+u_i+v_j+\varepsilon_{ij},
+\]
+where $S$ indicates the physical recording, $\mathbf{M}$ contains categorical intermediate and high movement indicators with low as reference, $\gamma_{e(j)}$ is a fixed indicator for the two specified embodiments, and $u_i,v_j$ are observer and base-sequence effects. The high-motion interaction coefficient estimates $\delta$ in Eq.~\eqref{eq:contrast}. Add prespecified independent random slopes for the high-versus-low contrast at observer and sequence levels if the pilot indicates estimability; the selected model specification is frozen before the main sample. Report convergence, model assumptions and achieved interval width. A stratified observer bootstrap preserving the six allocation lists, and omission of one base sequence at a time, provide complementary robustness checks conditional on the tested stimulus set. An ordinal sensitivity analysis on individual items checks whether averaging the bounded response scale changes the substantive conclusion.
+
+The primary inferential target is the interaction for the twelve specified, equally weighted base sequences. If the sequence sample is regarded as representative of a bounded class of matched actions, a separate random-sequence analysis conveys uncertainty about that assumption. With only two mechanical embodiments, it is not possible to infer a population variance of robot models reliably; per-embodiment contrasts are descriptive. No unmeasured human-like or physical attribute is assumed to be controlled beyond what the matched stimuli support. Secondary contrasts are reported with clearly labeled exploratory status or Holm adjustment for any prespecified secondary confirmatory family.
+
+\subsection{Agreement and meaningful difference}
+A candidate practical equivalence margin is $d=0.5$ points on the original seven-category index; it represents half of one response category in the difference of high-minus-low contrasts. This is a study design tolerance requiring approval, not a validated smallest important effect. Support for agreement requires a two-one-sided-test procedure with $\alpha=0.05$, equivalently the $90\%$ interval for $\delta$ lying entirely inside $[-d,d]$. A $95\%$ interval wholly above $d$ or below $-d$ supports a material difference. Other intervals can establish a nonzero contrast yet remain inconclusive about practical agreement or divergence. Present both interval levels and the individual $\Delta_s$ estimates. A non-significant interaction by itself is not evidence of equivalence. If agreement depends on one base sequence, narrow the stated scope rather than treating replication across robot types as established.
+
+\subsection{Candidate sample size and uncertainty}
+A balanced allocation yields $k=2$ ratings per origin-motion cell per observer. An illustrative variance approximation for the high-minus-low difference of differences is
+\[
+ \operatorname{SE}(\hat\delta)\simeq
+ \sqrt{\frac{\sigma_O^2}{N}+\frac{\sigma_S^2}{J}
+ +\frac{4\sigma_E^2}{Nk}},
+ \qquad J=12,
+\]
+where $\sigma_O$ is observer-level variation in the interaction, $\sigma_S$ variation across sampled base sequences and $\sigma_E$ residual rating noise. The sequence term is omitted for a fixed-stimulus estimand; including it demonstrates that increasing observer count alone cannot remove uncertainty about other movements. This is an optimistic planning approximation, not the standard error from the eventual mixed model, because its components may be correlated and the crossed design is more complex.
+
+For illustration only, taking $\sigma_O=0.8$, $\sigma_S=0.5$ and $\sigma_E=1.2$ response-category units yields the approximate $95\%$ interval half-widths in Table~\ref{tab:precision}. These are hypothetical variance scenarios calculated from the displayed equation. They are not pilot-derived estimates or participant results.
+
+\begin{table}[htbp]
+\centering
+\caption{Illustrative $95\%$ precision for the transport contrast with twelve base sequences, two ratings per cell and hypothetical variance components.}
+\label{tab:precision}
+\begin{tabular}{rcc}
+\hline
+Observers & Conditional on fixed sequences & Including sequence variation\\
+\hline
+36 & 0.61 & 0.68\\
+60 & 0.47 & 0.55\\
+84 & 0.40 & 0.49\\
+\hline
+\end{tabular}
+\end{table}
+
+The practical design would begin with a candidate range of 36--84 complete adult observers in multiples of six. After approval, estimate plausible variance components using a separate pilot or conservative ranges. A Python simulation of the frozen allocation and proposed analysis would then check attainable precision and power for meaningful interaction differences and for equivalence when $\delta=0$, including missingness and adverse variance scenarios. Before recruitment, freeze one sample size and an explicit upper cap. Precision rather than significance determines feasibility, and any insufficient precision is reported as an inconclusive result. If the pilot indicates that stimulus heterogeneity prevents the desired precision within the cap, increase the number of qualified paired source sequences or narrow the estimand; do not recruit a disproportionately large sample by default. No power claim is made from the illustrative table.
+
+\subsection{Missingness and reporting}
+Before outcome collection, define eligibility, technical failure, incomplete playback and withdrawal criteria. Record the assigned list and missing reason for each unavailable clip rating; preserve valid ratings from all eligible consenting observers. Do not drop a participant for reporting unusually high eeriness or incorrectly identifying the stimulus origin. The primary mixed-model analysis uses available valid complete item scores under stated conditional missingness assumptions. A sensitivity analysis contrasts that result with complete-list participants, and reports missing proportions by cell. Substantial differential missingness or unbalanced allocation is a limitation rather than an excuse for selective reweighting.
+
+Report the six cell means, the four relevant high/low means, both origin-specific motion contrasts, their difference, interval widths, observer count, source-family count, exclusion counts, and calibration failure reasons. If the effect of high naturalness appears more favourable in one origin, this must be established through the interaction contrast, not by comparing separate significance tests. Report favourable, unfavourable and null effects together. The main record includes the frozen stimulus manifest, randomization seed, analysis version and de-identified aggregate tables subject to ethics and rights constraints.
+
+\section{Limitations and interpretation}
+The primary challenge is matching recordings and renders at a sufficient level of perceptual detail without silently changing the manipulation. Camera images contain physical lighting and surface reflections that a digital reconstruction may only approximate. Differences may be attributable to rendering artifacts, therefore the medium comparison concerns the tested complete stimuli, not a pure latent property of embodiment. Two visible forms and twelve sequences support a bounded design comparison, not a universal model of social robots.
+
+The study measures third-person responses to short noninteractive videos. It cannot establish how users behave around a physically present robot, whether a motion is mechanically safe, whether it improves task completion, or whether it benefits a clinical population. The proposed study does not require EEG, eye tracking, actual robot operation or hardware deployment. A future live comparison would be a separate approved protocol with its own technical and safety qualification. If paired legal recordings are unavailable, reporting a render-only feasibility result is appropriate, but the transport hypothesis remains unanswered.
+
+No sample or artifact has yet been obtained for these conditions. Ethical and data-governance approvals, instrument rights, stimulus provenance and the feasibility decision are required before execution. No participant or clinical findings, hardware performance, or generalized uncanny-valley effect is established by this prospective manuscript.
 
 \section{Conclusion}
-The proposed experiment would test whether more human-like social behaviour improves or reduces acceptance of clearly robotic agents. Scientific conclusions await qualified data, controlled stimuli and preregistered analysis; physical validation is optional and subject to its own readiness gate.
+Naturalness of visible social motion can plausibly affect the appraisal of mechanical robots in more than one direction. Important prior studies already established that motion-dependent likability and unease need not align, so an original contribution must be more specific. A matched comparison of motion contrasts across recorded and rendered mechanical robots, using a clear primary endpoint and a practical agreement criterion, would test whether a digital stimulus can substitute for the recorded representation within a bounded set. The result could be agreement, material divergence or uncertainty; each is scientifically interpretable if stimuli and measurement are adequately qualified.
+
+\renewcommand{\bibfont}{\small}
+\setlength{\bibsep}{3pt}
+\bibliographystyle{plainnat}
+\bibliography{references}
 \end{document}

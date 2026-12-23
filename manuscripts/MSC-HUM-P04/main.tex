@@ -1,26 +1,140 @@
 \documentclass[11pt,a4paper]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
+\usepackage{amsmath,amssymb,booktabs}
+\usepackage[hidelinks]{hyperref}
 \usepackage[margin=27mm]{geometry}
 \title{The Engineering of Disorder: Can a Messy Assembly Workstation Be More Efficient?}
 \author{Mateusz Pomianek}
-\date{Version 0.2.0, 7 December 2026}
+\date{Version 0.3.0, 23 December 2026}
 % scientific_owner: Mateusz Pomianek (MatPomGit)
 \begin{document}
 \maketitle
 \begin{abstract}
-Organizing an assembly workstation consumes time while potentially accelerating subsequent component retrieval. The proposed discrete-event simulation compares no tidying, periodic full tidying, static frequency-based placement and demand-adaptive selective placement on matched retrieval sequences. All policies account for initial organization, retrieval, relocation and the prespecified terminal condition; static placement uses training or prior frequency information rather than future test requests. The proposed primary endpoint is expected total retrieval and organization time per workload.
+Organizing an assembly workstation consumes time while potentially accelerating retrieval and reducing component confusion. Prior research has already considered dynamic storage assignment and the separation of similar-looking parts; neither selective organization nor adjacency alone constitutes a new method. A conditional extension is proposed in which uncertain error-correction costs are included in a finite-workload estimate of the value of relocation. An analytical decision boundary separates retrieval savings from expected correction savings and relocation overhead, identifying a region in which the choice cannot be justified from the available knowledge. The prospective comparison would use matched retrieval sequences and include a strong cost-aware selective placement comparator. No simulated or observed workload outcomes are reported; the proposed extension requires methodological and literature review before authorization.
 \end{abstract}
-\section{Research question and hypothesis}
-Demand-adaptive selective organization is expected to reduce total workload time relative to prespecified fixed organization policies in some heterogeneous demand and relocation-cost regimes.
-\section{Proposed method}
-The proposed analysis would pair policy results within each independently generated retrieval workload. Total time would include initial organization, retrieval and relocation under the prespecified terminal condition. Analytical limiting cases and enumeration for small layouts would check the model; sensitivity analyses would vary demand concentration, layout and relocation cost. Secondary outcomes include retrieval time, relocation time and the number of reorganizations.
-\section{Related work and decision boundary}
-Hausman, Schwarz and Graves (1976, doi:10.1287/mnsc.22.6.629) studied storage assignment in automatic warehousing and provide a precedent for placing frequently requested items in advantageous locations. Here the object of comparison is the total effort over a finite assembly workload, which includes the time spent changing a layout as well as time saved during retrieval. The presence of selective placement alone does not distinguish it from earlier storage models. The comparison asks under which workload and relocation conditions adaptation is worth its cost.
 
-\section{Proposed experiment and interpretation}
-Within one independent workload, policies would receive the same request sequence and account for the same start and endpoint conventions. The static rule would use only prior frequency information; the adaptive rule would update only from requests available at its decision time. Stable demand is a useful diagnostic because differences can arise from initial organization and unnecessary moves even without changes in popularity. When demand shifts, a lower retrieval time could coexist with a higher total if the sequence ends before relocation costs are recovered. Reporting both components exposes that trade-off without treating the simulated workstation as an empirical model of worker search.
+\section{Introduction}
 
-\section{Scope}
-The planned evaluation uses computational experiments in Python. The simulation concerns retrieval and organization costs under specified layouts. Empirical conclusions about human ergonomics require separate evidence.
+A workstation is organized to support reliable completion of assembly operations rather than to maximize visual order. Time spent rearranging components does not directly advance production, but may shorten subsequent retrievals or reduce errors. A tidy arrangement may also be unsuitable if it changes the locations of frequently picked components shortly before the workload ends. Assessing organization by retrieval time alone may consequently favor frequent relocation even when its implementation consumes more time than it saves. Conversely, an apparently efficient retrieval route may conceal the cost of correcting a wrong selection.
+
+This study considers a stationary assembly-kitting setting with labeled components and finite storage slots. The unit of observation would be a complete workload from a common starting arrangement to a common terminal inventory state. The aim is to determine when the predicted advantage of relocation can be established under uncertain error rates, and when plausible alternatives remain indistinguishable. The proposed model explicitly separates the cost of obtaining a component from the probability of choosing the wrong component. This is a distinction between the efficiency and reliability of a specified allocation. It is not a claim about the personality of workers or the psychological benefits of disorder.
+
+\section{Related research and research boundary}
+
+Kofler et al. \cite{kofler2010} defined storage objectives combining item turnover and co-occurrence, then evaluated reassignment through warehouse-picking simulation. Their formulation shows that storage location decisions depend on the request pattern and the movement model, not simply on the apparent order of items. Dynamic selective reorganization is therefore an established comparison mechanism rather than a new contribution. The earlier audit also identified multi-period relocation precedents. A comparison only between static organization and a more flexible adaptive policy would confound the effect of adaptation with differences in the policies' available actions.
+
+The three automotive cases analyzed by Fager et al. \cite{fager2021} linked the preparation of kits to several sources of error. In their cross-case analysis and Table 5, separating visually similar components appeared as an error-prevention measure. Their second case also identified an assembly-sequence constraint on the arrangement of parts. These observations motivate treating confusion and access time as distinct costs, subject to physical feasibility. They are case-based evidence and do not supply a transferable probability increment for any specified distance. In particular, evidence of incorrect restocking cannot be interpreted as a direct estimate of the probability of an initial wrong pick.
+
+Diefenbach and Glock \cite{diefenbach2021} also considered incorporating error-prevention rules into mathematical storage-assignment models; the accessible conference abstract specifically identifies proximity of look-alike items and reports a computational comparison. The abstract does not establish how uncertainty in error and correction costs was represented, so it is insufficient to establish a distinct contribution for the present extension. Even a quality-aware optimization model cannot therefore be asserted to be new merely because it penalizes adjacency.
+
+The candidate contribution is narrower: a comparison of the decision stability and realized modeled cost of moving parts when an error-related saving is only set-identified, and the decision may require abstention from a relocation whose apparent advantage depends on the unidentified parameter. The scientific question is whether explicitly checking this decision robustness adds useful information beyond a quality-aware point-estimate selective relocation policy. A negative finding would also be informative as an analysis of the limits of the extension. The closest prior work on uncertainty-aware storage assignment must still be examined. The present proposal remains on hold.
+
+\section{Model and analytical decision conditions}
+
+Let $I$ denote a finite set of component types and $S$ a set of feasible labeled positions. For a position map $x:I\to S$, impose injectivity and any assembly-sequence restrictions. A single request for type $i$ has baseline service time $r_i(x)$, in seconds, including locating and collecting the desired part when it is selected correctly. Let $p_i(x)$ be the probability of an initial wrong selection and $c_i(x)$ be the expected additional correction time conditional on that event. This correction includes restored inventory and successful retry, not merely detection. The expected service time is therefore
+\[
+u_i(x)=r_i(x)+p_i(x)c_i(x).
+\]
+This identity follows from conditional expectation. It does not require independent events across requests, but an assumption about the stability of $p_i$ and $c_i$ within each decision interval is necessary if they are represented by fixed scalars. All parts are assumed returned to their intended locations or replaced to maintain availability. If an event propagates to later tasks and changes inventory, the simplified model is invalid; the complete workload would need to account for that downstream disruption explicitly.
+
+For decision times indexed by $t$, an arrangement $x_t$ is chosen before the next request is revealed. A change incurs $m(x_{t-1},x_t)$ seconds. For a workload of length $H$, its expected modeled time is
+\[
+J=\mathbb E\left[\sum_{t=1}^H
+    \{m(x_{t-1},x_t)+u_{i_t}(x_t)\}
+    +m_\mathrm{end}(x_H)\right].
+\]
+The endpoint term represents the cost of restoring the common initial arrangement after the final request. Any study of ongoing operation without restoration would require a separately defined terminal valuation and should not be pooled with this finite-horizon comparison.
+
+For a proposed rearrangement $x\to y$ held over the remaining $h$ requests, assume expected component counts $n_i$ and a common correction cost $c_i$ per type independent of layout. The expected net gain relative to keeping $x$ is
+\begin{align*}
+G(x,y)&= B+Q-M,\\
+B&=\sum_i n_i[r_i(x)-r_i(y)],\\
+Q&=\sum_i n_i c_i[p_i(x)-p_i(y)],\\
+M&=m(x,y)+m_\mathrm{end}(y)-m_\mathrm{end}(x).
+\end{align*}
+Only $G>0$ justifies a positive expected time saving under these assumptions. A faster retrieval layout may be undesirable if its quality cost grows, while a slightly slower layout can dominate if fewer expensive errors occur. The decision at the current time cannot use the actual future request counts; $n_i$ is a forecast from permitted information. For multiple rearrangements this single-decision formula is a local criterion rather than a guarantee of global optimality.
+
+An explicit adjacency-sensitive risk model can be used as a deliberately simplified case. Define
+\[
+ a_i(x)=\max_{j\ne i}\{s_{ij}\,\mathbf{1}[d(x_i,x_j)\leq d_0]\},
+ \qquad p_i(x)=p_{i0}+\theta_i a_i(x),
+\]
+where $s_{ij}\in[0,1]$ denotes a declared visual confusability score, $d_0$ an adjacency threshold, and $0\leq\theta_i\leq1-p_{i0}$. The maximum avoids interpreting multiple neighboring alternatives as independent probabilities. The function is a proposed sensitivity model, not an empirically validated psychophysical law. It separates the distance relevant to visual confusion from the service-time ordering imposed by $r_i$. No age or operator-level differences are inferred from the scalar parameter.
+
+The direction of association described in the literature provides no estimate of $\theta_i$. Suppose the expected aggregate quality gain $Q$ is bounded by $Q_-$ and $Q_+$ under an admissible set of confusability increments, correction costs and demand forecasts. If $B$ and $M$ are fixed for the candidate decision, then
+\[
+ G\in[B+Q_--M,\ B+Q_+-M].
+\]
+A move is robustly favored if the lower endpoint exceeds zero; it is robustly disfavored if the upper endpoint is negative. The remaining cases are unresolved under this uncertainty set. A conservative policy can retain the current arrangement for unresolved or exact-tie cases, avoiding a claimed benefit that depends on an unsupported point value. Such abstention does not guarantee a lower realized cost: delaying a beneficial rearrangement may reduce efficiency. Conversely, a point-estimate policy may accept a costly unnecessary move. This is the trade-off the proposed comparison would evaluate.
+
+For uncertain demand counts and costs, one should compute the bounds jointly over the declared scenario set rather than add separate marginal extremes and assert they are attainable. This also distinguishes a model uncertainty interval from a confidence interval of observed outcome estimates. The former reflects assumptions and remains even if Monte Carlo error becomes negligible.
+
+\subsection{Illustrative decision examples}
+
+Consider a simplified pair of arrangements with a proposed saving of 12 seconds in initial retrieval time and 20 seconds additional relocation and endpoint costs. Forty expected requests concern the visually confusable component. Separation could reduce the wrong-pick probability by $\delta$, and one wrong selection is assumed to cost 5 additional seconds to correct. The gain is
+\[
+G=12+40\cdot5\delta-20=-8+200\delta.
+\]
+The decision changes at $\delta=0.04$. Table~\ref{tab:bounds} contrasts three hypothetical admissible intervals; none is estimated from observations.
+
+\begin{table}[htbp]
+\centering
+\caption{Illustrative decision intervals under fixed service and movement costs.}
+\label{tab:bounds}
+\begin{tabular}{lrrl}
+\toprule
+$\delta$ interval & $G_-$ (s) & $G_+$ (s) & Decision\\
+\midrule
+$[0,0.02]$ & $-8$ & $-4$ & retain\\
+$[0.02,0.06]$ & $-4$ & $4$ & unresolved\\
+$[0.06,0.10]$ & $4$ & $12$ & relocate\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+This example shows that the decision distinction can matter even for policies that share the same access-time forecast. It is a transparent arithmetic example of the proposed estimand rather than a benchmark, a measured probability or evidence that the suggested decision rule is superior.
+
+\section{Proposed benchmark after authorization}
+
+The existing hypothesis remains that demand-adaptive selective organization could lower total workload time relative to fixed organization policies in some demand and relocation regimes. The narrower extension would add the falsifiable prediction that the conservative uncertainty-aware policy may reduce correction and relocation losses relative to a quality-aware point rule when calibration is poor, while in accurately calibrated stable regimes the conservative policy may miss useful moves. The contribution would not be inferred simply from a comparison with an intentionally disadvantaged static policy.
+
+A finite workload would begin at a common feasible arrangement with the same number of units for each component type. A proposal for review is to use small four-position and eight-position racks, each containing equal numbers of types, and 40 or 160 requests. A stable regime uses a fixed categorical distribution; a shifted regime changes the frequency ranking halfway through, with change time hidden from online policies; uniform demand provides a negative control for access-based rearrangement. Feasible location sets and their service times would be fixed in a configuration manifest, and several distinct matrices of confusable types would be crossed with the frequency ranking, rather than always assigning highest confusion to most frequent components. For the simplest check, adjacency follows slot order, and the similarity matrix is symmetric, binary, with the diagonal zero. More complex ordinal similarity requires independently defensible inputs.
+
+All online policies would face the same forecast opportunity, candidate relocation operations and movement-cost budget. A common estimator could be the empirical frequencies from the preceding block with a prespecified smoothing prior, available only after observed requests. No rule receives hidden generating probabilities or future requests. For the matched stochastic evaluation, independent workload seeds generate demand traces and common uniform variates for error events; thresholding the same variate by each policy's risk probability couples the events across policies without asserting they are identical. A test-time true $\theta$ is used only by the event generator, not the policy. Nominal values and uncertainty sets would be prepared prospectively and assessed on separate calibration workloads; out-of-set conditions would be reported as misspecification, not removed.
+
+Five comparison classes are proposed:
+\begin{enumerate}
+\item Keep the starting allocation throughout the workload.
+\item Full reorganization at common fixed block boundaries.
+\item Static frequency-based organization using prior data only.
+\item Selective relocation using a common point estimate for expected service and correction time and including the full movement cost.
+\item Selective relocation using the same candidates but the lower bound of net gain over a declared uncertainty set; retain the current state when no candidate has strictly positive lower bound.
+\end{enumerate}
+An access-only version of the fourth rule, with $p_ic_i$ omitted from decisions but retained in outcome accounting, would isolate the effect of including quality cost. A mandatory negative control sets all adjacency increments to zero so that the added mechanism cannot produce quality savings. Another lets the uncertainty set collapse to the shared point estimate; the fourth and fifth policies must then make identical choices under the same deterministic tie-breaker. An exact finite-state schedule using future demand on a small case can provide an offline lower bound only, not a deployable baseline. For configurations with no feasible relocation, all adaptive rules must retain the starting allocation.
+
+Candidate parameters are deliberately dimensioned rather than tied to a specific factory: ratios of correction time and movement overhead to baseline mean service time, and risk increments between zero and a positive declared model value. Starting layouts, probabilities, horizon, block size, service-time and relocation costs, uncertainty-set construction, and random seeds would be locked only after the owner accepts the scope and the T02--T05 checks are performed. No pilot or main benchmark has been run.
+
+\section{Estimand, uncertainty and interpretation}
+
+The primary planned estimand for each frozen condition is the expected difference of complete workload time between each adaptive rule and the strong point-estimate selective rule. The independent experimental unit is the matched workload, not its individual retrievals. For $R$ independent workloads, let $Y_{k,A}$ and $Y_{k,B}$ denote realized modeled workload times including error events, and define $D_k=Y_{k,A}-Y_{k,B}$ in seconds per workload, where negative values favor $A$. Estimate the contrast with the paired mean and a workload-level confidence interval. Report the empirical distribution of $D_k$, the probability of a positive saving, and the number of cases in which the uncertainty-aware rule retains a layout that the point rule would move. Individual errors and states within a workload do not supply independent degrees of freedom.
+
+The simulation precision would be set before the production runs. If $s_D$ is the standard deviation of paired differences in a separate pilot, a provisional normal-approximation calculation for absolute Monte Carlo half-width $\epsilon$ is $R\geq(1.96s_D/\epsilon)^2$. For illustration only, $s_D=60$ seconds and $\epsilon=5$ seconds would require 554 independent workloads after ceiling. For $s_D=30$ or 120 seconds the corresponding planning values are 139 or 2213. These are arithmetic examples, not fixed sample sizes or evidence about actual dispersion. The pilot must check asymmetry, rare costly events and convergence. If confirmatory comparisons are made across multiple conditions, the primary contrasts and multiplicity strategy must be set before test workloads. An exploratory condition map must be labeled accordingly, and parameters must not be tuned to produce an attractive region.
+
+The reported secondary components would be retrieval seconds, correction seconds, relocation and restoration seconds, counts of wrong selections and rearrangements, and the fraction of unresolved relocation opportunities. A reduction in modeled retrieval time does not establish a lower overall cost and an apparent benefit obtained by assuming a high error penalty does not establish industrial value. Sensitivity analyses vary the severity of correction costs, estimated risk and the length of the remaining workload, including adverse misspecification of the uncertainty set. The declared model envelope and consequences of uncovered cases are as important as the favorable conditions.
+
+\section{Limitations and readiness}
+
+The proposed probability model does not estimate human memory, visual search, fatigue or transfer to a real workstation. It ignores correlated errors caused by incorrectly restocked components and must not be extrapolated to that mechanism. The assembly order, actual feasible placements, task interruption and correction consequences might impose constraints not contained in the simplified example. Real error rates and correction time would require independent measurements and applicable approvals. No physical system or participant is necessary for the prospective model-only comparison, but computational work alone cannot justify ergonomic conclusions.
+
+The original claim that selective placement may be worthwhile has clear prior-art overlap. The proposed uncertainty-aware decision comparison is a candidate contribution, not a demonstrated novelty. A targeted audit of robust and dynamic error-aware allocation is necessary before proceeding. The study retains IDEA\_HOLD; no experiments, simulated observations or empirical data are claimed. Model derivations and illustrative arithmetic are design-stage reasoning only.
+
+\section{Conclusion}
+The value of relocating components is jointly determined by anticipated retrieval, error correction and movement costs, rather than appearance alone. The derived decision interval explains when an advantage remains unidentified if error costs cannot be calibrated. A prospective matched comparison with a strong quality-aware baseline could quantify the usefulness and cost of retaining layouts under uncertainty. Approval and verification of this contribution precede any benchmark.
+
+\begin{thebibliography}{9}
+\bibitem{kofler2010} M. Kofler, A. Beham, S. Wagner, M. Affenzeller and C. Reitinger, Reassigning storage locations in a warehouse to optimize the order picking process, Proceedings of EMSS, 2010. \url{https://www.msc-les.org/proceedings/emss/2010/EMSS2010_77.pdf}.
+\bibitem{fager2021} P. Fager, R. Hanson, L. Medbo and M. I. Johansson, Links between kit quality and kit preparation design, International Journal of Production Research 59(18), 5525--5539, 2021. DOI: \href{https://doi.org/10.1080/00207543.2020.1785035}{10.1080/00207543.2020.1785035}.
+\bibitem{diefenbach2021} H. Diefenbach and C. H. Glock, Storage assignment strategies to reduce manual picking errors with an emphasis on an ageing workforce, conference abstract (accessed 23 December 2026). \href{https://publications.waset.org/abstracts/142787/storage-assignment-strategies-to-reduce-manual-picking-errors-with-an-emphasis-on-an-ageing-workforce}{Conference abstract 142787}.
+\end{thebibliography}
 \end{document}

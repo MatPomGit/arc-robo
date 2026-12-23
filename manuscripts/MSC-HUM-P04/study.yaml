@@ -43,7 +43,8 @@
   },
   "analysis": {
     "methods": [
-      "Paired workload-level time differences quantify the trade-off. Analytical limiting cases and small-layout enumeration verify the model, while sensitivity analysis varies demand skew, layout and relocation cost."
+      "Paired workload-level time differences quantify the trade-off. Analytical limiting cases and small-layout enumeration verify the model, while sensitivity analysis varies demand skew, layout and relocation cost.",
+      "Candidate scope extension pending T01 review: compare point-estimate quality-aware selective placement against conservative interval-based placement on matched finite workloads, with separately accounted retrieval, correction, movement and restoration costs; zero-confusion and singleton-uncertainty controls. No parameter or replication count frozen."
     ],
     "validation": "Freeze protocol and decision thresholds after novelty and feasibility audit; use fixed seeds, matched inputs and independent limiting-case checks. The simulation concerns retrieval and organization costs under specified layouts. Empirical conclusions about human ergonomics require separate evidence."
   },

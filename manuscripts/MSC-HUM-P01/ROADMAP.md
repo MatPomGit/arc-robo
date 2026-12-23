@@ -24,3 +24,11 @@ Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja planu 1.4.1, 2026-12-
 - Issues służą wyłącznie konkretnym usterkom, blokadom i wspólnym zależnościom. E0–E8 opisuje wykonanie zadania, nie zastępuje jego ID.
 
 Następne zadanie: T08, walidacja rycin, kontrola źródeł v1.4.1 oraz kontrola PDF, a następnie T09, niezależny odbiór końcowy przed konwersją do formatu TiAM. B01 względem Caputo zamknięta; nie oznacza globalnego pierwszeństwa ani zgody na zgłoszenie.
+
+## Obsługa zgłoszenia i dowodu
+
+| ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+| --- | --- | --- | --- | --- |
+| PUB1 | Zweryfikować rzeczywiste zgłoszenie właściciela oraz aktualne wymagania TiAM, format i opłaty. | Potwierdzenie redakcji, identyfikator, data, wersja złożonego pliku; rozbieżności względem v1.4.1 udokumentowane. | T08–T09 pozostają obowiązujące dla nowej wersji | NOT_VERIFIED |
+| PUB2 | Przy zmianach opracować pakiet zgodny z wymaganiami redakcji. | Odbiór T09 na dokładnej wersji, PDF i pliki źródłowe, obowiązkowe oświadczenia oraz decyzja autora o kosztach. | PUB1, T09 PASS | BLOCKED |
+| PUB3 | Zachować potwierdzenie już dokonanego zgłoszenia; nową wersję wysyła wyłącznie autor, jeśli wymaga tego redakcja. | Identyfikator, data, wersja i status potwierdzonego zdarzenia w rejestrze publikacji; bez ponownego zgłoszenia tego samego artykułu. | PUB1; PUB2 tylko dla nowej wersji | NOT_VERIFIED |

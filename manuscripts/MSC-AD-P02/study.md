@@ -39,3 +39,7 @@ Protokół i etyka: Niepotwierdzone; plan nie upoważnia do rekrutacji, pomiaró
 ## Dedykowana analiza wrażliwości (E1.19)
 
 Kalibracja GLMM E1.18 dotyczy innych punktów końcowych. W dedykowanej symulacji należy generować sparowane trajektorie trzech polityk w tych samych scenariuszach, różnicując częstość potrzeby pomocy, błędne rozpoznanie intencji, brak potwierdzenia i korelację okazji wewnątrz scenariusza. Bootstrap całych scenariuszy musi zachowywać wszystkie trzy polityki; obok ryzyka niewłaściwej interwencji raportować pominiętą pomoc i zakres pomocy. Liczba niezależnych scenariuszy wymaga własnej kalibracji.
+
+## Uściślenie projektowe (do T02)
+
+Zaproponowano model dwuetapowy: detekcja D oraz potwierdzenie Q, warunkowo względem Y, czyli dopuszczalnej potrzeby. Pokrycie sa; przy identycznym pokryciu przewaga względem losowo ograniczonej polityki kontekstowej ma znak a−b. W [manuskrypcie](main.tex) opisano 12 okazji na scenariusz, parametry konstrukcyjne, niezależne strojenie/test, tolerancję dopasowania do zatwierdzenia i bootstrap całych scenariuszy. Odrębnie są mierzone pytania, odmowa i nierozstrzygnięta eskalacja. Brak pomiarów lub eksperymentu; T01 [audyt](protocol/novelty.md) czeka na decyzję GO.

@@ -2,54 +2,109 @@
 \usepackage[utf8]{inputenc}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[margin=27mm]{geometry}
-\usepackage[polish]{babel}
+\usepackage[margin=25mm]{geometry}
+\usepackage[polish,provide=*]{babel}
+\usepackage{amsmath,booktabs}
+\usepackage{microtype}
+\setlength{\emergencystretch}{3em}
 \usepackage[hidelinks]{hyperref}
 \title{Robot asystujący osobom z otępieniem w czynnościach życia codziennego}
 \author{Mateusz Pomianek}
-\date{Szkic koncepcyjny, wersja 0.2.0, 2026-12-18}
+\date{Wersja 0.3.0, 2026-12-23}
 % scientific_owner: Mateusz Pomianek (MatPomGit)
 \begin{document}
 \maketitle
 \begin{abstract}
-Czy robot korzystający z jawnej eskalacji i potwierdzania poleceń ogranicza niebezpieczne interwencje przy zachowaniu samodzielności użytkownika? Symulowane, bezpieczne scenariusze czynności domowych; porównać przypomnienia stałe, kontekstowe i kontekstowe z potwierdzaniem. Najpierw model i scenariusze, bez fizycznego wdrożenia. Jest to prospektywna koncepcja badawcza bez wyników empirycznych.
+Wspomaganie czynności dnia codziennego wymaga ograniczenia niepotrzebnych podpowiedzi bez redukcji dostępnej pomocy. W pracy sformalizowano decyzję o podpowiedzi jako dwuetapowe rozpoznanie potrzeby oraz jej potwierdzenie. Przy identycznej czułości końcowej dodatkowy kanał potwierdzający poprawia swoistość względem losowo ograniczanej polityki kontekstowej wtedy, gdy prawdopodobieństwo pozytywnego potwierdzenia po detekcji jest większe w przypadku rzeczywistej potrzeby niż przy fałszywym alarmie. W modelu rozdzielono brak odpowiedzi, odmowę, koszt pytania oraz eskalację do człowieka. Zaproponowano procedurę porównania trzech polityk przypominania na wspólnych scenariuszach oraz analizę z rozłącznymi zbiorami strojenia i testowania. Wyprowadzenie opisuje warunki działania reguły decyzyjnej, a nie skuteczność kliniczną. Badanie symulacyjne pozostaje na etapie projektu.
 \end{abstract}
-\section{Pytanie badawcze i hipoteza}
-Polityka pomocy z potwierdzeniem i eskalacją zmniejsza częstość niewłaściwych interwencji względem stałego harmonogramu przy porównywalnym zakresie pomocy.
-\section{Proponowana metoda}
-Symulowane, bezpieczne scenariusze czynności domowych; porównać przypomnienia stałe, kontekstowe i kontekstowe z potwierdzaniem. Najpierw model i scenariusze, bez fizycznego wdrożenia. Badanie symulacyjne bez uczestników.
-\subsection{Procedura symulacyjna}
-Rejestr scenariuszy określa etapy czynności, ukrytą potrzebę pomocy, preferencje i zakłócenia obserwacji. Porównuje się przypomnienia stałe, kontekstowe oraz kontekstowe z potwierdzeniem na tych samych scenariuszach i wspólnych realizacjach losowych. Rubryka bezpieczeństwa jest ustalana niezależnie od polityk. Scenariusze strojenia i testowania pozostają rozłączne. Nie przewiduje się udziału pacjentów ani fizycznego wdrożenia.
-\subsection{Architektura i analiza}
-Symulator obejmuje generator stanów, model obserwacji, interfejs polityki, model odpowiedzi użytkownika i niezależny ewaluator. Polityka nie ma dostępu do ukrytej etykiety potrzeby pomocy. Dla scenariusza $s$ oblicza się sparowaną różnicę ryzyka $\delta_s=R_{s,A}-R_{s,K}$. Estymand zależy od wcześniej określonego rozkładu scenariuszy; należy raportować średnią różnicę i przedział niepewności z resamplingiem całych scenariuszy. Osobno raportuje się pominięcia wymaganej pomocy i zakres interwencji. Analiza wrażliwości obejmuje błędy detekcji, częstość potrzeby pomocy i model potwierdzania. Liczbę replikacji należy dobrać do wymaganej precyzji Monte Carlo. Wyniki pozostają warunkowe względem założeń symulatora.
-\section{Wskaźnik i analiza}
-Niewłaściwe interwencje na zaplanowaną okazję. Liczba interwencji sprzecznych z uprzednio ustaloną rubryką potrzeb i bezpieczeństwa podzielona przez liczbę okazji. Sparowane symulacje na tych samych scenariuszach; analiza wrażliwości na błędy detekcji i preferencje pomocy. Odrębnie ocenić ryzyko niepodjęcia działania.
-\section{Zakres i ograniczenia}
-Jest to symulacyjna koncepcja polityki HRI, nie zweryfikowany robot opiekuńczy. Nie wolno automatyzować działań medycznych. MSC-AAL-P06 dotyczy alertów opiekunów, a MSC-AD-P01 pamięci użytkownika. Protokół, kryteria kwalifikacji i podstawy źródłowe wymagają weryfikacji.
-\section{Podstawy teoretyczne i wkład naukowy}
-Roboty społecznie asystujące pełnią funkcje wspierające interakcje społeczne, aktywność i trening poznawczy \cite{abdi2018}. Przeglądy dotyczące otępienia wskazują na ograniczone dowody poprawy funkcji poznawczych oraz możliwe korzyści w zakresie wybranych objawów behawioralnych \cite{yu2022,jmir2025robots,gerontologist2026aisar}. Wyniki te nie przesądzają o skuteczności adaptacyjnej pomocy w czynnościach codziennych. Wkład projektu dotyczy porównania pomocy minimalnie wystarczającej z pomocą o stałym poziomie, z oddzielną oceną poprawnego wykonania zadania, liczby interwencji robota i samodzielności użytkownika. Metadane źródeł wymagają niezależnej weryfikacji.
-Przegląd Yu i współpracowników \cite{yu2022} objął 66 badań z udziałem 1750 osób z otępieniem, w tym tylko cztery badania robotów wspierających opiekę domową. Metaanaliza krótkoterminowego efektu robota PARO na funkcje poznawcze względem standardowej opieki dała SMD = 0,03 (95\% CI: od -0,32 do 0,38; trzy badania, 128 uczestników). Akceptowalność urządzenia nie stanowi dowodu skuteczności klinicznej. W niniejszym projekcie symulacyjnym należy porównywać trzy wcześniej określone polityki przypomnień na identycznych scenariuszach, mierząc niewłaściwe interwencje oraz pominięcia wymaganej pomocy. Samodzielność jest operacjonalizowana wyłącznie jako właściwość modelowanego scenariusza, a nie wynik kliniczny. Pozostałe źródła wymagają weryfikacji przed zamrożeniem protokołu.
-Yu i współpracownicy \cite{yu2022} wykazali, że krótkoterminowy efekt robota PARO względem standardowej opieki na jakość życia wynosił SMD = -0,05 (95\% CI: od -0,52 do 0,42; dwa badania, 127 uczestników). Szeroki przedział ufności nie uzasadnia wniosku o równoważności interwencji. Wyniki robotów towarzyszących nie identyfikują efektu polityki adaptacyjnego przypominania. W symulacji należy badać kompromis pomiędzy zbędną pomocą a pominięciem koniecznej interwencji, przy porównywalnym pokryciu i identycznych scenariuszach. Wnioski dotyczą wyłącznie zachowania polityki w modelu, a nie autonomii klinicznej pacjentów.
-\section{Synteza krytyczna literatury}
-Synteza krytyczna \cite{abdi2018,yu2022} rozdziela wykonalność i akceptowalność robotów od dowodów skuteczności klinicznej. Brak istotnej różnicy klinicznej nie oznacza równoważności, a pozytywna ocena interakcji nie potwierdza bezpieczeństwa decyzji o pomocy. Projekt symulacyjny może ocenić kompromis pomiędzy zbędnymi i pominiętymi interwencjami, lecz nie rozstrzyga wpływu na funkcjonowanie osób z otępieniem.
-\section{Model decyzyjny asystowania}
-Wspomaganie czynności codziennych wymaga rozróżnienia potrzeby pomocy, preferencji użytkownika i niepewności obserwacji. Robot społecznie asystujący nie musi realizować tej samej funkcji co system przypominania \cite{abdi2018,yu2022}. W modelu symulacyjnym stan $s_t$ opisuje etap czynności i potrzebę pomocy, obserwacja $o_t$ jest potencjalnie niepełna, a działanie $a_t$ reprezentuje brak interwencji, przypomnienie lub prośbę o potwierdzenie. Polityka $\pi$ wybiera działanie na podstawie dostępnej historii, bez dostępu do ukrytego stanu referencyjnego.
-\section{Ocena bezpieczeństwa polityki}
-Dla $N$ zaplanowanych okazji wskaźnik niewłaściwych interwencji wynosi $R=N^{-1}\sum_t I_t$, gdzie $I_t$ oznacza naruszenie wcześniej ustalonej rubryki. Odrębny wskaźnik pominięcia wymaganej pomocy należy obliczać względem okazji wymagających interwencji. Zakres pomocy i liczba próśb o potwierdzenie są raportowane osobno. Trzy polityki należy uruchamiać na identycznych scenariuszach i porównywalnych realizacjach zakłóceń. Analiza wrażliwości obejmuje błędy obserwacji, różne preferencje i częstość sytuacji wymagających pomocy. Wskaźniki są właściwościami modelu symulacyjnego; nie stanowią pomiaru autonomii ani bezpieczeństwa klinicznego.
-\section{Hipotezy mechanistyczne i wkład naukowy}
-Mechanizm projektowanej polityki polega na ograniczeniu interwencji podejmowanych przy niepewnej potrzebie pomocy. Dla polityki $\pi$ można opisać kompromis wektorem $(R_{\pi},M_{\pi},C_{\pi})$, gdzie składniki oznaczają ryzyko niewłaściwej interwencji, ryzyko pominięcia wymaganej pomocy i zakres pomocy. Redukcja pierwszego składnika przez całkowite wycofanie pomocy nie stanowi sukcesu. Hipoteza wymaga porównania przy wspólnym osiągalnym zakresie pomocy i raportowania pominięć. Wkład względem przeglądów \cite{abdi2018,yu2022} dotyczy kontrolowanego benchmarku polityk, nie klinicznej skuteczności robota. Model nie reprezentuje zweryfikowanej autonomii pacjenta.
-\section{Plan analiz statystycznych (SAP)}
-\subsection{Operacjonalizacja zmiennych}
-Niewłaściwa interwencja na okazję (0/1); trzy polityki; scenariusz, potrzeba pomocy i zakłócenia. Drugorzędowo pominięcie wymaganej pomocy, zakres pomocy i liczba potwierdzeń.
-\subsection{Hipotezy i estymandy}
-$H_0:\Delta=0$, $H_1:\Delta\ne0$ dla sparowanej różnicy ryzyka polityki kontekstowej z potwierdzeniem względem stałej; oczekiwany kierunek ujemny. Bootstrap całych scenariuszy, z zachowaniem par. Porównanie trzeciej polityki jako dodatkowe; korekta Holma dla rodziny potwierdzających kontrastów dodatkowych, jeśli zostaną zadeklarowane.
-\subsection{Planowanie liczebności}
-Referencyjna precyzja niezależnego ryzyka przy połowie szerokości 95\% CI równej 0,03 wymaga 385, 683, 897 okazji dla ryzyka 0,10, 0,20, 0,30. Siatka 400, 700, 900 stanowi punkt startowy, nie liczbę niezależnych scenariuszy. Docelowa liczba replikacji zależy od wariancji sparowanego kontrastu i błędu Monte Carlo.
-Przyjęto dwustronne $\alpha=0{,}05$, moc docelową 0,80 i 95\% przedziały ufności. Analizy drugorzędowe są eksploracyjne, chyba że wcześniej określono rodzinę hipotez potwierdzających. Przed badaniem należy zamrozić reguły analizy, wersje oprogramowania i ziarna losowe.
-\subsection{Wstępna symulacja Monte Carlo}
-Referencyjna symulacja sparowanych średnich klastrowych z pięcioma obserwacjami na klaster, wyjściowym logitem -1,5, odchyleniem efektu losowego 0,7 i kontrastem logitowym -0,3 dała dla 320 klastrów moc 0,8830 oraz empiryczny błąd pierwszego rodzaju 0,0499 (po 10000 replikacji). Nie modelowano pełnej polityki robota ani dopasowania pokrycia. Wynik nie wyznacza ostatecznej liczby scenariuszy.
-\subsection{Dedykowana analiza wrażliwości}
-Kalibracja GLMM E1.18 dotyczy innych punktów końcowych. W dedykowanej symulacji należy generować sparowane trajektorie trzech polityk w tych samych scenariuszach, różnicując częstość potrzeby pomocy, błędne rozpoznanie intencji, brak potwierdzenia i korelację okazji wewnątrz scenariusza. Bootstrap całych scenariuszy musi zachowywać wszystkie trzy polityki; obok ryzyka niewłaściwej interwencji raportować pominiętą pomoc i zakres pomocy. Liczba niezależnych scenariuszy wymaga własnej kalibracji.
+\section{Cel pomocy i tło kliniczne}
+Czynności życia codziennego obejmują pozornie proste, wieloetapowe sekwencje, które angażują pamięć celu, inicjowanie kolejnych działań oraz rozpoznawanie zakończenia zadania. W otępieniu problemy mogą dotyczyć każdego z tych elementów. Wspomaganie nie musi oznaczać przejęcia czynności przez urządzenie. Właściwa interwencja może polegać na pojedynczym przypomnieniu, powtórzeniu informacji lub udostępnieniu kontaktu z człowiekiem. Pomoc udzielona za wcześnie lub po zakończeniu czynności może natomiast utrudnić samodzielne wykonanie kolejnego kroku. W ocenie polityki należy więc oddzielić jej techniczną trafność od sprawności klinicznej człowieka i od akceptacji urządzenia.
+
+Przegląd Yu i współpracowników \cite{yu2022} uwzględnił 66 badań robotów społecznie asystujących; tylko cztery publikacje dotyczyły robotów wspierających opiekę domową. W tej grupie trzy publikacje odnosiły się do jednego badania laboratoryjnego. Nie oceniano skuteczności klinicznej robotów domowych w badaniach włączonych do tej kategorii (rozdział 3.5 i tabela 6). Dla robota towarzyszącego PARO krótkoterminowy kontrast funkcji poznawczych wobec standardowej opieki wyniósł SMD $0{,}03$ (95\% CI od $-0{,}32$ do $0{,}38$; 128 uczestników). Wniosek o braku wyraźnego efektu nie jest dowodem równoważności. Konstrukcja urządzenia, kontekst zadania i trafność polityki decyzyjnej są różnymi obiektami oceny.
+
+Bezpośredni poprzednik proponowanej metody, system COACH, monitorował wykonanie mycia rąk i generował wskazówki głosowe, wizualne lub wezwanie opiekuna \cite{mihailidis2008}. W modelu POMDP uwzględniano niepewność obserwacji i różnice w reaktywności użytkownika. Autorzy opisali fałszywe podpowiedzi wynikające z błędnej interpretacji zakończonych działań; w ich obserwacjach niektóre takie podpowiedzi dezorientowały użytkowników. Hoey i współpracownicy \cite{hoey2010} porównali decyzje POMDP z heurystykami i skrajnymi politykami. Tabela 2 wskazuje, że średnia użyteczność POMDP była najwyższa, lecz przewaga względem części prostych reguł nie była istotna statystycznie. Niektóre profile modelowanego użytkownika korzystały bardziej z reguł zdecydowanej podpowiedzi. Żaden z tych wyników nie uzasadnia automatycznego założenia, że pytanie potwierdzające zawsze pomaga. Ponadto badanie COACH opierało się na niewielkich próbach i konkretnym zadaniu, nie na uniwersalnym robocie domowym.
+
+\section{Pytanie badawcze i zakres wkładu}
+Pytanie dotyczy zależności między selektywnością pomocy a jej dostępnością: czy jawna procedura potwierdzenia i przekazania decyzji człowiekowi ogranicza nieadekwatne podpowiedzi przy porównywalnym zakresie skutecznej pomocy? Hipoteza H1 zakłada mniejszą częstość niewłaściwych interwencji na zaplanowaną okazję dla polityki z potwierdzeniem względem stałego harmonogramu. Porównanie polityki z potwierdzeniem z polityką kontekstową jest dodatkowym testem mechanizmu. Konkretny wkład względem COACH powinien dotyczyć analizy przy z góry porównywalnym pokryciu potrzeb i uwzględnieniu błędów lub odmowy odpowiedzi, a nie samego użycia modelu ukrytego stanu ani eskalacji. Nie proponuje się zmiany protokołu klinicznego i nie diagnozuje się poziomu otępienia na podstawie zachowania.
+
+\section{Model dwuetapowej decyzji}
+\subsection{Założenia i interpretacja zmiennych}
+Rozważmy jedną z góry określoną okazję do zwykłej czynności, na przykład wybór przedmiotu do uporządkowania. Zmienna $Y=1$ oznacza potrzebę i dopuszczalność pomocy według rubryki scenariusza, a $Y=0$ jej brak. Zdarzenie jest określone przed oceną polityki, nie jako konsekwencja wysłania przypomnienia. Dla tej analizy przyjmujemy $p=P(Y=1)$, $0<p<1$. Detektor zwraca $D\in\{0,1\}$: dodatnie wskazanie występuje z czułością $s=P(D=1\mid Y=1)$ i prawdopodobieństwem fałszywego alarmu $f=P(D=1\mid Y=0)$. Potwierdzenie $Q=1$ jest obserwowane wyłącznie po dodatniej detekcji. Oznaczamy
+\[
+a=P(Q=1\mid D=1,Y=1),\qquad
+b=P(Q=1\mid D=1,Y=0).
+\]
+Parametry są warunkowe wobec detekcji, dlatego nie zakłada się niezależności błędów detektora i kanału potwierdzenia. $Q=0$ może oznaczać odmowę lub inną odpowiedź negatywną, ale w pełnym modelu odmowę i brak odpowiedzi przechowuje się oddzielnie. Pytanie samo w sobie nie jest podpowiedzią. Może jednak stanowić koszt zajęcia uwagi użytkownika.
+
+\subsection{Hipoteza mechanistyczna przy stałej czułości}
+Prosta polityka kontekstowa wysyła podpowiedź wtedy, gdy $D=1$. Dla niej ryzyko niepotrzebnej podpowiedzi na okazję wynosi $F_D=(1-p)f$, a pokrycie potrzeby $C_D=s$. Dla polityki z dodatkowym potwierdzeniem podpowiedź występuje po $D=1,Q=1$:
+\[
+F_Q=(1-p)fb,\qquad C_Q=sa,\qquad M_Q=1-sa.
+\]
+Pozorna przewaga $F_Q\le F_D$ może wynikać wyłącznie z rzadszego udzielania pomocy. Dla rozpoznania mechanizmu potrzebna jest polityka kontrolna $D_a$, w której dodatnie detekcje przyjmuje się losowo z prawdopodobieństwem $a$ niezależnie od $Y$. Takie dopasowanie jest matematycznym komparatorem, nie zaleceniem losowego odmawiania pomocy człowiekowi. W benchmarku współczynnik należy oszacować w zbiorze strojenia, bez używania ukrytych etykiet w zbiorze testowym. W modelu parametrycznym:
+\[
+C_{D_a}=sa,\qquad F_{D_a}=(1-p)fa,
+\]
+\[
+F_{D_a}-F_Q=(1-p)f(a-b).
+\]
+Zatem przy dodatnim $f$ i $p<1$ potwierdzanie redukuje częstość zbędnych podpowiedzi w porównaniu z kontrolą o identycznym pokryciu dokładnie wtedy, gdy $a>b$. Przy $a=b$ dodatkowy etap nie poprawia informacji o potrzebie. Jeżeli $a<b$, może pogorszyć selektywność, na przykład gdy właściwa prośba o pomoc jest słabiej rozpoznawana niż automatyczne przytaknięcie. Łączna liczba podpowiedzi w obu politykach nie jest na ogół identyczna. To istotne rozróżnienie między utrzymaniem całkowitej częstości interwencji a utrzymaniem pokrycia potrzeb.
+
+\subsection{Koszt dodatkowej komunikacji i opóźnienie}
+Niech $c_F>0$ oznacza koszt zbędnej podpowiedzi, $c_M>0$ koszt pominiętej potrzeby, a $c_Q\geq 0$ koszt jednokrotnego pytania. Dla modelu bez późniejszej eskalacji, przy identycznym pokryciu $sa$, różnica oczekiwanych strat jest równa
+\[
+L(D_a)-L(Q)=
+c_F(1-p)f(a-b)-c_Q\{ps+(1-p)f\}.
+\]
+Sama dodatnia selektywność nie przesądza więc o dodatniej wartości decyzji: koszty zapytania muszą pozostawać poniżej korzyści ze zmniejszenia fałszywych podpowiedzi. W pełnym modelu należy również uwzględnić rozkład czasu odpowiedzi i możliwość eskalacji. Przykład bez eskalacji służy wyłącznie ustaleniu warunku identyfikowalności mechanizmu.
+
+\begin{table}[htbp]
+\centering
+\caption{Ilustracyjne obliczenia dla $p=0{,}3$, $s=0{,}8$, $f=0{,}25$. Wartości są założeniami analitycznymi, nie estymatami z obserwacji.}
+\begin{tabular}{rrrrrr}
+\toprule
+$a$ & $b$ & $C_Q$ & $F_Q$ & $F_{D_a}$ & różnica \\
+\midrule
+0,8 & 0,2 & 0,64 & 0,035 & 0,140 & 0,105 \\
+0,6 & 0,6 & 0,48 & 0,105 & 0,105 & 0,000 \\
+0,4 & 0,7 & 0,32 & 0,123 & 0,070 & $-0,053$ \\
+\bottomrule
+\end{tabular}
+\end{table}
+W tabeli pierwszy profil daje spadek zbędnej pomocy o 10,5 punktu procentowego względem kontroli o tym samym pokryciu. W profilu trzecim niższa liczba podpowiedzi względem nieselektywnego detektora nie oznacza poprawy przy porównywalnym pokryciu. Pytanie nie może być traktowane jako bezkosztowe ani jako niezależne, bezbłędne źródło prawdy.
+
+\section{Proponowany eksperyment symulacyjny}
+\subsection{Konstrukcja scenariuszy}
+Benchmark powinien obejmować neutralne zadania organizacyjne (sortowanie rzeczy, pakowanie przedmiotów, układanie kolejności czynności). Scenariusz ma 12 zaplanowanych okazji, identyfikatory etapów i referencyjne oznaczenia potrzeby pomocy, dopuszczalności podpowiedzi oraz preferencji komunikacyjnej. Potrzeba pomocy i jej dopuszczalność nie są tożsame: przy jawnej odmowie robot pozostaje przy braku podpowiedzi i może jedynie udostępnić wcześniej uzgodnioną możliwość kontaktu. Nie modeluje się sytuacji zagrożenia medycznego, urządzeń niebezpiecznych ani fizycznych działań robota. Każda realizacja obejmuje wspólny dla wszystkich polityk ciąg stanów referencyjnych i egzogenicznych błędów obserwacji. W pierwszym etapie jest to statyczny replay, nie zamknięta pętla z zależnością stanu od wcześniejszej interwencji. Pozwala odizolować efekty wyboru podpowiedzi bez zakładania niezmierzonego wpływu urządzenia na przebieg czynności.
+
+\subsection{Polityki i procedura dopasowania}
+\begin{enumerate}
+\item Stały harmonogram: podpowiedź w z góry wyznaczonych pozycjach scenariusza. Faza harmonogramu niezależna od etykiet testowych.
+\item Polityka kontekstowa: podpowiedź po dodatniej detekcji potrzeby. W dodatkowej kontroli selekcyjnej przyjmuje się jedynie losowo dobraną część dodatnich detekcji; współczynnik jest ustalany na zbiorze strojenia.
+\item Polityka kontekstowa z potwierdzaniem: po dodatniej detekcji zgłasza krótką prośbę o potwierdzenie potrzeby. Interwencja następuje wyłącznie po pozytywnej odpowiedzi. Przy odmowie nie jest ponawiana. Przy braku odpowiedzi do wcześniej ustalonego limitu czasu zapisuje się stan nierozstrzygnięty, a ewentualna eskalacja jest odrębnym zdarzeniem do rozpatrzenia przez człowieka w symulacji.
+\end{enumerate}
+Dopasowanie pokrycia analizuje się na niezależnych scenariuszach strojenia. Siatka do wyboru częstości harmonogramu i współczynnika selekcji wynosi od 0 do 1 z przyrostem 0,05; w każdym wariancie mechanizmu preferowany jest punkt o najmniejszej różnicy pokrycia, z rozstrzyganiem remisów na korzyść niższego obciążenia komunikacyjnego. Jeżeli pokrycia nie da się wyrównać, porównanie zostaje oznaczone jako nierozstrzygające; nie należy wybierać nowych progów po poznaniu wyników testowych. Tolerancja dopasowania (proponowane 0,03) wymaga zatwierdzenia w T02. Porównanie z harmonogramem stanowi test H1, a porównanie z kontrolą selekcyjną jest precyzyjniejszym testem warunku $a>b$.
+
+\subsection{Parametry, niezależność i kontrole}
+W prospektywnym benchmarku proponuje się czynniki: częstość potrzeby $p\in\{0{,}1,0{,}3,0{,}6\}$; parametry detekcji $(s,f)$ w parach $(0{,}6;0{,}1)$, $(0{,}8;0{,}25)$ i $(0{,}95;0{,}4)$; parametry potwierdzenia $(a,b)$ z trzech profili tabeli; niezależne profile braku odpowiedzi 0, 0,15 i 0,35. Są to poziomy konstrukcyjne dla testu odporności, nie szacunki dla osób z otępieniem. Brak odpowiedzi w tej siatce nakłada się na potencjalne odpowiedzi; wówczas efektywne $a,b$ maleją. Odrębny test stresowy powinien dopuścić selektywny brak odpowiedzi zależny od referencyjnej potrzeby i przyczyn odmowy. Wspólne trudności danego scenariusza generuje losowy parametr skłonności do potrzeby; zależność między okazjami wewnątrz scenariusza jest uwzględniana przy szacowaniu niepewności.
+
+Wymagane kontrole to przypadki $p=0$ (brak potrzeb), $p=1$ (wszystkie okazje wymagające wsparcia), bezbłędny detektor, potwierdzenie nieinformacyjne $a=b$, całkowity brak odpowiedzi oraz brak uprawnienia do kontaktu z opiekunem. W próbie z zerowym mianownikiem pokrycie lub pominięcie ma status nieobliczalny, nie zero. Logi polityk nie zawierają etykiety $Y$ ani ukrytego losowania odpowiedzi przed zadaniem pytania. Ewaluator referencyjny jest niezależny od polityki. Każda awaria ma zostać zachowana w analizie, z oddzielną ewidencją.
+
+\section{Analiza i kryteria interpretacji}
+Jednostką analizy jest niezależny scenariusz; w każdym z nich wszystkie polityki oceniane są na tym samym zestawie 12 okazji. Wskaźnik główny to proporcja niedopuszczalnych lub niewłaściwych podpowiedzi, $R_{s,\pi}$, liczona na wszystkie zaplanowane okazje. Oprócz niego należy raportować pokrycie potrzeby $C_\pi$, odsetek pominięć wśród potrzeb, liczbę pytań, liczbę odmów i przekazań do człowieka, a także opóźnienie. Pytania, podpowiedzi i eskalacje nie są łączone w jedną miarę nieadekwatności. Jawne naruszenie reguły odmowy jest niezależnym kontrprzykładem integralności systemu, a nie dopuszczalnym średnim błędem.
+
+Podstawowy kontrast to $\widehat\Delta=S^{-1}\sum_s(R_{s,Q}-R_{s,H})$ dla polityki z potwierdzeniem i harmonogramu $H$. Przedział 95\% uzyskuje się poprzez bootstrap całych scenariuszy ze wspólnymi indeksami dla każdej polityki. Średnia różnica ryzyka przy porównywalnym pokryciu jest głównym estymandem. W przypadku stanu nierozstrzygniętego po eskalacji należy raportować liczbę takich epizodów i granice pokrycia przy skrajnej klasyfikacji jako rozstrzygnięte lub nierozstrzygnięte; sam sygnał do człowieka nie oznacza skutecznej pomocy. H1 jest główną hipotezą dwustronną z oczekiwanym kierunkiem ujemnym, $\alpha=0{,}05$. Pozostałe kontrasty służą wyjaśnieniu mechanizmu; ewentualną rodzinę potwierdzającą oraz korektę wielokrotności należy zamrozić przed uruchomieniem benchmarku.
+
+Historyczna referencyjna symulacja sparowanych średnich klastrowych w materiale projektu wskazywała dla 320 klastrów moc 0,8830 oraz błąd I rodzaju 0,0499. Dane te pochodziły z innego modelu (pięć zdarzeń na klaster, kontrast logitowy $-0{,}3$); nie stanowią kalibracji zaproponowanej reguły. Dla właściwego benchmarku najpierw oszacuje się wariancję sparowanej różnicy na niezależnych scenariuszach strojenia. W przybliżeniu normalnym liczba scenariuszy dla połowy szerokości 95\% CI $h$ wynosi
+\[
+S\simeq \left(\frac{1{,}96\sigma_{\delta}}{h}\right)^2.
+\]
+Przy hipotetycznych $\sigma_{\delta}=0{,}10$, 0,20 i 0,30 oraz $h=0{,}03$ daje to odpowiednio 43, 171 i 385 scenariuszy. Wybór liczby oraz minimalnej istotnej zmiany wymaga zatwierdzenia T02; wartości dotyczą precyzji Monte Carlo, nie grupy klinicznej. Należy odnotować parametry generatora, wersje, ziarna, łączyć sparowane wyniki po identyfikatorze i powtórzyć wykonanie dla sprawdzenia reprodukowalności.
+
+\section{Ograniczenia i znaczenie}
+Model analityczny celowo ogranicza się do pojedynczej okazji i nie uwzględnia wpływu wcześniejszych przypomnień na kolejne stany użytkownika. Statyczny replay nie zweryfikuje zaufania, długofalowego uczenia się, faktycznej samodzielności ani działania w domu. Czułość detekcji, jakość potwierdzania oraz konsekwencje braku odpowiedzi nie są skalibrowane danymi pacjentów. Jawna odmowa może odzwierciedlać preferencję, a nie błąd detekcji. Nie wolno traktować jej automatycznie jako objawu ani wymuszać ponawiania odpowiedzi. Wyniki benchmarku, gdy powstaną, mogą służyć wyłącznie do identyfikacji sprzecznych założeń i ograniczeń decyzji.
+
+Wartość pracy zależy od porównania przy zachowanym zakresie potrzeb oraz uwzględnieniu kosztu dodatkowego pytania. Dowód matematyczny daje warunek, w którym potwierdzanie dostarcza użytecznej informacji, i wskazuje kontrprzypadek bez przewagi. Następny krok stanowi odbiór wykonalności i zamrożenie rubryk przed wykonaniem porównania. Kod symulatora, wyniki i dane uczestników nie zostały wytworzone. Status pozostaje IDEA\_HOLD.
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}

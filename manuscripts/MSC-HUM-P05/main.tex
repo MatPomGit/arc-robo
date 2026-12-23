@@ -2,25 +2,90 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
 \usepackage[margin=27mm]{geometry}
+\usepackage{amsmath,amssymb}
 \title{The Lazy Robot Paradox: Strategic Inactivity in Automated Assembly Systems}
 \author{Mateusz Pomianek}
-\date{Version 0.2.0, 7 December 2026}
+\date{Version 0.3.0, 23 December 2026}
 % scientific_owner: Mateusz Pomianek (MatPomGit)
 \begin{document}
 \maketitle
 \begin{abstract}
-Intentional idling may reduce changeovers in automated assembly at the expense of additional waiting. The proposed discrete-event simulation compares immediate dispatch, fixed batching with a time limit and state-dependent waiting under matched job arrivals and changeover costs. A finite workload with queue drainage is the default evaluation design; any steady-state alternative must account for stability, unfinished jobs and terminal costs in the protocol. The proposed primary endpoint is expected total cost per completed job with complete terminal workload accounting.
+A temporarily idle assembly cell can avoid reconfiguration costs, but delaying an available order can increase its flow time and violate delivery constraints. Intentional waiting is not a new scheduling principle. This conceptual manuscript develops an analytical illustration that separates the value of an avoided directional setup from the cost of delaying an order in two possible arrival scenarios. It identifies a probability threshold for favorable expected cost in the restricted illustration and shows why cost superiority is insufficient when delay limits bind. A prospective paired finite-workload experiment is specified to compare immediate dispatch, fixed batching, and state-dependent waiting against stronger release-time and setup-aware comparators. No simulation, industrial measurement or hypothesis test has yet been conducted. The distinct contribution remains to be demonstrated before execution.
 \end{abstract}
-\section{Research question and hypothesis}
-State-dependent waiting is expected to reduce mean job cost relative to immediate dispatch and fixed batching in some setup-cost and arrival regimes while meeting prespecified delay constraints.
-\section{Proposed method}
-The proposed analysis would compare policies on the same job-arrival sequence in each independent replication. The primary cost comparison would account for queue drainage under the default finite-workload design. Exact schedules for small instances would provide an offline lower bound, not an online comparator. Sensitivity analyses would vary arrival intensity, setup costs and waiting penalties. Secondary outcomes include throughput, the 95th percentile of job latency, the number of changeovers and the rate of delay-limit violations.
-\section{Batch service and the cost of waiting}
-Deb and Serfozo (1973, doi:10.2307/1426040) studied the control of batch size and service timing for a batch-service queue. Intentional waiting is therefore an established scheduling option. In this application the relevant contrast is the cost of idle time and latency against setup costs on finite assembly traces. A result would establish where a specified policy performs better under those modeled constraints, not that strategic inactivity is a new scheduling principle.
+\section{Introduction and related work}
+A flexible civilian assembly cell may produce several variants of a component on the same station. Changing tooling, fixture or material handling configuration occupies capacity that would otherwise be available for productive work. Conversely, favoring a run of compatible orders can leave a readily available but different order waiting. This is a joint sequencing and timing problem; reducing changeovers does not necessarily reduce the overall economic cost, particularly where delay has consequences such as downstream shortages.
 
-\section{Proposed comparison and diagnostic cases}
-Each independent arrival sequence would serve all online policies, and the final jobs would remain in the accounting until the queue drains. Distinguish the cost components so that a lower mean cost cannot conceal failure to meet the delay constraint. A low setup-cost regime tests whether any batching advantage survives when saving transitions matters little. A sparse-arrival regime exposes latency costs when a second compatible job is slow to arrive. On small instances an offline optimum may quantify the remaining cost gap, but advance knowledge of arrivals makes it unsuitable as a deployable baseline.
+Intentional waiting has established precedents in queueing theory. Makiš \cite{makis1985} studied batch service with Poisson arrivals, a waiting-time bound and costs of service and holding. His model admits a control-limit policy coupled with a time limit (Theorem 3.2). A batch there serves the queued customers jointly, whereas in the proposed assembly cell each order occupies its own processing time. Accordingly, the optimality conclusion cannot be transferred to a machine with directional setup costs and nonzero individual processing times.
 
-\section{Scope}
-The planned evaluation uses computational experiments in Python. Online policies share the same information about arrivals and cannot access future jobs. The study assesses simulated scheduling, with physical robotic performance outside its current scope.
+Schutten et al. \cite{schutten1996} addressed release dates, due dates and family setups on a single machine. Their Section 2.2 explicitly considers idle periods between families and establishes conditions for separating jobs into batches when idling is unattractive. Their offline analysis and maximum-lateness objective differ from a commitment to dispatch online using only observed arrivals. Mäcker et al. \cite{macker2017} instead considered online, non-clairvoyant scheduling with a common time penalty for changing families, optimizing maximum flow time. Their Balance algorithm modifies release-time priority to favor the active configuration; it is deliberately work-conserving. This supplies a particularly relevant strong comparator: a policy can reduce setup changes by rearranging available jobs without intentionally leaving the station empty.
+
+The question is consequently not whether waiting is generally innovative. It is whether a specifically defined intervention interacting with asymmetric setup costs and the age of an outstanding order would improve a matched cost--delay trade-off against adequately tuned alternatives. A literature audit remains open for methods that already combine those elements. The restricted analytical example below helps establish a potentially testable mechanism, not a proof of originality or a scheduling guarantee.
+
+\section{Cost and feasibility model}
+Consider a single non-preemptive assembly station with initial configuration $x_0$. Job $j$ has a release time $r_j$, processing time $p_j>0$, class $x_j$ and latency limit $L_j$. A transition from class $u$ to $v$ takes $s_{uv}\geq0$ seconds and incurs a direct expense $k_{uv}\geq0$ in normalized cost units. Set $s_{uu}=k_{uu}=0$ and do not assume symmetry. Direct setup expenditure excludes the time cost represented separately. The setup begins no earlier than the selected job release; an operation or setup already in progress is not interrupted. The station can either choose a released job or wait for an arrival or a decision timeout. Future releases are hidden from online policies.
+
+Let $C_j$ denote completion, $F_j=C_j-r_j$ flow time, $T=\max_jC_j$ the final completion, $I$ discretionary idle time with released work, and $n$ the number of admitted jobs. A possible primary cost per job is
+\[
+ J=\frac{1}{n}\left[\sum_{\ell=1}^n k_{x_{\ell-1}x_\ell}
+      + h\sum_{j=1}^n F_j + c I\right],
+\]
+where $h$ has units cost per job-second, $c$ cost per idle second, and $x_\ell$ follows the actual processing order. Forced idle when no work is available is excluded from $I$. If utility or labor expenditure during all elapsed time is to be included, it must be separately stated; using $T$ in addition to $I$ without a cost interpretation could count the same expense twice. The direct transition costs, accumulated flow time and idle duration will also be reported separately. Other penalties can be evaluated in sensitivity analysis, but the primary weighting must be fixed in advance.
+
+Delivery feasibility is distinct from the economic objective. Define
+\[
+ V=\frac{1}{n}\sum_j\mathbf1\{F_j>L_j\},\qquad
+ F_{95}=\operatorname{quantile}_{.95}(F_1,\ldots,F_n).
+\]
+A mean cost advantage is insufficient to declare superiority if the prespecified constraints on $V$ and $F_{95}$ are violated. The latency limit applies to a whole job, not just its queue age. A timeout constrains deliberate waiting but does not guarantee completion by a deadline when queues are overloaded.
+
+\section{An analytical two-branch illustration}
+Suppose the cell starts in class A with an available B order of duration $b$. Setup A to B takes $a$ seconds and return setup B to A takes $d$ seconds, with respective direct costs $k_{AB},k_{BA}$. There is either one A order of duration $u$ arriving at time $t$ with probability $q$, or no further order with probability $1-q$. Assume $0<t\leq w\leq a+b$, where $w$ is a fixed timeout. These are hypothetical episode parameters; no actual arrival rates have been estimated.
+
+The immediate policy starts B at time zero. If A arrives it serves A next, completing B at $a+b$ and A at $a+b+d+u$. The waiting policy retains configuration A until A arrives or the timeout expires. It then completes A at $t+u$ and B at $t+u+a+b$; if A never arrives, B completes at $w+a+b$. Thus the conditional reductions in aggregate flow time and direct setup cost, defined as immediate minus waiting, are
+\[
+ \Delta F\mid A=a+b+d-u-2t,\qquad
+ \Delta K\mid A=k_{BA}.
+\]
+In this branch the discretionary waiting cost is $ct$, and both policies handle two jobs. The net episode benefit before averaging is
+\[
+ G_A=k_{BA}+h(a+b+d-u-2t)-ct .
+\]
+When no A order arrives, both policies have one job and one setup. The only difference is the extra waiting $w$:
+\[
+ G_0=-(h+c)w.
+\]
+Because the planned primary outcome is the mean of per-replication costs divided by jobs in that replication, the expected benefit for this variable-size toy workload is $qG_A/2+(1-q)G_0$, not $[qG_A+(1-q)G_0]/(1+q)$. For $G_A>0$ and $H=(h+c)w>0$, the expected per-job advantage occurs precisely when
+\[
+ q>q^*=\frac{H}{G_A/2+H}.
+\]
+If $G_A\leq0$, waiting cannot yield a strict expected improvement in this two-branch model. The same setup-saving action can therefore become unfavorable if waiting consumes too much time or if the duration of the compatible order is large. Asymmetry matters because the saved setup is B to A, not A to B. The forward setup is still required.
+
+For illustration take $a=2$, $b=4$, $d=3$, $u=2$, $t=1$, $w=3$, $h=1$, $c=0.5$, and $k_{BA}=4$. Then $\Delta F=5$, $G_A=8.5$, $H=4.5$, $q^*=18/35$. At $q=0.4$ the expected benefit is $-1.0$ cost units per job; at $q=0.7$ it is $1.625$. The B order's flow time increases from 6 to 9 seconds when A arrives. If its limit is 8 seconds, a positive expected cost gain does not establish acceptability. If the waiting policy would also violate the bound in the no-A branch (9 seconds), it fails the B limit throughout the illustration. Neither the probabilities nor the costs estimate an actual production line.
+
+Changing only the return transition to $d=0,k_{BA}=0$ yields $G_A=1.5$ and $q^*=6/7$, so the probability required for beneficial waiting rises sharply. In the zero-transition-cost and zero-transition-time limit, an apparent gain may still arise if waiting favors a short upcoming job over a long queued job: that is an order-priority effect, not setup amortization. To isolate the setup mechanism, test a fixed job order or equal durations in that control. With one class and equal processing times, an idle delay cannot reduce total flow time or save setups. Hence neither counting setups nor labeling idle time as productive identifies the mechanism by itself.
+
+\section{Prospective computational comparison}
+The following is a design proposal for T01 review, not a frozen protocol or a completed simulation. Generate independent, finite arrival traces with 100 orders per trace and two or four component classes. Use an initial configuration common to all policies. Generate interarrival periods from an exponential baseline with an additional bursty sensitivity profile; processing times and class labels are sampled once for each trace. Parameterize nominal machine load by arrival rate times mean processing time, excluding setup overhead, with candidate levels 0.35, 0.65 and 0.85. This is not a stability claim; the finite queue drains even if actual overhead pushes effective load high.
+
+Candidate setup regimes are zero, symmetric, and asymmetric. Define a pair of opposing setup times of $0.25$ and $1.0$ times mean processing duration and reverse that pair between matched scenario families. Vary direct transition costs separately from time. Test class correlation with independent labels and persistent runs; tune on separate traces. No empirical meaning is attached to these normalized scenarios. Freeze parameter grid, admissible latency violation rate, uncertainty criterion and weights before reporting evidence.
+
+\begin{enumerate}
+\item Immediate FIFO: process the earliest released order and switch if necessary.
+\item Fixed timeout batching: retain the active configuration until compatible work arrives or the oldest queued order reaches a fixed waiting-age limit, then dispatch by FIFO.
+\item Balance-style dispatch: among available jobs prefer the active class by adding a tuned offset to the release times of other classes; do not voluntarily idle. In symmetric non-clairvoyant conditions use the published Balance implementation as a benchmark, then separately label adaptations to an asymmetric cost matrix.
+\item Setup-aware work-conserving dispatch: use an agreed scoring rule combining age with directional transition cost and processing estimates where known. This distinguishes the value of waiting from the value of using a richer state.
+\item State-dependent waiting: prospective intervention, selecting a bounded idle action using the current class, age of outstanding work and conditional opportunity for compatible arrivals. A timer forces a dispatch when the age cap is reached. Estimate conditional information only from training traces or a declared generator, never from test futures.
+\end{enumerate}
+
+A matched pair of policies 4 and 5 shares all information, score terms, estimates and training budget; only access to the bounded idle action differs. The two simpler policies are useful reference points, not sufficient baselines for a contribution. At a tie, release order and a stable job identifier determine selection. Online decisions are made at release, completion and timeout epochs; simultaneous events are handled by first registering all releases and completions, then choosing the next action. For at most eight jobs, compute a relaxed offline lower bound by dropping the nonnegative discretionary idle charge and minimizing the remaining cost over all job orders with earliest feasible execution. For a fixed order, advancing feasible operations cannot increase total flow time or the transition expense. The relaxed objective also omits latency constraints, so it bounds the feasible online cost from below rather than supplying a fair comparator. Offline setup before release is forbidden as for online policies.
+
+\section{Analysis and acceptance}
+The independent statistical unit is the input trace rather than the individual order. Every admitted order remains in the denominator after drainage; no deadline miss is dropped. For each trace $r$, record $D_r=J_{r,\mathrm{baseline}}-J_{r,\mathrm{wait}}$ along with $V$, $F_{95}$, throughput $n/T$ and transition count. The proposed estimand is the mean paired difference in a prespecified scenario, with uncertainty across independent traces. A separate pilot estimates the standard deviation of $D_r$ and the Monte Carlo precision needed for a smallest economically relevant difference. For instance, for a desired half-width $\epsilon$, a normal approximation starts from $R\geq(1.96\widehat\sigma_D/\epsilon)^2$; a conservative rounded replication count and independent validation seeds must be selected before the main run. Paired bootstrap intervals resample complete traces rather than jobs. Tail statistics use the same trace-level design; report uncertainty of the difference in violation rate. Compare all policies on identical released jobs and durations.
+
+For settings declared feasible under the latency criterion, report a cost--delay Pareto diagram and differences of setup, flow and idle components. A possible falsification rule is that the waiting-enabled policy does not surpass its matched work-conserving counterpart under the constraints after equal tuning. If a cost gain appears solely because the baseline is poorly tuned, or results depend on one particular cost weight, the proposed interpretation fails. If the advantage vanishes under the zero-transition control with equal durations, that supports the specificity of the diagnostic, not empirical validity. If gains persist when setup is eliminated, attribute them separately to priority and other modeled mechanisms.
+
+No empirical observations, completed simulation metrics or physical-cell behavior are claimed. Exact analytical examples are included only to clarify the proposed causal comparison. The scheduling literature already establishes purposeful idling, batching and setup-aware priority; the specific conditioned cost--delay comparison requires further review against sequence-dependent online methods. The proposed research therefore remains on hold pending the owner's decision at T01. Completion of a well-formed concept is not acceptance of the hypothesis.
+
+\bibliographystyle{plain}
+\bibliography{references}
 \end{document}
