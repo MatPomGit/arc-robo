@@ -9,7 +9,7 @@
   "source_blob_sha": "92d7c570f926f4160ca7093c2b4b3acf6756aec2",
   "source_path": "manuscripts/P07/plan.md",
   "status": "PLANNED",
-  "transformation": "Source relative docs links redirected to pinned arc-affective snapshot",
+  "transformation": "Historical documentation links now resolve to the verified byte-identical ARC AI archive; original source identifiers retained and scientific plan unchanged",
   "simulation_only": true,
   "physical_robot_execution_authorized": false,
   "source_issues": [

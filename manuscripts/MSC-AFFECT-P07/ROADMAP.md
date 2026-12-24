@@ -4,7 +4,7 @@ Plan kanoniczny, 2026-12-01. [Protokół](study.md), [manuskrypt](main.tex). ROA
 
 ## Zakres i bramki
 
-**Publication track P07.** [Full proposal](https://github.com/MatPomGit/arc-affective/blob/feat/research-portfolio-foundation-20261029/papers/P07-safe-hri.md). [Methods](https://github.com/MatPomGit/arc-affective/blob/feat/research-portfolio-foundation-20261029/docs/methodology.md).
+**Publication track P07.** [Migrated research plan](plan.md). [Archived programme methods](https://github.com/MatPomGit/arc-ai/blob/7d8cce35c7b7dec8ba20c1d3084593e202b754e4/archive/arc-affective/source/docs/methodology.md).
 
 ### Scope & dataset/instrumentation gate
 ROS 2/Gazebo simulation first, no physical-robot safety claim; Leap/webcam, Tobii 5 gaming only under approved licence, no data capture.
