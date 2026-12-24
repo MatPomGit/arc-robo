@@ -31,6 +31,6 @@
 
 ## Proweniencja i bramki
 
-Kanoniczny protokół jest utrzymywany w ARC Robo. Zarchiwizowany projekt [`arc-affective`](https://github.com/MatPomGit/arc-affective) stanowi źródło historyczne; pierwotny identyfikator `P07`. Aktywne zadania: [epik P07](https://github.com/MatPomGit/arc-robo/issues/24).
+Kanoniczny [plan badawczy](plan.md) jest utrzymywany w ARC Robo. [Zachowana kopia źródłowa P07](https://github.com/MatPomGit/arc-ai/blob/7d8cce35c7b7dec8ba20c1d3084593e202b754e4/archive/arc-affective/source/manuscripts/P07/plan.md) pochodzi z dawnego programu ARC Affective. Aktywne zadania: [epik P07](https://github.com/MatPomGit/arc-robo/issues/24).
 
 Weryfikacja badania wymaga oceny praw do danych, niezależności wyniku, sposobu doboru próby, etyki i bezpieczeństwa stanowiska, o ile dotyczą tematu. Wszystkie zależności oprogramowania są **kandydaturami**, nie zatwierdzonymi wdrożeniami. Nie przedstawiono nieistniejących pomiarów ani statystyk.
