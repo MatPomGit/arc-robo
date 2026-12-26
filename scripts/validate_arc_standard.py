@@ -68,7 +68,11 @@ def audit(root: Path = ROOT, strict: bool = False):
     required = set(standard["package_files"])
     if schema == 3:
         required.update(standard["v3_files"])
-    packages = sorted(set(root.glob("manuscripts/MSC-*")) | set(root.glob("papers/*/MSC-*")))
+    packages = sorted(
+        p
+        for p in (set(root.glob("manuscripts/MSC-*")) | set(root.glob("papers/*/MSC-*")))
+        if p.name.startswith("MSC-")
+    )
     for folder in packages:
         if not folder.is_dir() or folder.is_symlink():
             errors.append(f"INVALID PACKAGE: {folder.relative_to(root)}")

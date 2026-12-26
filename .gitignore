@@ -19,3 +19,11 @@ results/private/
 *.pem
 *.p12
 *.key
+manuscripts/MSC-AFFECT-P07/main.aux
+*.fdb_latexmk
+*.fls
+*.out
+*.gz
+*.aux
+*.bbl
+*.blg

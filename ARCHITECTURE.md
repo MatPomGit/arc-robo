@@ -8,7 +8,7 @@ ARC (strategia, rejestry, publiczny katalog)
   |-- config/public-projects.json         kanoniczne badania i ich SHA
   |-- config/manuscript-owners.json       artykuły i jeden właściciel
   |-- config/legacy-dependencies.json     aparatura, dane, app/lib
-  |-- docs/projects.md                tylko publicznie zatwierdzone wpisy
+  |-- site/projects.md                tylko publicznie zatwierdzone wpisy
   |-- PROJECT_STATE.yaml              zbiorczy stan programu (generowany)
   |-- manuscripts/MSC-*              lokalne artykuły
   |-- manuscripts/msc-*              submoduły źródeł naukowych
@@ -21,4 +21,4 @@ ARC (strategia, rejestry, publiczny katalog)
 
 **Dwa widoki SHA:** `snapshot_sha` służy do odtwarzania i wersjonowania indeksu; `remote_head_sha` jest odczytywany na żywo przez narzędzie audytu i nie zastępuje automatycznie snapshotu. Nie porównywać daty `README.md` z rzeczywistym stanem zdalnego repo.
 
-**Sprzęt:** indeks zawiera tylko `equipment_id`, `contract_path`, `validation_status`; prawdziwe kontrakty i identyfikatory fizyczne pozostają w kanonicznym katalogu Research Autopilot. Nie utożsamiać standardowego Quest 3 z urządzeniem do śledzenia wzroku.
+**Sprzęt:** indeks zawiera tylko `equipment_id`, `contract_path`, `validation_status`; prawdziwe kontrakty i identyfikatory fizyczne pozostają w prywatnym repozytorium `devices` (Research Autopilot może przechowywać referencje). Nie utożsamiać standardowego Quest 3 z urządzeniem do śledzenia wzroku.
