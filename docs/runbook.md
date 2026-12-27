@@ -7,13 +7,16 @@ Sprawdź `git rev-parse HEAD`, `git status --short`, [instrukcje projektowe](../
 Zależności i wersje narzędzi zgodnie z [CI](../.github/workflows/validate-manuscripts.yml).
 
 ```bash
+python3 scripts/build_manuscripts_index.py --check
+python3 scripts/validate_arc_standard.py --strict --report
+python3 scripts/validate_documentation.py
 python3 scripts/validate_repository.py --phase scaffold
 python3 scripts/update_programme_state.py --check
 python3 -m unittest discover -s tests -v
 python3 -B scripts/migration_preflight.py
 ```
 
-Testy jednostkowe sprawdzają strukturę w trybie ścisłym, bez wyjątków historycznych. Dowody transferów są sprawdzane niezależnie od aktualnej treści manuskryptów. CI kontroluje spójność wygenerowanego katalogu i buduje stronę w trybie ścisłym bez publikowania.
+Testy jednostkowe sprawdzają strukturę w trybie ścisłym, bez wyjątków historycznych. Dowody transferów są sprawdzane niezależnie od aktualnej treści manuskryptów. CI kontroluje aktualność indeksu manuskryptów i spójność wygenerowanego katalogu i buduje stronę w trybie ścisłym bez publikowania.
 
 Kontroluj przypięte gitlinki `manuscripts/` i `software/`. Po zmianie gitlinku zaktualizuj w tym samym commicie odpowiadające mu SHA w rejestrach i zweryfikowane metadane źródłowe. Zachowaj historyczne pokwitowania transferów i manifesty eksperymentów. Wygeneruj `PROJECT_STATE.yaml` przez `python3 scripts/update_programme_state.py` oraz indeks przez `python3 scripts/build_manuscripts_index.py` po dodaniu gitlinków do indeksu Git. Przed wypchnięciem commitu uruchom walidację kontraktu na jego HEAD. Walidację v3 wykonaj w izolowanym środowisku z `config/schema-requirements.txt`. Kompiluj lokalne plany LaTeX zgodnie z CI (`python3 -B scripts/compile_manuscripts.py --pdf-dir build/ci-manuscripts`, katalog docelowy musi być nowy). CI odtwarza zamrożone wyniki MSC-HUM-P01, porównuje tabelę z CSV i zachowuje PDF tego artykułu przez 7 dni jako artefakt, bez publikacji. Następnie sprawdź wygenerowany `build/site/`, nie publikuj bez odrębnej zgody. Test symulacyjny nie jest potwierdzeniem działania fizycznego robota.
 
