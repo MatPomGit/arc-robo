@@ -17,6 +17,7 @@ def local_plans(root: Path) -> list[Path]:
     program = json.loads((root / "program.json").read_text(encoding="utf-8"))
     owners = json.loads((root / "config/manuscript-owners.json").read_text(encoding="utf-8"))["papers"]
     expected = set()
+    external = set()
     seen = set()
     for row in owners:
         ident = row["id"]
@@ -24,15 +25,29 @@ def local_plans(root: Path) -> list[Path]:
             raise ValueError("Invalid or duplicate manuscript ID")
         seen.add(ident)
         if row.get("owner_repository") != program["repository_full_name"]:
+            external.add(ident)
             continue
         rel = Path("manuscripts") / ident / "main.tex"
         if row.get("local_plan_path") != rel.as_posix():
             raise ValueError("Missing canonical local plan: " + ident)
         expected.add(root / rel)
-    actual = set(root.glob("manuscripts/MSC-*/main.tex"))
+    manuscripts = root / "manuscripts"
+    if manuscripts.is_symlink():
+        raise ValueError("Unsafe local manuscript path")
+    # Match canonical IDs explicitly: Windows globbing can match lowercase
+    # submodule directories. Never inspect a registered external package.
+    actual = set()
+    for folder in manuscripts.iterdir():
+        if not ID.fullmatch(folder.name) or folder.name in external:
+            continue
+        if folder.is_symlink():
+            raise ValueError("Unsafe local manuscript path")
+        plan = folder / "main.tex"
+        if plan.exists() or plan.is_symlink():
+            actual.add(plan)
     if expected != actual:
         raise ValueError("Local manuscript inventory mismatch")
-    if (root / "manuscripts").is_symlink() or any(p.is_symlink() or p.parent.is_symlink() or not p.is_file() for p in expected):
+    if any(p.is_symlink() or p.parent.is_symlink() or not p.is_file() for p in expected):
         raise ValueError("Unsafe local manuscript path")
     return sorted(expected)
 

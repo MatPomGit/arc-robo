@@ -18,13 +18,17 @@ ARC Robo obejmuje badania percepcji multimodalnej robotów, autonomicznej inspek
 
 ## Manuskrypty i projekty
 
-[Katalog artykułów](manuscripts/README.md) zawiera zakres, identyfikatory MSC i informacje o źródłach. [Rejestr właścicieli](config/manuscript-owners.json) określa bieżący skład portfolio, ścieżki i migawki. [Manifest manuskryptów](manuscripts/source_manifest.json) dokumentuje historyczne pochodzenie prac. Materiały mają charakter prospektywny i nie stanowią potwierdzonych wyników empirycznych.
+[Katalog artykułów](manuscripts/README.md) zawiera zakres, identyfikatory MSC i informacje o źródłach. [Rejestr właścicieli](config/manuscript-owners.json) określa bieżący skład portfolio, ścieżki i migawki. [Manifest manuskryptów](manuscripts/source_manifest.json) dokumentuje historyczne pochodzenie prac. Bieżący status i dowody poszczególnych lokalnych badań są opisane w `article.yaml`.
 
 [Rejestr projektów](config/public-projects.json), [rejestr artykułów](config/legacy-papers.json) i [rejestr zależności](config/legacy-dependencies.json) opisują związki pomiędzy programem i jego projektami. Program ARC nie gromadzi surowych danych uczestników.
 
 ## Oprogramowanie badawcze
 
 [Komponenty ARC Robo](software/README.md) obejmują biblioteki integracji ROS 2 i percepcji oraz aplikacje symulacyjne i diagnostyczne. Są powiązane wersjonowanymi migawkami; gotowość poszczególnych integracji podlega odrębnej walidacji.
+
+## Lokalne PDF
+
+Windows: uruchom `build-pdfs.bat` dwuklikiem lub w terminalu. Wymaga Pythona 3.11+ i `latexmk` w PATH. Każdy przebieg zapisuje PDF lokalnych planów w nowym katalogu `build/pdf-*`. Nie pobiera submodułów, nie nadpisuje poprzednich PDF i nie publikuje plików. Szczegóły: [runbook](docs/runbook.md).
 
 ## Publiczna witryna
 

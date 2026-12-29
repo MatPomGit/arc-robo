@@ -20,6 +20,10 @@ Testy jednostkowe sprawdzają strukturę w trybie ścisłym, bez wyjątków hist
 
 Kontroluj przypięte gitlinki `manuscripts/` i `software/`. Po zmianie gitlinku zaktualizuj w tym samym commicie odpowiadające mu SHA w rejestrach i zweryfikowane metadane źródłowe. Zachowaj historyczne pokwitowania transferów i manifesty eksperymentów. Wygeneruj `PROJECT_STATE.yaml` przez `python3 scripts/update_programme_state.py` oraz indeks przez `python3 scripts/build_manuscripts_index.py` po dodaniu gitlinków do indeksu Git. Przed wypchnięciem commitu uruchom walidację kontraktu na jego HEAD. Walidację v3 wykonaj w izolowanym środowisku z `config/schema-requirements.txt`. Kompiluj lokalne plany LaTeX zgodnie z CI (`python3 -B scripts/compile_manuscripts.py --pdf-dir build/ci-manuscripts`, katalog docelowy musi być nowy). CI odtwarza zamrożone wyniki MSC-HUM-P01, porównuje tabelę z CSV i zachowuje PDF tego artykułu przez 7 dni jako artefakt, bez publikacji. Następnie sprawdź wygenerowany `build/site/`, nie publikuj bez odrębnej zgody. Test symulacyjny nie jest potwierdzeniem działania fizycznego robota.
 
+## Eksport lokalnych PDF (Windows)
+
+Windows: uruchom `build-pdfs.bat` dwuklikiem lub w terminalu. Wymaga Pythona 3.11+ i `latexmk` w PATH. Każdy przebieg zapisuje PDF lokalnych planów w nowym katalogu `build/pdf-*`. Nie pobiera submodułów, nie nadpisuje poprzednich PDF i nie publikuje plików. Skrypt używa `py -3` lub `python`, wywołuje `scripts/compile_manuscripts.py --pdf-dir` i zwraca jego kod zakończenia. Ścieżka docelowa jest wypisywana po sukcesie. Z terminala: `build-pdfs.bat`. Eksport nie obejmuje gitlinków ani witryny Pages.
+
 ## Diagnostyka, zatrzymanie i rollback
 Przy błędzie zapisz SHA, wersje narzędzi, pierwszy błąd i polecenie; usuń przyczynę, powtórz kontrolę. Zatrzymuj wyłącznie własne procesy. Zabezpiecz wyniki, odtwórz poprzedni zweryfikowany SHA i przypięte zależności w osobnym katalogu. Nie usuwaj danych i nie wykonuj force-push. W PR zapisz PASS/FAIL/NOT_RUN/UNAVAILABLE oraz decyzję właściciela. Nie zapisuj sekretów i danych uczestników.
 

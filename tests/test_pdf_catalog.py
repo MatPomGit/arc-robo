@@ -1,5 +1,6 @@
 """Regression checks for PDF publication boundaries and canonical inventory."""
 import hashlib
+import json
 import sys
 import tempfile
 import unittest
@@ -17,7 +18,11 @@ class PdfCatalogTests(unittest.TestCase):
         self.assertEqual(render(ROOT), (ROOT / "site/articles.md").read_text(encoding="utf-8"))
 
     def test_local_inventory_is_dynamic(self):
-        self.assertEqual(set(local_plans(ROOT)), set(ROOT.glob("manuscripts/MSC-*/main.tex")))
+        program = json.loads((ROOT / "program.json").read_text(encoding="utf-8"))
+        owners = json.loads((ROOT / "config/manuscript-owners.json").read_text(encoding="utf-8"))
+        expected = {ROOT / row["local_plan_path"] for row in owners["papers"]
+                    if row.get("owner_repository") == program["repository_full_name"]}
+        self.assertEqual(expected, set(local_plans(ROOT)))
 
     def test_export_cannot_target_site(self):
         with self.assertRaisesRegex(ValueError, "Export requires"):
