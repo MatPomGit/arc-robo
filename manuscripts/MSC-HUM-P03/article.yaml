@@ -1,0 +1,177 @@
+schema_version: 1
+metadata:
+  schema_version: 3
+  id: MSC-HUM-P03
+  title: Czy instrukcja montażu jest stratą czasu?
+  area: assembly-automation
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-robo
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-HUM-P03/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-HUM-P03/article.yaml
+overview: |
+  # MSC-HUM-P03: Czy instrukcja montażu jest stratą czasu?
+
+  *Tytuł angielski: To Read or Not to Read: Optimization of Instruction Consultation in Assembly Processes.*
+
+  Właściciel naukowy (scientific_owner): Mateusz Pomianek (MatPomGit). Repozytorium kanoniczne: `MatPomGit/arc-robo`.
+
+  Status: `IDEA_HOLD`. Koncepcja prospektywna, bez wyników i potwierdzonej nowości.
+
+  Kiedy koszt konsultacji instrukcji jest uzasadniony oczekiwanym ograniczeniem poprawek?
+
+  [Opis badania](article.yaml) · [Plan realizacji](article.yaml) · [Szkic LaTeX](main.tex) · [Czasopisma](article.yaml).
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-HUM-P03
+    scientific_owner: Mateusz Pomianek
+    study_type: simulation
+    research_question: Kiedy koszt konsultacji instrukcji jest uzasadniony oczekiwanym ograniczeniem poprawek?
+    hypotheses:
+    - id: H1
+      statement: Risk-adaptive consultation is expected to reduce expected episode time relative to always-read and never-read strategies in some heterogeneous task graphs, accounting for incomplete episodes.
+      status: proposed
+    design:
+      type: Prospective comparison of always-read, never-read, local risk, additive graph risk and overlap-aware graph risk on matched simulated assembly task graphs. At final verification, repair costs count the union of affected operations. All assigned episodes enter analysis; termination and failure penalties are frozen only after GO.
+      unit_of_analysis: One independent assembly task-graph episode
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: Expected total assembly episode time including consultation, rework and prespecified failure handling
+        unit: seconds per episode
+        definition: Expected total assembly episode time including consultation, rework and prespecified failure handling
+      secondary:
+      - name: Instruction consultation time
+        unit: seconds per episode
+        definition: Instruction consultation time
+      - name: Rework time
+        unit: seconds per episode
+        definition: Rework time
+      - name: Assembly completion rate
+        unit: proportion
+        definition: Assembly completion rate
+    analysis:
+      methods:
+      - 'Primary contrast: paired total episode score, overlap-aware versus local risk. Analytical break-even controls and exact enumeration for small graphs; sensitivity varies instruction effectiveness, dependencies, detection, time budgets and risk estimation error. Candidate scenario factors in main.tex are not a frozen protocol.'
+      validation: Freeze protocol and decision thresholds after novelty and feasibility audit; use fixed seeds, matched inputs and independent limiting-case checks. The model supports conclusions about simulated policies, while claims about actual human reading behavior require independent empirical evidence.
+  description: |
+    # Plan badania MSC-HUM-P03
+
+    Wersja 0.3.0, 2026-12-23. Właściciel naukowy: Mateusz Pomianek.
+
+    ## Pytanie badawcze
+
+    Kiedy koszt konsultacji instrukcji jest uzasadniony oczekiwanym ograniczeniem poprawek?
+
+    ## Hipoteza i metoda
+
+    Risk-adaptive consultation is expected to reduce expected episode time relative to always-read and never-read strategies in some heterogeneous task graphs, accounting for incomplete episodes.
+
+    The proposed comparison includes always-read, never-read, local risk, additive graph risk and overlap-aware graph risk on matched simulated assembly graphs. At final verification the affected operations are the union of inclusive successor sets for all intrinsic errors; each repair is charged once. Candidate analytical model and experimental factors are specified in [main.tex](main.tex). Before evaluation the protocol specifies a finite termination rule and the time or time-equivalent penalty for unfinished episodes; all assigned episodes enter the primary comparison.
+
+    ## Wynik główny i analiza
+
+    Jednostka analizy: One independent assembly task-graph episode.
+
+    Wynik główny: Expected total assembly episode time including consultation, rework and prespecified failure handling (seconds per episode).
+
+    Wyniki dodatkowe:
+    - Instruction consultation time (seconds per episode).
+    - Rework time (seconds per episode).
+    - Assembly completion rate (proportion).
+
+    The primary contrast is the paired episode-level difference in total score for overlap-aware versus local risk selection. Analytical break-even conditions, graph controls and the additive-risk comparison isolate the proposed mechanism. Small task graphs are verified by enumeration or dynamic programming; sensitivity analysis varies instruction effectiveness, dependencies and risk estimation error.
+
+    ## Granice wnioskowania
+
+    The model supports conclusions about simulated policies, while claims about actual human reading behavior require independent empirical evidence.
+
+    Badanie obliczeniowe w Pythonie, bez rekrutacji i aparatury. Parametry liczbowe, liczba replikacji, koszty, progi i reguły decyzji wymagają zamrożenia w protokole po audycie nowości. Status IDEA_HOLD; wykonanie badań wymaga GO. Szkic modelu i kandydacka tabela scenariuszy nie są zamrożonym protokołem. Brak wyników.
+  provenance: ''
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # Roadmap: MSC-HUM-P03 · Czy instrukcja montażu jest stratą czasu?
+
+    Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja planu 0.4.1, 2026-12-23. Status: IDEA_HOLD. Cel: Określenie opłacalności selektywnego korzystania z instrukcji montażu.
+
+    Źródła zakresu: [study.md](article.yaml), [study.yaml](article.yaml), [main.tex](main.tex). Niniejszy plik jest kanonicznym rejestrem wykonawczym. Wszystkie ścieżki artefaktów w tabeli są docelowymi ścieżkami w obrębie manuskryptu; katalogi tworzy się dopiero podczas realizacji odpowiednich zadań.
+
+    | ID | Zadanie | Mierzalny rezultat i kryterium odbioru | Planowany artefakt | Zależność | Stan | Dowód ukończenia |
+    | --- | --- | --- | --- | --- | --- | --- |
+    | T01 | Audyt literatury: assembly instructions, decision costs, error recovery, value of information i task graphs. | Macierz źródeł; sprawdzenie luki poza standardową teorią decyzji; decyzja GO/NO-GO. Rejestr baz, dokładnych zapytań i dat, identyfikatorów źródeł, najbliższego komparatora oraz falsyfikowalnego wkładu; samo dopasowanie tematyczne nie uzasadnia GO. | protocol/novelty.md | brak | BLOCKED | [Audyt 1.1 i rekomendacja](protocol/novelty.md), [rozwinięty szkic 0.3.0](main.tex); decyzja GO/NO-GO właściciela nieodnotowana |
+    | T02 | Sformalizować graf operacji, koszt konsultacji, prawdopodobieństwo błędu i propagację kosztów poprawek. | Estymand: różnica całkowitego czasu montażu z konsultacją i poprawkami; jawne założenia o dostępnej informacji i jednostce scenariusz montażowy; z góry określona terminacja i czasowy koszt nieukończonych epizodów, wszystkie epizody w analizie. | protocol/protocol.md | T01 + GO właściciela | BLOCKED | NOT_RUN |
+    | T03 | Wyprowadzić próg opłacalności dla pojedynczej operacji i małego grafu. | Sprawdzenie warunku c < (p0-p1)r przy prostym modelu; dokładna enumeracja lub programowanie dynamiczne dla małych grafów. | analysis/model.py, tests/test_model.py | T02 | BLOCKED | NOT_RUN |
+    | T04 | Zaimplementować strategie: zawsze czytaj, nigdy nie czytaj i konsultacja adaptacyjna. | Wspólne grafy, realizacje zdarzeń i jednakowa informacja; testy zerowego kosztu, zerowej skuteczności instrukcji i drogich poprawek. | analysis/simulate.py, tests/test_simulate.py | T03 | BLOCKED | NOT_RUN |
+    | T05 | Pilotaż i zamrożenie topologii grafów, kosztów i scenariuszy błędów. | Uzasadnienie liczby replikacji, odseparowanie strojenia od oceny, kontrola terminacji i wykonalności montażu. | protocol/frozen.json, results/pilot.json | T04 | BLOCKED | NOT_RUN |
+    | T06 | Wykonać porównanie strategii dla niezależnych scenariuszy montażowych. | Czas konsultacji, czas poprawek, całkowity czas i ukończenie; wersjonowany manifest i wyniki. | results/manifest.json, results/metrics.csv | T05 | BLOCKED | NOT_RUN |
+    | T07 | Wyznaczyć granice opłacalności i wpływ błędnego oszacowania ryzyka. | Mapy parametrów i sparowane różnice czasu z niepewnością; granice ekstrapolacji na zachowanie człowieka, którego symulacja nie mierzy. | analysis/analyze.py, figures/ | T06 | BLOCKED | NOT_RUN |
+    | T08 | Opracować kompletny manuskrypt z wynikami, ograniczeniami i bibliografią; dobrać aktualny szablon TiAM po weryfikacji wymagań. | Kompilowalny PDF, podpisane rysunki z osiami i jednostkami, komplet cytowań, audyt zgodności twierdzeń z wynikami, brak fikcyjnych danych. | main.tex, references.bib, PDF | T07 | BLOCKED | NOT_RUN |
+    | T09 | Przeprowadzić niezależną recenzję naukową i odtworzenie obliczeń z przypiętej rewizji. | Udokumentowana zgodność metryk i rysunków, usunięcie błędów blokujących, decyzja o gotowości do zgłoszenia i odrębna zgoda właściciela. | protocol/review.md, results/manifest.json | T08 | BLOCKED | NOT_RUN |
+
+    ## Bramki i zasady wykonania
+
+    - T01: decyzja GO/NO-GO musi wynikać z udokumentowanej nowości, wykonalności i akceptacji właściciela. Przy NO-GO zachować HOLD i udokumentować ewentualną zmianę zakresu; nie uruchamiać badania.
+    - T02–T05: zamrozić protokół przed głównym eksperymentem; rozdzielić pilotaż i strojenie od oceny. Python, lokalne środowisko, zero-spend, syntetyczne dane, bez uczestników i aparatury. Wersjonować zależności i ziarna.
+    - T06–T09: raportować także wyniki zerowe i niekorzystne. Dowód zadania zawiera rzeczywistą ścieżkę, SHA oraz wynik testu lub odbioru. Zgłoszenie artykułu i publikacja Pages wymagają osobnej zgody.
+    - Issues służą wyłącznie konkretnym usterkom, blokadom i wspólnym zależnościom. E0–E8 opisuje wykonanie zadania, nie zastępuje jego ID.
+
+    Następne dopuszczalne zadanie: domknąć T01. REVISE: rozważyć porównanie kosztu konsultacji z rozliczeniem unii poprawek, sprawdzić dodatkowe prace o adaptacyjnej asyście, zatwierdzić wkład porównawczy. T02 pozostaje zablokowane. Model i plan eksperymentu w manuskrypcie 0.3.0 stanowią propozycję do oceny, a nie zamrożony protokół ani ukończone T02/T03.
+
+    ## Zgłoszenie do czasopisma
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | PUB1 | Zweryfikować zakres tematyczny, aktualne wymagania, szablon i opłaty czasopisma; potwierdzić wybór z właścicielem. | Oficjalne źródła z datą, zaakceptowany format i koszty, przestrzeganie zero-spend bez odrębnej zgody. | T09 PASS | BLOCKED |
+    | PUB2 | Przygotować kompletny pakiet dla redakcji na podstawie odbioru T09. | Dowód odbioru T09 na dokładnej wersji, poprawny PDF, źródła i wymagane oświadczenia; akceptacja autora. | PUB1 i T09 PASS | BLOCKED |
+    | PUB3 | Autor zgłasza zaakceptowaną wersję. | Potwierdzenie redakcji: identyfikator, data, czasopismo, dokładna wersja; status zgłoszenia odnotowany bez twierdzenia o akceptacji. | PUB2, osobna decyzja autora | BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe
+
+    Wersja 0.1.0, 2026-12-07.
+
+    Kandydat: [Technologia i Automatyzacja Montażu (TiAM)](https://journals.prz.edu.pl/tiam). Warunek: wykazanie oryginalnego wkładu do automatyzacji i optymalizacji montażu, adekwatności metody i reprodukowalności wyników. Aktualny profil, wymagania, punktacja i opłaty wymagają potwierdzenia przed wyborem czasopisma.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Changelog
+
+  ## Szkic 0.3.0 i plan 0.4.1 (2026-12-23)
+
+  - Rozwinięto teorię, bibliografię, model unii poprawek, porównanie pięciu reguł i kandydacką metodologię benchmarku. Uzupełniono audyt T01; zachowano IDEA_HOLD, bez uruchamiania badania.
+
+  ## Szkic 0.2.0 i plan realizacji 0.3.0 (2026-12-07)
+
+  - E4.0: zsynchronizowano hipotezę, komparatory, jednostkę analizy, metryki i ograniczenia wnioskowania; doprecyzowano kryteria audytu nowości i zredagowano LaTeX. Zachowano IDEA_HOLD.
+
+  ## Plan realizacji 0.2.0 (2026-12-07)
+
+  - Uszczegółowiono dziewięć zadań badawczych, artefakty, kryteria odbioru oraz zależności. Zachowano status IDEA_HOLD i wersję manuskryptu 0.1.0.
+
+  ## 0.1.0 (2026-12-07)
+
+  - Utworzono prospektywną koncepcję, metadane i plan realizacji. Status IDEA_HOLD; brak wyników.

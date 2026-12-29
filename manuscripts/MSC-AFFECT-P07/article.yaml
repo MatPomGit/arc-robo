@@ -1,0 +1,362 @@
+schema_version: 1
+metadata:
+  schema_version: 3
+  id: MSC-AFFECT-P07
+  title: Intencje dłoni i gaze dla bezpiecznej teleoperacji robota
+  area: teleoperation
+  research_state: planned
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-robo
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-AFFECT-P07/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-AFFECT-P07/article.yaml
+overview: |
+  # MSC-AFFECT-P07: Intencje dłoni i gaze dla bezpiecznej teleoperacji robota
+
+  Multimodal hand and screen-based gaze observations may simplify teleoperation commands, but ambiguous intent must never bypass an independent motion-safety governor.
+
+  **Status naukowy:** planowany manuskrypt (`PLANNED`). **Tytuł angielski:** *Intent-Aware Hand and Gaze Interaction With an Independent Deterministic Robot Safety Governor*.
+
+  [Źródło roboczego manuskryptu LaTeX](main.tex) zawiera tytuł, streszczenie, pytanie badawcze, plan metodologiczny, wynik główny i granice interpretacji. [Archiwalne źródło zakresu badania](https://github.com/MatPomGit/arc-ai/blob/7d8cce35c7b7dec8ba20c1d3084593e202b754e4/archive/arc-affective/source/manuscripts/P07/plan.md) pozostaje utrwalonym zapisem pochodzenia; aktualny, przeniesiony [plan badawczy](plan.md) znajduje się obok szkicu LaTeX. Stan naukowy nadal PLANNED.
+
+  Przypisanie do katalogu programu nie zmienia statusu zatwierdzenia ani nie stanowi potwierdzenia wykonania badań.
+
+
+  **Licencja:** przeniesiony plan pochodzi z `arc-affective` i zachowuje oryginalne warunki Apache-2.0, dostępne w [ORIGINAL_LICENSE](ORIGINAL_LICENSE). Fakt migracji nie udziela licencji na kod lub aparaturę robota i nie zmienia repozytoryjnej polityki publikacji.
+
+  **Repozytorium kanoniczne:** `MatPomGit/arc-robo`. Właściciel naukowy: Mateusz Pomianek (`MatPomGit`). [Aktywny epik i etapy M0–M6](https://github.com/MatPomGit/arc-robo/issues/24).
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-AFFECT-P07
+    study_type: simulation
+    research_question: Multimodal hand and screen-based gaze observations may simplify teleoperation commands, but ambiguous intent must never bypass an independent motion-safety governor. Can multimodal intent requests increase simulated teleoperation throughput without violating predeclared proximity, speed and collision constraints under ambiguous or missing sensor inputs?
+    hypotheses:
+    - id: H1
+      statement: At unchanged guardian constraints, multimodal request input improves episode-level successful task completion over the strongest preselected single-modality request interface.
+      status: proposed
+    - id: H2
+      statement: Under conflicting intentions, sensor dropout and delayed commands, an explicit abstention policy reduces the proportion of ambiguous requests forwarded to the governor relative to simple last-command selection.
+      status: proposed
+    - id: H3
+      statement: The independent monitor detects and forces safe fallback during injected command or transport failures within a predeclared bounded response time; any missed invariant violation is a stop condition, not a tolerable statistical error.
+      status: proposed
+    design:
+      type: Use a ROS 2 and Gazebo replay or simulation with deterministic speed and distance guards. Represent hand or gaze recognition as a request-only input and inject conflicting commands, packet loss and missing observations.
+      unit_of_analysis: One scripted task episode; repeated frames and actuator updates remain nested within it. A later human pilot treats the participant as a separate clustering factor.
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: Difference in task-completion probability between fused and best eligible unimodal interfaces, conditional on independently passing a prespecified safety-invariant test envelope.
+        unit: null
+        definition: Difference in task-completion probability between fused and best eligible unimodal interfaces, conditional on independently passing a prespecified safety-invariant test envelope.
+      secondary: []
+    analysis:
+      methods:
+      - Use paired scenario-level bootstrap intervals or a hierarchical binomial model for successful completion, stratified by task and failure condition. All safety violations are individually reported regardless of confidence intervals; failed runs are not excluded. Compare tail latencies on independently repeated episodes. When human participants or independent trajectories are needed, their number must follow a documented power simulation or precision calculation after a feasible pilot. Report uncertainty, negative results and sensitivity to failure strata. Thresholds, model configurations and exclusion criteria must be frozen before final testing.
+      - Difference in task-completion probability between fused and best eligible unimodal interfaces, conditional on independently passing a prespecified safety-invariant test envelope. Episode-level randomized crossover; safety failures are binary disqualifiers, not evidence of safe operation at population scale. H1 is the primary scientific hypothesis unless the source protocol states a different frozen confirmatory contrast. H2 and H3 are supporting or exploratory until a prospective multiplicity strategy (e.g., Holm adjustment) is selected. Any sample size, quality boundary, non-inferiority margin, effect threshold or confidence limit not grounded in existing evidence is explicitly pending approval before confirmatory evaluation.
+      validation: Episode-level randomized crossover; safety failures are binary disqualifiers, not evidence of safe operation at population scale. No deployment to live robot actuation. Require independent monitoring, replayability of all injected faults and a separate hardware safety case if physical trials are proposed. Each study phase will preserve source SHA or release, configuration, labels, independent oracle, random seeds, raw event timing, and an auditable trace from inputs to computed figures. Simulated evidence is distinct from measured hardware outcomes. Participant studies require prior ethical review and consent.
+  description: |
+    # MSC-AFFECT-P07 — Intencje dłoni i gaze dla bezpiecznej teleoperacji robota
+
+    **Program:** `arc-robo` · **obszar:** `human-robot-interaction` · **rodzaj:** `MANUSCRIPT` · **etap źródłowy:** `PLANNED`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Intencje dłoni i gaze dla bezpiecznej teleoperacji robota.
+
+    - **Proponowany wynik główny:** Wymaga określenia estymandu, głównej miary i jednostki analizy przed rozpoczęciem zbierania danych.
+    - **Odrębność i ograniczenia:** Przed zatwierdzeniem wymagany przegląd źródłowego protokołu i pokrewnych publikacji.
+    - **Plan metodologii:** należy ustalić hipotezy, próbę lub scenariusze, procedurę, metryki, plan weryfikacji i analizę wrażliwości; samo istnienie pliku nie oznacza ukończenia badania.
+    - **Powiązane MSC:** nie wskazano jawnej relacji.
+
+    ## Stanowisko badawcze
+
+    **`ST-04`**: status `PROPOSED_BY_SCOPE`, kwalifikacja aparatury `NOT_VERIFIED`. Jest to mapa planistyczna, nie raport uruchomionego stanowiska.
+
+    ## Aplikacje
+
+    - **`app-hri-console`** (`APP-ARC-08`): rola `OPTIONAL`, bramka `RESEARCH_GO`, status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-audio`**: `SCOPE_CONSOLIDATED_PLAN`, powiązanie planowane przez `app-hri-console`; wykonanie integracji niezweryfikowane.
+    - **`lib-events`**: `PLANNED_NOT_CREATED`, powiązanie planowane przez `app-hri-console`; wykonanie integracji niezweryfikowane.
+    - **`lib-ros`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-hri-console`; wykonanie integracji niezweryfikowane.
+    - **`lib-sim`**: `PLANNED_NOT_CREATED`, powiązanie planowane przez `app-hri-console`; wykonanie integracji niezweryfikowane.
+    - **`lib-track`**: `NEW_SCAFFOLD_EXISTS`, powiązanie planowane przez `app-hri-console`; wykonanie integracji niezweryfikowane.
+    - **`lib-vis`**: `RENAMED_ARCHITECTURE_ONLY`, powiązanie planowane przez `app-hri-console`; wykonanie integracji niezweryfikowane.
+    - **`lib-vlm`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-hri-console`; wykonanie integracji niezweryfikowane.
+
+    ## Proweniencja i bramki
+
+    Kanoniczny [plan badawczy](plan.md) jest utrzymywany w ARC Robo. [Zachowana kopia źródłowa P07](https://github.com/MatPomGit/arc-ai/blob/7d8cce35c7b7dec8ba20c1d3084593e202b754e4/archive/arc-affective/source/manuscripts/P07/plan.md) pochodzi z dawnego programu ARC Affective. Aktywne zadania: [epik P07](https://github.com/MatPomGit/arc-robo/issues/24).
+
+    Weryfikacja badania wymaga oceny praw do danych, niezależności wyniku, sposobu doboru próby, etyki i bezpieczeństwa stanowiska, o ile dotyczą tematu. Wszystkie zależności oprogramowania są **kandydaturami**, nie zatwierdzonymi wdrożeniami. Nie przedstawiono nieistniejących pomiarów ani statystyk.
+  provenance: |-
+    # Local prospective summary of main.tex and novelty matrix, source 753819cea967985c765ce66849d87cd8d737e194.
+    # External canonical protocol, conditional freezes and approvals remain authoritative; local summary is not frozen.
+    # Null = not safely extracted; no numerical assumptions were added.
+dependencies:
+  tools:
+  - ref: app-hri-console
+    role: OPTIONAL
+    validation_status: NOT_VERIFIED
+    contract_path: manuscripts/MSC-AFFECT-P07/article.yaml
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-audio
+    role: PROPOSED_LIBRARY
+    validation_status: NOT_VERIFIED
+    contract_path: manuscripts/MSC-AFFECT-P07/article.yaml
+    notes: 'Source repository status: SCOPE_CONSOLIDATED_PLAN; proposed dependency only.'
+  - ref: lib-events
+    role: PROPOSED_LIBRARY
+    validation_status: NOT_VERIFIED
+    contract_path: manuscripts/MSC-AFFECT-P07/article.yaml
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-ros
+    role: PROPOSED_LIBRARY
+    validation_status: NOT_VERIFIED
+    contract_path: manuscripts/MSC-AFFECT-P07/article.yaml
+    notes: 'Source repository status: SCAFFOLD_EXISTS; proposed dependency only.'
+  - ref: lib-sim
+    role: PROPOSED_LIBRARY
+    validation_status: NOT_VERIFIED
+    contract_path: manuscripts/MSC-AFFECT-P07/article.yaml
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-track
+    role: PROPOSED_LIBRARY
+    validation_status: NOT_VERIFIED
+    contract_path: manuscripts/MSC-AFFECT-P07/article.yaml
+    notes: 'Source repository status: NEW_SCAFFOLD_EXISTS; proposed dependency only.'
+  - ref: lib-vis
+    role: PROPOSED_LIBRARY
+    validation_status: NOT_VERIFIED
+    contract_path: manuscripts/MSC-AFFECT-P07/article.yaml
+    notes: 'Source repository status: RENAMED_ARCHITECTURE_ONLY; proposed dependency only.'
+  - ref: lib-vlm
+    role: PROPOSED_LIBRARY
+    validation_status: NOT_VERIFIED
+    contract_path: manuscripts/MSC-AFFECT-P07/article.yaml
+    notes: 'Source repository status: SCAFFOLD_EXISTS; proposed dependency only.'
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # ROADMAP — MSC-AFFECT-P07
+
+    Plan kanoniczny, 2026-12-01. [Protokół](article.yaml), [manuskrypt](main.tex). Sekcja `roadmap.plan` w `article.yaml` jest rejestrem kolejności, statusów i dowodów M0–M6. Issues wyłącznie dla konkretnych usterek, blokad i wspólnych zależności. Stan NOT_VERIFIED nie cofa wcześniejszego postępu. Następne zadanie: pierwszy niezweryfikowany dopuszczalny etap po sprawdzeniu dowodów i zgód. Raporty w results/, analizy w analysis/, oprogramowanie u właściciela. Wymagania i bramki naukowe pozostają bez zmian.
+
+    ## Zakres i bramki
+
+    **Publication track P07.** [Migrated research plan](plan.md). [Archived programme methods](https://github.com/MatPomGit/arc-ai/blob/7d8cce35c7b7dec8ba20c1d3084593e202b754e4/archive/arc-affective/source/docs/methodology.md).
+
+    ### Scope & dataset/instrumentation gate
+    ROS 2/Gazebo simulation first, no physical-robot safety claim; Leap/webcam, Tobii 5 gaming only under approved licence, no data capture.
+
+    ### Implementation steps (each checkbox = 1 JRA; one ChatGPT agent execution)
+    - [ ] EPIC-T01: JRA-1: Define simulated scene and safety invariants (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+    - [ ] EPIC-T02: JRA-2: Implement unimodal/multimodal intent request interface (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+    - [ ] EPIC-T03: JRA-3: Implement independent safety governor and fault trials (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+    - [ ] EPIC-T04: JRA-4: Reproduce constraints/latency and manuscript (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+
+    ### Acceptance / G0–G4 publication gates
+    Zero defined simulated safety violations, independent deterministic safety supervisor, watchdog and fault injection; baseline comparisons.
+
+    **Required evidence:** dataset rights, frozen protocol, leakage-free split, baseline, ablations, effect sizes / uncertainty, reproducible code, scientific limitations, novelty review. Planned only; do not mark a stage complete because a paper outline exists. Prerequisites: [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18) hardware, [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19) data, [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) platform, [Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) governance as applicable. Local prospective participation <=3 staff (prefer 0–1); public existing datasets may have more participants.
+
+    ## M0
+
+    Stan: NOT_VERIFIED. Dowód odbioru: do ustalenia.
+
+    ### Paper milestone P07-M0 · Feasibility, novelty and evidence audit
+    **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](article.yaml)
+    **Scope:** multimodal intent-gated ROS 2/Gazebo robot teleoperation with deterministic safety supervisor. **Prospective local participants:** simulation N=0; N=1–3 operators optional.
+    **Priority:** P0 critical foundation.
+
+    **Objective:** Audit HRI intent and safety supervisor novelty/overlap.
+
+    ### Concrete tasks (each checkbox is an independent JRA work unit)
+    - [ ] M0-T01: Review gesture/gaze/hand multimodal intent and robot safety controls (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+    - [ ] M0-T02: Audit overlap with msc-hri-safety, documenting own unique contribution and reused code (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+    - [ ] M0-T03: Confirm simulation environment, robot model and system constraints; no physical hardware needed (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+    - [ ] M0-T04: Commit reproducible implementation, documentation and tests by PR; link its exact commit and available evidence (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+
+    ### Deliverable
+    `results/P07-evidence.md` and overlap matrix. Restricted data/recordings stay offline and excluded from Git.
+
+    ### Go/no-go acceptance criteria
+    Distinct intent-conditioned interface contribution, safety mechanism not duplicated publication.
+
+    ### Dependencies
+    Common prerequisites: [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18) Leap/webcam permissions, [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) event times, [Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) ethics if human tests; compatible with msc-hri-safety but avoid duplicate scientific claims.
+
+    ### Evidence required to close
+    Check-list completed, reviewable files and tests, frozen measurement definitions, limitations and documented G0–G4 gate status. **Do not close on plan-only work.** Zero paid services. All prospective trials require applicable ethics/privacy approval.
+
+    ## M1
+
+    Stan: NOT_VERIFIED. Dowód odbioru: do ustalenia.
+
+    ### Paper milestone P07-M1 · Pre-registered experimental protocol
+    **Parent issue:** niniejsza roadmapa · **Protocol:** [study.md](article.yaml)
+    **Scope:** multimodal intent-gated ROS 2/Gazebo robot teleoperation with deterministic safety supervisor. **Prospective local participants:** simulation N=0; N=1–3 operators optional.
+    **Priority:** P0 critical foundation.
+
+    **Objective:** Pre-register deterministic safety invariants and metrics.
+
+    ### Concrete tasks (each checkbox is an independent JRA work unit)
+    - [ ] M1-T01: Specify model/task, human boundary, obstacle zones, speed/acceleration caps and command TTL (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+    - [ ] M1-T02: Freeze abort latency, collision constraint failures, throughput, near misses and system p99 (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+    - [ ] M1-T03: Define fail-closed behavior for lost tracking, ambiguous commands, watchdog and e-stop (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+    - [ ] M1-T04: Commit reproducible implementation, documentation and tests by PR; link its exact commit and available evidence (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+
+    ### Deliverable
+    `article.yaml` (`study.description`) and formal invariant tests. Restricted data/recordings stay offline and excluded from Git.
+
+    ### Go/no-go acceptance criteria
+    Testable robot limits and independent supervisory safety authority established.
+
+    ### Dependencies
+    Previous publication gate P07-M0 (tracked in this roadmap). Common prerequisites: [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18) Leap/webcam permissions, [Issue 20](https://github.com/MatPomGit/arc-ai/issues/20) event times, [Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) ethics if human tests; compatible with msc-hri-safety but avoid duplicate scientific claims.
+
+    ### Evidence required to close
+    Check-list completed, reviewable files and tests, frozen measurement definitions, limitations and documented G0–G4 gate status. **Do not close on plan-only work.** Zero paid services. All prospective trials require applicable ethics/privacy approval.
+
+    ## M2
+
+    Stan: NOT_VERIFIED. Dowód odbioru: do ustalenia.
+
+    **Publication:** niniejsza roadmapa. **Milestone:** P07-M2, reproducible data/instrument layer. **Depends on:** M1 (M1) and common [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18)–[Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) where relevant.
+
+    ### Implementation (each checkbox a reviewable JRA)
+    - [ ] M2-T01: Define supported simulator/ROS versions, robot model, environment and preconfigured tasks (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+    - [ ] M2-T02: Expose gesture/head-direction/scripted intent as request messages, never direct motor commands (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+    - [ ] M2-T03: Implement independent distance, speed, acceleration and watchdog telemetry plus deterministic simulation fixtures (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+    - [ ] M2-T04: Add user-run commands, reproducible QA and local tests to a focused PR (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+
+    ### Deliverables
+    Versioned code and test fixtures in w kanonicznym repozytorium oprogramowania; lokalne skrypty analityczne w `analysis/`, testy w `tests/` and a results/QA design in `results/P07-data-qa.md`.
+
+    ### Acceptance / go-no-go
+    Launchable safe simulation with emergency-stop test, no physical robot actuation or licensing workarounds. Document provenance, measured (not assumed) sensor compatibility, time semantics and missingness. Only approved, licensed sources; N<=3 prospective staff; never commit sensitive raw signals. No paid dependencies. **Do not close with documentation alone where working software is required.**
+
+    ## M3
+
+    Stan: NOT_VERIFIED. Dowód odbioru: do ustalenia.
+
+    **Publication epic:** niniejsza roadmapa. **Milestone:** P07-M3 (frozen engineering baselines). **Prerequisite:** M2 (M2) and applicable [Issue 19](https://github.com/MatPomGit/arc-ai/issues/19) (historyczne odwołanie #3 wymaga rekonsyliacji).
+
+    ### Work units
+    - [ ] M3-T01: Create keyboard/manual, gesture-only, and visual-direction/scripted command benchmarks (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+    - [ ] M3-T02: Run on equal ROS 2/Gazebo scenes with safety supervisor active for all policies (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+    - [ ] M3-T03: Profile task completion, command ambiguity, constraint monitor and p99 loop delay (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+    - [ ] M3-T04: Commit scripts, fixed splits/seeds and test logs in a reviewable PR (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+
+    **Deliverables:** `results/P07-baselines.md`, `config/` and reproducible evaluation code; keep large/personal/licensed data outside Git.
+
+    **Acceptance / gate:** Comparable safe baseline runs with deterministic seeds and zero bypass paths. Each reported performance statistic must name its test unit, confidence interval method, and source. **No 'pass' based on an unrun training plan.**
+
+    ## M4
+
+    Stan: NOT_VERIFIED. Dowód odbioru: do ustalenia.
+
+    **Publication epic:** niniejsza roadmapa. **Milestone:** P07-M4 (original technical contribution). **Depends on:** M3 (frozen baseline), with applicable [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18)–[Issue 21](https://github.com/MatPomGit/arc-ai/issues/21) gates.
+
+    ### Reviewable JRA sub-units
+    - [ ] M4-T01: Fuse gesture and visual direction intent as non-actuating requests with confidence (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+    - [ ] M4-T02: Implement speed/distance watchdog, deadman mode and emergency stop as independent supervisor (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+    - [ ] M4-T03: Prove all inferencer outputs transit governor; block unverified physical actuation (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+    - [ ] M4-T04: Add deterministic unit/fault tests and implementation documentation; link PR and comparison to M3 (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+
+    **Deliverables:** method implementation in w kanonicznym repozytorium aplikacji lub biblioteki, `results/P07-method.md`, versioned configs and minimal synthetic test cases.
+
+    **Acceptance:** Constraints enforced under contradictory/missing commands, with tested independent safety path. The distinct novelty claim must be backed by code and comparative engineering evidence. No paid service, no unlicensed device data, no raw volunteer recordings in Git.
+
+    ## M5
+
+    Stan: NOT_VERIFIED. Dowód odbioru: do ustalenia.
+
+    **Publication epic:** niniejsza roadmapa. **Milestone:** P07-M5 (validation, ablations and research gates). **Depends on:** M4 (M4), data/access/ethics gates [Issue 18](https://github.com/MatPomGit/arc-ai/issues/18) oraz historyczne odwołania #2/#4 do weryfikacji przed wykonaniem.
+
+    ### Validation sub-units (independently verifiable JRA)
+    - [ ] M5-T01: Test conflicting gestures, tracking dropout, delayed/wrong timestamp, reconnection and operator emergency stop (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+    - [ ] M5-T02: Benchmark against manual/unimodal controllers under same robot constraints and scenarios (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+    - [ ] M5-T03: Report safety violations/near misses, abort time and p99 latency; repeat seeds (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+    - [ ] M5-T04: Document frozen protocol deviations and verify test set was not used for iterative model choices (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+    - [ ] M5-T05: Publish only safe aggregated tables/figures and reproducible test commands; cite exact code SHA (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+
+    **Deliverables:** `results/P07-results.md` including statistical unit, confidence intervals, uncertainty, negative controls, ablations, counterexamples and literature comparison.
+
+    **Go/no-go:** Zero violations for formal simulated safety constraints; physical robot certification not claimed. If evidence is insufficient, explicitly mark further collection/revision or a narrower nonclinical engineering claim, not fabricated performance.
+
+    ## M6
+
+    Stan: NOT_VERIFIED. Dowód odbioru: do ustalenia.
+
+    **Publication epic:** niniejsza roadmapa. **Milestone:** P07-M6 (submission-ready artifact, not a submission claim). **Depends on:** M5 (M5 evidence go) and unique contribution gate.
+
+    ### Deliverables (JRA units)
+    - [ ] M6-T01: Document simulated ROS 2/Gazebo robot environment, formal governor and command TTL (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+    - [ ] M6-T02: Provide fault matrix, abort-latency/constraint traces, multimodal vs unimodal baselines (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+    - [ ] M6-T03: Audit novelty versus msc-hri-safety and explicitly separate simulated from physical-robot claims (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+    - [ ] M6-T04: Freeze final main manuscript, sources/bibliography, tables/figures with axes and units, funding/data/AI-use disclosure as required (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+    - [ ] M6-T05: Re-run code and tests independently from instructions; record exact version and protocol deviations (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+    - [ ] M6-T06: Verify author contributions, target journal requirements and ethics/data governance; record submission DOI/ID **only if actually submitted** (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
+
+    **Location:** `main.tex` (or manuscript source directory), `results/P07-reproducibility.md`, `results/P07-evidence.md`.
+
+    **Acceptance:** Simulation-only safety evidence clearly described; no robot safety certification. Close M6 only when G0–G4 evidence and journal-specific manuscript package have passed review; submission event is recorded separately if it takes place.
+
+    ## Zamknięcie ścieżki zgłoszenia
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | PUB1 | Uzupełnić M6-T06 o sprawdzenie bieżącego zakresu, formatu, opłat i warunków publikacji czasopisma. | Oficjalne wymagania z datą weryfikacji i decyzja właściciela o wyborze oraz kosztach. | M6-T06, G0–G4 | NOT_RUN |
+    | PUB2 | Po odbiorze M6 przekazać autorowi zweryfikowany pakiet zgodny z wymaganiami wybranego czasopisma. | Wersja PDF i źródła z SHA; protokół odbioru M6, wymagane pliki oraz oświadczenia. | PUB1, M6 PASS | BLOCKED |
+    | PUB3 | Autor zgłasza zaakceptowany pakiet. | Zapis identyfikatora, daty i dokładnej wersji z potwierdzenia redakcji, bez utożsamiania zgłoszenia z akceptacją. | PUB2, decyzja autora | BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: protocol
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-AFFECT-P07
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Fuzja intencji dłoni i spojrzenia przy niezależnym strażniku bezpieczeństwa; symulacja nie jest certyfikacją. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml). Dla prac ze źródłem zewnętrznym decyzje projektu kanonicznego mają pierwszeństwo.
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [Robotics and Autonomous Systems](https://shop.elsevier.com/journals/robotics-and-autonomous-systems/0921-8890). Warunek: oryginalny wkład do autonomii robota i porównanie metod na reprezentatywnych scenariuszach.
+    2. [IEEE Robotics and Automation Letters](https://www.ieee-ras.org/publications/ieee-robotics-and-automation-letters/). Warunek: zwięzła, istotna innowacja robotyczna z reprodukowalną oceną; sprawdzić limity stron i opłaty.
+    3. [International Journal of Social Robotics](https://link.springer.com/journal/12369/aims-and-scope). Warunek: wkład dotyczący interakcji społecznej lub zachowania człowieka i robota.
+
+    ## Warunki zgłoszenia
+
+    Zweryfikować nowość, dowody empiryczne lub symulacyjne, odtwarzalność, warunki etyczne i bezpieczeństwo. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat; OA wymaga pokrycia kosztów lub zwolnienia. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-AFFECT-P07
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-robo/tree/114a15ef69e05319482a9cc3071e71e7ab95a3e6/manuscripts/MSC-AFFECT-P07). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.

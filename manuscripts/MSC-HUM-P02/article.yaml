@@ -1,0 +1,179 @@
+schema_version: 1
+metadata:
+  schema_version: 3
+  id: MSC-HUM-P02
+  title: Problem zaginionej skarpetki
+  area: assembly-automation
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-robo
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-HUM-P02/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-HUM-P02/article.yaml
+overview: |
+  # MSC-HUM-P02: Problem zaginionej skarpetki
+
+  *Tytuł angielski: The Missing Sock Problem: Optimization of Pair Matching under Incomplete Information.*
+
+  Właściciel naukowy (scientific_owner): Mateusz Pomianek (MatPomGit). Repozytorium kanoniczne: `MatPomGit/arc-robo`.
+
+  Status: `IDEA_HOLD`. Koncepcja prospektywna, bez wyników i potwierdzonej nowości.
+
+  Kiedy dopasowanie globalne z możliwością pozostawienia elementu bez pary przewyższa zachłanne kompletowanie?
+
+  [Opis badania](article.yaml) · [Plan realizacji](article.yaml) · [Szkic LaTeX](main.tex) · [Czasopisma](article.yaml).
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-HUM-P02
+    scientific_owner: Mateusz Pomianek
+    study_type: simulation
+    research_question: Kiedy dopasowanie globalne z możliwością pozostawienia elementu bez pary przewyższa zachłanne kompletowanie?
+    hypotheses:
+    - id: H1
+      statement: Global matching with an explicit unmatched-item option is expected to reduce ground-truth error cost relative to greedy and maximum-cardinality matching in regimes with ambiguous descriptors and missing partners.
+      status: proposed
+    design:
+      type: The benchmark compares greedy matching, maximum-cardinality matching with a common observable scoring rule, and minimum-observable-cost matching with optional rejection on the same admissible undirected graph. All strategies account for structurally unmatched items, including odd batches and graphs without a perfect matching. True pair identities are withheld from the algorithms.
+      unit_of_analysis: One independently generated batch
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: Expected total matching and unmatched-item cost per batch
+        unit: normalized cost units per batch
+        definition: Expected total matching and unmatched-item cost per batch
+      secondary:
+      - name: Incorrect pair count
+        unit: pairs per batch
+        definition: Incorrect pair count
+      - name: Correctly recovered pair count
+        unit: pairs per batch
+        definition: Correctly recovered pair count
+      - name: Unmatched item count
+        unit: items per batch
+        definition: Unmatched item count
+      - name: Solver runtime
+        unit: seconds per batch
+        definition: Solver runtime
+    analysis:
+      methods:
+      - Paired batch-level total error costs are evaluated using hidden ground truth. Enumeration of small graphs verifies optimization of the observable objective; a separate privileged ground-truth optimum provides a lower bound rather than an online comparator. Sensitivity analysis varies missingness, descriptor noise and batch size.
+      validation: Freeze protocol and decision thresholds after novelty and feasibility audit; use fixed seeds, matched inputs and independent limiting-case checks. Socks illustrate a generic parts-kitting problem. The bipartite formulation applies only where a genuine partition is justified. Observable scores and ground-truth error costs have distinct roles; tuning and evaluation use separate batches.
+  description: |
+    # Plan badania MSC-HUM-P02
+
+    Wersja 0.2.0, 2026-12-07. Właściciel naukowy: Mateusz Pomianek.
+
+    ## Pytanie badawcze
+
+    Kiedy dopasowanie globalne z możliwością pozostawienia elementu bez pary przewyższa zachłanne kompletowanie?
+
+    ## Hipoteza i metoda
+
+    Global matching with an explicit unmatched-item option is expected to reduce ground-truth error cost relative to greedy and maximum-cardinality matching in regimes with ambiguous descriptors and missing partners.
+
+    The benchmark compares greedy matching, maximum-cardinality matching with a common observable scoring rule, and minimum-observable-cost matching with optional rejection on the same admissible undirected graph. All strategies account for structurally unmatched items, including odd batches and graphs without a perfect matching. True pair identities are withheld from the algorithms.
+
+    ## Wynik główny i analiza
+
+    Jednostka analizy: One independently generated batch.
+
+    Wynik główny: Expected total matching and unmatched-item cost per batch (normalized cost units per batch).
+
+    Wyniki dodatkowe:
+    - Incorrect pair count (pairs per batch).
+    - Correctly recovered pair count (pairs per batch).
+    - Unmatched item count (items per batch).
+    - Solver runtime (seconds per batch).
+
+    Paired batch-level total error costs are evaluated using hidden ground truth. Enumeration of small graphs verifies optimization of the observable objective; a separate privileged ground-truth optimum provides a lower bound rather than an online comparator. Sensitivity analysis varies missingness, descriptor noise and batch size.
+
+    ## Granice wnioskowania
+
+    Socks illustrate a generic parts-kitting problem. The bipartite formulation applies only where a genuine partition is justified. Observable scores and ground-truth error costs have distinct roles; tuning and evaluation use separate batches.
+
+    Badanie obliczeniowe w Pythonie, bez rekrutacji i aparatury. Parametry liczbowe, liczba replikacji, koszty, progi i reguły decyzji wymagają zamrożenia w protokole po audycie nowości. Status IDEA_HOLD; wykonanie badań wymaga GO. Brak wyników.
+  provenance: ''
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # Roadmap: MSC-HUM-P02 · Problem zaginionej skarpetki
+
+    Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja planu 0.4.0, 2026-12-08. Status: IDEA_HOLD. Cel: Optymalizacja kompletowania par elementów przy brakach i niejednoznacznych deskryptorach.
+
+    Źródła zakresu: [study.md](article.yaml), [study.yaml](article.yaml), [main.tex](main.tex). Niniejszy plik jest kanonicznym rejestrem wykonawczym. Wszystkie ścieżki artefaktów w tabeli są docelowymi ścieżkami w obrębie manuskryptu; katalogi tworzy się dopiero podczas realizacji odpowiednich zadań.
+
+    | ID | Zadanie | Mierzalny rezultat i kryterium odbioru | Planowany artefakt | Zależność | Stan | Dowód ukończenia |
+    | --- | --- | --- | --- | --- | --- | --- |
+    | T01 | Audyt literatury: partial matching, assignment with rejection, record linkage, kitting i pair matching. | Macierz źródeł; sprawdzenie nowości poza algorytmem węgierskim i prostym dodaniem węzłów fikcyjnych; decyzja GO/NO-GO. Rejestr baz, dokładnych zapytań i dat, identyfikatorów źródeł, najbliższego komparatora oraz falsyfikowalnego wkładu; samo dopasowanie tematyczne nie uzasadnia GO. | protocol/novelty.md | brak | BLOCKED | [Audyt i rekomendacja](protocol/novelty.md); decyzja GO/NO-GO właściciela nieodnotowana |
+    | T02 | Zdefiniować generator partii z ukrytymi identyfikatorami par, brakami i zaszumionymi deskryptorami. | Koszt błędnej pary i odrzucenia, jednostka partia, estymand: różnica kosztu partii; niezależna prawda referencyjna. | protocol/protocol.md | T01 + GO właściciela | BLOCKED | NOT_RUN |
+    | T03 | Sformalizować dopuszczalne dopasowania i koszt pozostawienia elementu bez pary. | Dla ogólnego zbioru użyć nieskierowanego dopasowania o rozłącznych krawędziach; model dwudzielny wyłącznie przy rzeczywistym podziale klas. Enumeracja małych przypadków weryfikuje optimum funkcji obserwowalnej; odrębny orakl z prawdziwymi parami stanowi uprzywilejowaną dolną granicę kosztu. | analysis/model.py, tests/test_matching.py | T02 | BLOCKED | NOT_RUN |
+    | T04 | Porównać dopasowanie zachłanne, dopasowanie maksymalnej liczności z optymalizacją wspólnej punktacji obserwowalnej oraz globalne dopasowanie z opcjonalnym odrzuceniem. | Wspólny graf dopuszczalnych krawędzi i punktacja; rozliczyć strukturalnie niesparowane elementy. Testy partii nieparzystych, grafów bez doskonałego dopasowania, duplikatów i pustych zbiorów. | analysis/simulate.py, tests/test_simulate.py | T03 | BLOCKED | NOT_RUN |
+    | T05 | Pilotaż i zamrożenie zakresów braków, szumu, podobieństwa i wielkości partii. | Liczba replikacji uzasadniona precyzją MC; jawna kalibracja progów bez użycia partii testowych. | protocol/frozen.json, results/pilot.json | T04 | BLOCKED | NOT_RUN |
+    | T06 | Wykonać sparowany benchmark niezależnych partii. | Koszt całkowity, błędne i odzyskane pary, odrzucenia, czas obliczeń; manifest i komplet surowych metryk. | results/manifest.json, results/metrics.csv | T05 | BLOCKED | NOT_RUN |
+    | T07 | Ocenić granice użyteczności dopasowania globalnego i próg odrzucenia. | Przedziały niepewności dla różnic kosztów, analiza wrażliwości i skalowania; oddzielić model ilustracyjny skarpetek od rzeczywistych procesów przemysłowych. | analysis/analyze.py, figures/ | T06 | BLOCKED | NOT_RUN |
+    | T08 | Opracować kompletny manuskrypt z wynikami, ograniczeniami i bibliografią; dobrać aktualny szablon TiAM po weryfikacji wymagań. | Kompilowalny PDF, podpisane rysunki z osiami i jednostkami, komplet cytowań, audyt zgodności twierdzeń z wynikami, brak fikcyjnych danych. | main.tex, references.bib, PDF | T07 | BLOCKED | NOT_RUN |
+    | T09 | Przeprowadzić niezależną recenzję naukową i odtworzenie obliczeń z przypiętej rewizji. | Udokumentowana zgodność metryk i rysunków, usunięcie błędów blokujących, decyzja o gotowości do zgłoszenia i odrębna zgoda właściciela. | protocol/review.md, results/manifest.json | T08 | BLOCKED | NOT_RUN |
+
+    ## Bramki i zasady wykonania
+
+    - T01: decyzja GO/NO-GO musi wynikać z udokumentowanej nowości, wykonalności i akceptacji właściciela. Przy NO-GO zachować HOLD i udokumentować ewentualną zmianę zakresu; nie uruchamiać badania.
+    - T02–T05: zamrozić protokół przed głównym eksperymentem; rozdzielić pilotaż i strojenie od oceny. Python, lokalne środowisko, zero-spend, syntetyczne dane, bez uczestników i aparatury. Wersjonować zależności i ziarna.
+    - T06–T09: raportować także wyniki zerowe i niekorzystne. Dowód zadania zawiera rzeczywistą ścieżkę, SHA oraz wynik testu lub odbioru. Zgłoszenie artykułu i publikacja Pages wymagają osobnej zgody.
+    - Issues służą wyłącznie konkretnym usterkom, blokadom i wspólnym zależnościom. E0–E8 opisuje wykonanie zadania, nie zastępuje jego ID.
+
+    Następne dopuszczalne zadanie: domknąć T01. NO-GO w obecnej postaci. Zachować HOLD i zawęzić pytanie przed powrotem do T01. T02 pozostaje zablokowane.
+
+    ## Zgłoszenie do czasopisma
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | PUB1 | Zweryfikować zakres tematyczny, aktualne wymagania, szablon i opłaty czasopisma; potwierdzić wybór z właścicielem. | Oficjalne źródła z datą, zaakceptowany format i koszty, przestrzeganie zero-spend bez odrębnej zgody. | T09 PASS | BLOCKED |
+    | PUB2 | Przygotować kompletny pakiet dla redakcji na podstawie odbioru T09. | Dowód odbioru T09 na dokładnej wersji, poprawny PDF, źródła i wymagane oświadczenia; akceptacja autora. | PUB1 i T09 PASS | BLOCKED |
+    | PUB3 | Autor zgłasza zaakceptowaną wersję. | Potwierdzenie redakcji: identyfikator, data, czasopismo, dokładna wersja; status zgłoszenia odnotowany bez twierdzenia o akceptacji. | PUB2, osobna decyzja autora | BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe
+
+    Wersja 0.1.0, 2026-12-07.
+
+    Kandydat: [Technologia i Automatyzacja Montażu (TiAM)](https://journals.prz.edu.pl/tiam). Warunek: wykazanie oryginalnego wkładu do kompletowania zestawów montażowych, adekwatności metody i reprodukowalności wyników. Aktualny profil, wymagania, punktacja i opłaty wymagają potwierdzenia przed wyborem czasopisma.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Changelog
+
+  ## Szkic 0.2.0 i plan realizacji 0.3.0 (2026-12-07)
+
+  - E4.0: zsynchronizowano hipotezę, komparatory, jednostkę analizy, metryki i ograniczenia wnioskowania; doprecyzowano kryteria audytu nowości i zredagowano LaTeX. Zachowano IDEA_HOLD.
+
+  ## Plan realizacji 0.2.0 i szkic 0.1.1 (2026-12-07)
+
+  - Uszczegółowiono dziewięć zadań, artefakty i kryteria odbioru.
+  - Skorygowano model na ogólne dopasowanie grafowe z możliwością pozostawienia elementu bez pary; model dwudzielny tylko przy uzasadnionym podziale klas.
+  - Zachowano status IDEA_HOLD.
+
+  ## 0.1.0 (2026-12-07)
+
+  - Utworzono prospektywną koncepcję, metadane i plan realizacji. Status IDEA_HOLD; brak wyników.

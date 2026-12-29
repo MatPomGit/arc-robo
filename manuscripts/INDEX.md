@@ -14,15 +14,15 @@ Plik generowany przez `scripts/build_manuscripts_index.py`. Jednoznacznie oddzie
 | [msc-rgbt](https://github.com/MatPomGit/msc-rgbt) | `SUBMODULE` | `manuscripts/msc-rgbt` @ `0e9a8b4` | MSC-RGBT-P01, MSC-RGBT-P02, MSC-RGBT-P03, MSC-RGBT-P04, MSC-RGBT-P05, MSC-RGBT-P06, MSC-RGBT-P07, MSC-RGBT-P08 |
 | [msc-rvi](https://github.com/MatPomGit/msc-rvi) | `SUBMODULE` | `manuscripts/msc-rvi` @ `d4438fa` | MSC-RVI-P01, MSC-RVI-P02, MSC-RVI-P03, MSC-RVI-P04, MSC-RVI-P05, MSC-RVI-P06, MSC-RVI-P07, MSC-RVI-P08 |
 | [msc-s4d-tam](https://github.com/MatPomGit/msc-s4d-tam) | `SUBMODULE` | `manuscripts/msc-s4d-tam` @ `d8ef408` | MSC-S4D-P01, MSC-S4D-P02, MSC-S4D-P03 |
-| [MSC-AD-P02](MSC-AD-P02/README.md) | `LOCAL` | `manuscripts/MSC-AD-P02` | — |
-| [MSC-AFFECT-P07](MSC-AFFECT-P07/README.md) | `LOCAL` | `manuscripts/MSC-AFFECT-P07` | — |
-| [MSC-HUM-P01](MSC-HUM-P01/README.md) | `LOCAL` | `manuscripts/MSC-HUM-P01` | — |
-| [MSC-HUM-P02](MSC-HUM-P02/README.md) | `LOCAL` | `manuscripts/MSC-HUM-P02` | — |
-| [MSC-HUM-P03](MSC-HUM-P03/README.md) | `LOCAL` | `manuscripts/MSC-HUM-P03` | — |
-| [MSC-HUM-P04](MSC-HUM-P04/README.md) | `LOCAL` | `manuscripts/MSC-HUM-P04` | — |
-| [MSC-HUM-P05](MSC-HUM-P05/README.md) | `LOCAL` | `manuscripts/MSC-HUM-P05` | — |
-| [MSC-RVI-P09](MSC-RVI-P09/README.md) | `LOCAL` | `manuscripts/MSC-RVI-P09` | — |
-| [MSC-ZAH-P05](MSC-ZAH-P05/README.md) | `LOCAL` | `manuscripts/MSC-ZAH-P05` | — |
+| [MSC-AD-P02](MSC-AD-P02/article.yaml) | `LOCAL` | `manuscripts/MSC-AD-P02` | — |
+| [MSC-AFFECT-P07](MSC-AFFECT-P07/article.yaml) | `LOCAL` | `manuscripts/MSC-AFFECT-P07` | — |
+| [MSC-HUM-P01](MSC-HUM-P01/article.yaml) | `LOCAL` | `manuscripts/MSC-HUM-P01` | — |
+| [MSC-HUM-P02](MSC-HUM-P02/article.yaml) | `LOCAL` | `manuscripts/MSC-HUM-P02` | — |
+| [MSC-HUM-P03](MSC-HUM-P03/article.yaml) | `LOCAL` | `manuscripts/MSC-HUM-P03` | — |
+| [MSC-HUM-P04](MSC-HUM-P04/article.yaml) | `LOCAL` | `manuscripts/MSC-HUM-P04` | — |
+| [MSC-HUM-P05](MSC-HUM-P05/article.yaml) | `LOCAL` | `manuscripts/MSC-HUM-P05` | — |
+| [MSC-RVI-P09](MSC-RVI-P09/article.yaml) | `LOCAL` | `manuscripts/MSC-RVI-P09` | — |
+| [MSC-ZAH-P05](MSC-ZAH-P05/article.yaml) | `LOCAL` | `manuscripts/MSC-ZAH-P05` | — |
 
 ## Submoduły oprogramowania
 

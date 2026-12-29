@@ -2,6 +2,7 @@
 import json
 from pathlib import Path
 from jsonschema import Draft202012Validator
+from article_metadata import read_paper
 
 ROOT = Path(__file__).resolve().parents[1]
 def load(path):
@@ -13,12 +14,12 @@ def main():
     validator = Draft202012Validator(load("schemas/paper.v3.schema.json"))
     owners = load("config/manuscript-owners.json")
     expected = {p["id"] for p in owners["papers"] if p.get("local_plan_path")}
-    paths = sorted(ROOT.glob("manuscripts/MSC-*/paper.json"))
-    assert {p.parent.name for p in paths} == expected
+    paths = sorted({p.parent for pattern in ("manuscripts/MSC-*/paper.json", "manuscripts/MSC-*/article.yaml") for p in ROOT.glob(pattern)})
+    assert {p.name for p in paths} == expected
     for path in paths:
-        record = load(path.relative_to(ROOT))
+        record = read_paper(path)
         validator.validate(record)
-        assert record["id"] == path.parent.name
+        assert record["id"] == path.name
         assert record["manuscript"]["path"] == f"manuscripts/{record['id']}/main.tex"
         for relative in [record["manuscript"]["path"], record["study_plan"]] + [d["contract_path"] for d in record["dependencies"]["tools"]]:
             assert (ROOT / relative).is_file()

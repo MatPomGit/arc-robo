@@ -4,6 +4,7 @@ from __future__ import annotations
 import json
 import re
 from pathlib import Path
+from article_metadata import read_paper
 from validate_pages import ROOT, BANNED, reviewed_pdf, valid_pdf_registry
 
 STAGES = {"concept": "koncepcja", "protocol": "protokół", "preregistered": "prerejestracja",
@@ -31,7 +32,7 @@ def render(root: Path) -> str:
         path = root / "manuscripts" / ident / "paper.json"
         if path.is_symlink() or path.parent.is_symlink():
             raise ValueError("Unsafe metadata path")
-        record = load(path.relative_to(root))
+        record = read_paper(path.parent)
         title, stage = record.get("title"), record.get("publication_stage")
         if (record.get("id") != ident or record.get("owner", {}).get("mode") != "local"
                 or record.get("owner", {}).get("repository") != program.get("repository_full_name")
