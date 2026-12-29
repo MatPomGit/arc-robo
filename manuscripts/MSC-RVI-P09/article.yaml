@@ -1,0 +1,222 @@
+schema_version: 1
+metadata:
+  schema_version: 3
+  id: MSC-RVI-P09
+  title: Czy operator rozpozna fałszywie zakończoną misję inspekcji robota dzięki ujawnieniu dowodów?
+  area: inspection
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-robo
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-RVI-P09/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-RVI-P09/article.yaml
+overview: |
+  # MSC-RVI-P09: Czy operator rozpozna fałszywie zakończoną misję inspekcji robota dzięki ujawnieniu dowodów?
+
+  Operator decisions about mission completion can be tested using inspection reports that either conceal or explicitly expose missing and mismatched visual evidence.
+
+  **Status naukowy:** koncepcja interdyscyplinarna do weryfikacji (`NEW_CROSS_PROGRAM_IDEA_HOLD`). **Tytuł angielski:** *Detecting False Mission Completion from Robot Inspection Evidence: An Operator-Centered Study*.
+
+  [Źródło roboczego manuskryptu LaTeX](main.tex) zawiera tytuł, streszczenie, pytanie badawcze, plan metodologiczny, wynik główny i granice interpretacji. [Wersjonowane źródło zakresu badania](https://github.com/MatPomGit/arc-robo/blob/3b08eeb3ed72dbf5c23a5be19c61eeb5dd0cff5f/docs/research-proposals-2026.md) pozostaje źródłem szczegółowych założeń i protokołu.
+
+  Przypisanie do katalogu programu nie zmienia statusu zatwierdzenia ani nie stanowi potwierdzenia wykonania badań.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-RVI-P09
+    study_type: empirical
+    research_question: Operator decisions about mission completion can be tested using inspection reports that either conceal or explicitly expose missing and mismatched visual evidence. Does a structured evidence-and-omissions report reduce false acceptance of incomplete inspection missions compared with a success notification or binary status?
+    hypotheses:
+    - id: H1
+      statement: An explicit evidence-and-omissions report reduces false acceptance among incomplete missions compared with the strongest volume-matched declarative or binary-status control.
+      status: proposed
+    - id: H2
+      statement: Explicit image-to-object provenance particularly reduces wrong-object and misassociated-photo errors beyond a missing-shot list of comparable length.
+      status: proposed
+    - id: H3
+      statement: The evidence-rich report does not reduce correct acceptance of complete missions by more than a preregistered non-inferiority margin and improves decision-confidence calibration.
+      status: proposed
+    design:
+      type: Generate independently labelled complete, incomplete and wrong-object cases from versioned offline RVI fixtures. Randomize report presentation across declarative, binary and evidence-explicit formats with balanced information volume.
+      unit_of_analysis: One participant-by-mission decision; participant and case are crossed clustering factors. A mission cannot serve as its own displayed ground truth.
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: Marginal difference in false acceptance of objectively incomplete inspection missions between evidence-explicit and information-length-controlled status reports.
+        unit: null
+        definition: Marginal difference in false acceptance of objectively incomplete inspection missions between evidence-explicit and information-length-controlled status reports.
+      secondary: []
+    analysis:
+      methods:
+      - Use a mixed-effects logistic model with participant and mission effects, reporting marginal risk differences. Predefine the primary evidence-rich versus strongest report-control contrast, an information-volume control and a non-inferiority margin for complete missions. When human participants or independent trajectories are needed, their number must follow a documented power simulation or precision calculation after a feasible pilot. Report uncertainty, negative results and sensitivity to failure strata. Thresholds, model configurations and exclusion criteria must be frozen before final testing.
+      - Marginal difference in false acceptance of objectively incomplete inspection missions between evidence-explicit and information-length-controlled status reports. Use participant/case crossed effects, a prespecified non-inferiority margin for true completion acceptance and an ethics-approved pilot to set precision and sample size. H1 is the primary scientific hypothesis unless the source protocol states a different frozen confirmatory contrast. H2 and H3 are supporting or exploratory until a prospective multiplicity strategy (e.g., Holm adjustment) is selected. Any sample size, quality boundary, non-inferiority margin, effect threshold or confidence limit not grounded in existing evidence is explicitly pending approval before confirmatory evaluation.
+      validation: Use participant/case crossed effects, a prespecified non-inferiority margin for true completion acceptance and an ethics-approved pilot to set precision and sample size. Requires prior ethics/consent approvals for human decisions. Scenarios remain browser-based offline fixtures and do not imply Unitree G1 motion or physical inspection results. Each study phase will preserve source SHA or release, configuration, labels, independent oracle, random seeds, raw event timing, and an auditable trace from inputs to computed figures. Simulated evidence is distinct from measured hardware outcomes. Participant studies require prior ethical review and consent.
+  description: |
+    # MSC-RVI-P09 — Czy operator rozpozna fałszywie zakończoną misję inspekcji robota dzięki ujawnieniu dowodów?
+
+    **Program:** `arc-robo` · **obszar:** `operator-inspection-evidence-judgment` · **rodzaj:** `IDEA` · **etap źródłowy:** `NEW_CROSS_PROGRAM_IDEA_HOLD`.
+
+    ## Projekt badania
+
+    **Przedmiot:** Czy operator rozpozna fałszywie zakończoną misję inspekcji robota dzięki ujawnieniu dowodów?.
+
+    - **Proponowany wynik główny:** Wymaga określenia estymandu, głównej miary i jednostki analizy przed rozpoczęciem zbierania danych.
+    - **Odrębność i ograniczenia:** Przed zatwierdzeniem wymagany przegląd źródłowego protokołu i pokrewnych publikacji.
+    - **Plan metodologii:** należy ustalić hipotezy, próbę lub scenariusze, procedurę, metryki, plan weryfikacji i analizę wrażliwości; samo istnienie pliku nie oznacza ukończenia badania.
+    - **Powiązane MSC:** `MSC-RVI-P08`, `MSC-RVI-P06`, `MSC-HRI-P08`.
+
+    ## Stanowisko badawcze
+
+    **`ST-04`**: status `PROPOSED_BY_SCOPE`, kwalifikacja aparatury `NOT_VERIFIED`. Jest to mapa planistyczna, nie raport uruchomionego stanowiska.
+
+    ## Aplikacje
+
+    - **`app-hri-console`** (`APP-ARC-08`): rola `PRIMARY`, bramka `MVP`, status repozytorium `PLANNED_NOT_CREATED`.
+
+    ## Biblioteki
+
+    - **`lib-audio`**: `SCOPE_CONSOLIDATED_PLAN`, powiązanie planowane przez `app-hri-console`; wykonanie integracji niezweryfikowane.
+    - **`lib-events`**: `PLANNED_NOT_CREATED`, powiązanie planowane przez `app-hri-console`; wykonanie integracji niezweryfikowane.
+    - **`lib-ros`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-hri-console`; wykonanie integracji niezweryfikowane.
+    - **`lib-sim`**: `PLANNED_NOT_CREATED`, powiązanie planowane przez `app-hri-console`; wykonanie integracji niezweryfikowane.
+    - **`lib-track`**: `NEW_SCAFFOLD_EXISTS`, powiązanie planowane przez `app-hri-console`; wykonanie integracji niezweryfikowane.
+    - **`lib-vis`**: `RENAMED_ARCHITECTURE_ONLY`, powiązanie planowane przez `app-hri-console`; wykonanie integracji niezweryfikowane.
+    - **`lib-vlm`**: `SCAFFOLD_EXISTS`, powiązanie planowane przez `app-hri-console`; wykonanie integracji niezweryfikowane.
+
+    ## Proweniencja i bramki
+
+    Źródło opisuje publiczny projekt [`arc-robo`](https://github.com/MatPomGit/arc-robo); pierwotny identyfikator `ROBO-IDEA-01`.
+
+    Weryfikacja badania wymaga oceny praw do danych, niezależności wyniku, sposobu doboru próby, etyki i bezpieczeństwa stanowiska, o ile dotyczą tematu. Wszystkie zależności oprogramowania są **kandydaturami**, nie zatwierdzonymi wdrożeniami. Nie przedstawiono nieistniejących pomiarów ani statystyk.
+
+    ## Dopracowanie T01 (2026-12-23)
+
+    Zakres obejmuje wyłącznie statyczne, fikcyjne dokumenty obsługi cywilnych obiektów. Uzupełniono model dwóch prawdopodobieństw akceptacji, model poglądowy SDT, analizę kosztów i granice braków danych. Zaproponowano 24 dokumenty (po 6 w czterech klasach), cztery formaty raportów, 12 unikalnych decyzji na osobę, odrębną pilotażową selekcję komparatora. Liczebność oraz margines H3 nadal nieustalone. Brak danych ludzi i sprzętu. T01: REVISE/HOLD, prawa do materiałów, weryfikacja odrębności i GO wciąż wymagane.
+  provenance: |-
+    # Local prospective summary of main.tex and novelty matrix, source 753819cea967985c765ce66849d87cd8d737e194.
+    # External canonical protocol, conditional freezes and approvals remain authoritative; local summary is not frozen.
+    # Null = not safely extracted; no numerical assumptions were added.
+dependencies:
+  tools:
+  - ref: app-hri-console
+    role: PRIMARY
+    validation_status: NOT_VERIFIED
+    contract_path: manuscripts/MSC-RVI-P09/article.yaml
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-audio
+    role: PROPOSED_LIBRARY
+    validation_status: NOT_VERIFIED
+    contract_path: manuscripts/MSC-RVI-P09/article.yaml
+    notes: 'Source repository status: SCOPE_CONSOLIDATED_PLAN; proposed dependency only.'
+  - ref: lib-events
+    role: PROPOSED_LIBRARY
+    validation_status: NOT_VERIFIED
+    contract_path: manuscripts/MSC-RVI-P09/article.yaml
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-ros
+    role: PROPOSED_LIBRARY
+    validation_status: NOT_VERIFIED
+    contract_path: manuscripts/MSC-RVI-P09/article.yaml
+    notes: 'Source repository status: SCAFFOLD_EXISTS; proposed dependency only.'
+  - ref: lib-sim
+    role: PROPOSED_LIBRARY
+    validation_status: NOT_VERIFIED
+    contract_path: manuscripts/MSC-RVI-P09/article.yaml
+    notes: 'Source repository status: PLANNED_NOT_CREATED; proposed dependency only.'
+  - ref: lib-track
+    role: PROPOSED_LIBRARY
+    validation_status: NOT_VERIFIED
+    contract_path: manuscripts/MSC-RVI-P09/article.yaml
+    notes: 'Source repository status: NEW_SCAFFOLD_EXISTS; proposed dependency only.'
+  - ref: lib-vis
+    role: PROPOSED_LIBRARY
+    validation_status: NOT_VERIFIED
+    contract_path: manuscripts/MSC-RVI-P09/article.yaml
+    notes: 'Source repository status: RENAMED_ARCHITECTURE_ONLY; proposed dependency only.'
+  - ref: lib-vlm
+    role: PROPOSED_LIBRARY
+    validation_status: NOT_VERIFIED
+    contract_path: manuscripts/MSC-RVI-P09/article.yaml
+    notes: 'Source repository status: SCAFFOLD_EXISTS; proposed dependency only.'
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # Roadmap: MSC-RVI-P09 · Ujawnianie dowodów zakończenia inspekcji
+
+    Plan prospektywny, NEW_CROSS_PROGRAM_IDEA_HOLD. Źródła: [study.md](article.yaml), [main.tex](main.tex). ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów; nie zakładać epiku ani zgłoszeń dla etapów. Issues tylko dla konkretnych blokad, usterek i wspólnych zależności. Odróżnić od MSC-RVI-P06/P08 i MSC-HRI-P08; wynik dotyczy decyzji operatora, nie jakości kamery ani skuteczności robota.
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód ukończenia |
+    | --- | --- | --- | --- | --- | --- |
+    | T01 | Zweryfikować nowość, dostępność legalnych fixture RVI i odrębność wyniku operatora. | Macierz źródeł, praw do danych i decyzja GO/NO-GO. | brak | NOT_RUN | NOT_RUN; wskazać artefakt i SHA po weryfikacji |
+    | T02 | Zamrozić kontrast raportu dowodowego z kontrolą o równoważnej objętości; porównać komunikat deklaratywny, binarny i dowodowy. Główny wynik: odsetek fałszywych akceptacji nieukończonych misji. | Estymand, niezależna prawda referencyjna, jednostka uczestnik × misja, margines non-inferiority dla poprawnych akceptacji, zgoda autora. | T01 GO i decyzja właściciela | BLOCKED | NOT_RUN; wskazać artefakt i SHA po weryfikacji |
+    | T03 | Zbudować wersjonowane przypadki kompletne, niekompletne i błędnego obiektu oraz przeglądarkowy viewer offline; rejestrować decyzje, czas i pewność. | Manifest prawdy niezależnej od raportu, testy generatora i losowania. | T02 | BLOCKED | NOT_RUN; wskazać artefakt i SHA po weryfikacji |
+    | T04 | Zweryfikować etykiety, równoważność objętości raportu i zrozumiałość; po zgodach pilotaż wariancji uczestników i przypadków. | Raport GO/NO-GO, analiza mocy lub precyzji, plan wykluczeń. | T03 | BLOCKED | NOT_RUN; wskazać artefakt i SHA po weryfikacji |
+    | T05 | Po zatwierdzeniu protokołu wykonać randomizowane badanie decyzji w zrównoważonych niepełnych blokach bez ponownego pokazywania tej samej misji jednej osobie. | Zgody, manifest przypadków, log randomizacji i odchylenia; bez ruchu fizycznego robota. | T04 GO i wymagane zgody | BLOCKED | NOT_RUN; wskazać artefakt i SHA po weryfikacji |
+    | T06 | Dopasować model logistyczny z krzyżowymi efektami uczestnika i misji; raportować marginalną różnicę ryzyka, poprawną akceptację i wrażliwość według typu błędu. | Skrypt Python, przedziały niepewności, mianowniki i ograniczenia. | T05 | BLOCKED | NOT_RUN; wskazać artefakt i SHA po weryfikacji |
+    | T07 | Zredagować i skompilować manuskrypt; oddzielić wyniki operatora od inspekcji robota. | PDF, audyt zgodności twierdzeń z dowodami i decyzja właściciela. | T06 | BLOCKED | NOT_RUN; wskazać artefakt i SHA po weryfikacji |
+
+    Następne zadanie: T01, po odczycie istniejących dowodów i Issues. Zachować HOLD; GO nie jest zgodą na rekrutację, sterowanie robotem ani publikację.
+
+    ## Dopracowanie koncepcyjne 2026-12-23
+
+    T01 nadal NOT_RUN jako pełna bramka; częściowo opracowano [audyt literatury](protocol/novelty.md) oraz formalny model i propozycję metody w main.tex. Nie zamrożono protokołu, nie wdrożono narzędzia, nie zebrano danych. Wymaga decyzji właściciela, audytu odrębności i legalności fixture; T02–T07 bez zmian.
+
+    ## Zgłoszenie do czasopisma
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | PUB1 | Zweryfikować zakres tematyczny, aktualne wymagania, szablon i opłaty czasopisma; potwierdzić wybór z właścicielem. | Oficjalne źródła z datą, zaakceptowany format i koszty, przestrzeganie zero-spend bez odrębnej zgody. | T07 PASS | BLOCKED |
+    | PUB2 | Zakończyć niezależny odbiór naukowy oraz przygotować kompletny pakiet dla redakcji. | Recenzja i odtworzenie dowodów na dokładnej wersji, poprawny PDF, źródła i wymagane oświadczenia; akceptacja autora. | PUB1 i T07 PASS | BLOCKED |
+    | PUB3 | Autor zgłasza zaakceptowaną wersję. | Potwierdzenie redakcji: identyfikator, data, czasopismo, dokładna wersja; status zgłoszenia odnotowany bez twierdzenia o akceptacji. | PUB2, osobna decyzja autora | BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe MSC-RVI-P09
+
+    Wersja 0.1.0, 2026-11-29. Propozycja robocza, nie decyzja o zgłoszeniu.
+
+    ## Kryterium dopasowania
+
+    Fałszywa akceptacja nieukończonej misji przez operatora przy dopasowanej długości raportu. Źródło zakresu: [manuskrypt](main.tex) i [opis badania](article.yaml). Dla prac ze źródłem zewnętrznym decyzje projektu kanonicznego mają pierwszeństwo.
+
+    ## Kandydaci w kolejności tematycznej
+
+    1. [International Journal of Human-Computer Studies](https://shop.elsevier.com/journals/subjects/physical-sciences-and-engineering/computer-science/artificial-intelligence/computer-human-interaction). Warunek: wkład do projektowania interakcji i niezależna ocena zachowania użytkownika.
+    2. [International Journal of Social Robotics](https://link.springer.com/journal/12369/aims-and-scope). Warunek: wkład dotyczący interakcji społecznej lub zachowania człowieka i robota.
+    3. [Reliability Engineering & System Safety](https://shop.elsevier.com/journals/reliability-engineering-and-system-safety/0951-8320). Warunek: metoda oceny ryzyka, niezawodności lub granic bezpieczeństwa, nie sama implementacja.
+
+    ## Warunki zgłoszenia
+
+    Zweryfikować nowość, dowody empiryczne lub symulacyjne, odtwarzalność, warunki etyczne i bezpieczeństwo. Sprawdzić aktualną punktację ministerialną, model publikowania, APC, opłaty stron i budżet zero-spend. Preferować ścieżkę bez opłat; OA wymaga pokrycia kosztów lub zwolnienia. Nie deklarowano punktów, kwartylu ani dostępności bezpłatnej ścieżki bez osobnego potwierdzenia. Wybór stylu cytowania według wymogów redakcji.
+
+    23.12.2026: [oficjalna instrukcja IJHCS](https://www.sciencedirect.com/journal/international-journal-of-human-computer-studies/publish/guide-for-authors) potwierdza abstrakt do 250 słów, 1–7 słów kluczowych, 3–5 highlights do 85 znaków oraz edytowalne źródła LaTeX i PDF. Dobór pozostaje warunkowy; nie przygotowano zgłoszenia.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian MSC-RVI-P09
+
+  ## 2026-11-29: punkt odniesienia dokumentacji
+
+  Założono rejestr zmian zgodny ze standardem ARC 1.0.0. Dotychczasowy stan źródeł: [migawka Git](https://github.com/MatPomGit/arc-robo/tree/114a15ef69e05319482a9cc3071e71e7ab95a3e6/manuscripts/MSC-RVI-P09). Wcześniejsza historia pozostaje dostępna w Git. Nie zmieniono wersji manuskryptu, hipotez, planu analizy, wyników ani statusu publikacji.
+
+  ## 0.4.0 — 2026-12-23
+
+  Doprecyzowano cywilny zakres, model dwóch typów akceptacji, koszty, metodologię, granice braków, źródła i ograniczenia. Status HOLD, bez rzeczywistych badań i zamrożenia protokołu.

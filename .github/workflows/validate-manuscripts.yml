@@ -20,6 +20,10 @@ jobs:
           submodules: false
       - name: Check manuscript index freshness
         run: python3 scripts/build_manuscripts_index.py --check
+      - name: Install pinned YAML reader into isolated target
+        run: |
+          python3 -m pip install --disable-pip-version-check --target "${RUNNER_TEMP}/arc-yaml" PyYAML==6.0.4
+          printf 'PYTHONPATH=%s\n' "${RUNNER_TEMP}/arc-yaml" >> "$GITHUB_ENV"
       - name: Validate common ARC standard and documentation
         run: |
           set -euo pipefail

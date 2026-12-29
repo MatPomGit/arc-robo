@@ -1,0 +1,166 @@
+schema_version: 1
+metadata:
+  id: MSC-AD-P02
+  title: Robot asystujący osobom z otępieniem w czynnościach życia codziennego
+  area: hri-safety
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-robo
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-AD-P02/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-AD-P02/article.yaml
+  schema_version: 3
+overview: |
+  # MSC-AD-P02: Robot asystujący osobom z otępieniem w czynnościach życia codziennego
+
+  **Właściciel naukowy i autor szkicu:** Mateusz Pomianek (MatPomGit).
+
+  Repozytorium kanoniczne: `MatPomGit/arc-robo`. Status: `IDEA_HOLD`. Wersja koncepcji 0.3.0, 2026-12-23.
+
+  Czy robot korzystający z jawnej eskalacji i potwierdzania poleceń ogranicza niebezpieczne interwencje przy zachowaniu samodzielności użytkownika?
+
+  Jest to symulacyjna koncepcja polityki HRI, nie zweryfikowany robot opiekuńczy. Nie wolno automatyzować działań medycznych. MSC-AAL-P06 dotyczy alertów opiekunów, a MSC-AD-P01 pamięci użytkownika.
+
+  Warunek analityczny, granice wnioskowania oraz projekt porównania polityk przy dopasowanym pokryciu potrzeb są opisane w manuskrypcie i [audycie T01](protocol/novelty.md).
+
+  [Manuskrypt](main.tex) · [Plan badania](article.yaml) · [Plan realizacji](article.yaml) · [Czasopisma](article.yaml).
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-AD-P02
+    scientific_owner: Mateusz Pomianek
+    study_type: simulation
+    research_question: Czy robot korzystający z jawnej eskalacji i potwierdzania poleceń ogranicza niebezpieczne interwencje przy zachowaniu samodzielności użytkownika?
+    hypotheses:
+    - id: H1
+      statement: Polityka pomocy z potwierdzeniem i eskalacją zmniejsza częstość niewłaściwych interwencji względem stałego harmonogramu przy porównywalnym zakresie pomocy.
+      status: proposed
+    design:
+      type: Symulowane, bezpieczne scenariusze czynności domowych; porównać przypomnienia stałe, kontekstowe i kontekstowe z potwierdzaniem. Najpierw model i scenariusze, bez fizycznego wdrożenia.
+      unit_of_analysis: Niezależna replikacja scenariusza; zdarzenia zagnieżdżone
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: Niewłaściwe interwencje na zaplanowaną okazję
+        unit: proporcja
+        definition: Liczba interwencji sprzecznych z uprzednio ustaloną rubryką potrzeb i bezpieczeństwa podzielona przez liczbę okazji.
+      secondary:
+      - name: Skuteczne wsparcie, niepotrzebne przerwania i eskalacje do opiekuna
+        unit: null
+        definition: Ustalić osobne definicje i sposób raportowania w protokole.
+    analysis:
+      methods:
+      - Sparowane symulacje na tych samych scenariuszach; analiza wrażliwości na błędy detekcji i preferencje pomocy. Odrębnie ocenić ryzyko niepodjęcia działania.
+      - 'Dedykowana analiza wrażliwości dla właściwego estymandu: zob. study.md.'
+      - Prospektywne porównanie przy wyrównanym pokryciu potrzeb na danych strojenia, osobne pytania, odmowy i eskalacje; matematyczny kontrast selektywności a−b. Tolerancja i liczba replikacji wymagają zatwierdzenia T02.
+      validation: Potwierdzić wartość naukową, wykonalność, uprawnienia, kryteria odbioru i wymagane zgody przed zamrożeniem protokołu.
+  description: |
+    # Prospektywny plan badania: MSC-AD-P02
+
+    scientific_owner: Mateusz Pomianek (MatPomGit)
+
+    Status: IDEA_HOLD; protokół niezamrożony, brak wyników.
+
+    ## Pytanie badawcze
+
+    Czy robot korzystający z jawnej eskalacji i potwierdzania poleceń ogranicza niebezpieczne interwencje przy zachowaniu samodzielności użytkownika?
+
+    ## Hipoteza robocza H1
+
+    Polityka pomocy z potwierdzeniem i eskalacją zmniejsza częstość niewłaściwych interwencji względem stałego harmonogramu przy porównywalnym zakresie pomocy.
+
+    ## Projekt i populacja
+
+    Symulowane, bezpieczne scenariusze czynności domowych; porównać przypomnienia stałe, kontekstowe i kontekstowe z potwierdzaniem. Najpierw model i scenariusze, bez fizycznego wdrożenia.
+
+    Symulacja bez uczestników.
+
+    Jednostka analizy: Niezależna replikacja scenariusza; zdarzenia zagnieżdżone. Liczebności jeszcze nie ustalono.
+
+    ## Wskaźnik główny
+
+    Niewłaściwe interwencje na zaplanowaną okazję (proporcja). Liczba interwencji sprzecznych z uprzednio ustaloną rubryką potrzeb i bezpieczeństwa podzielona przez liczbę okazji.
+
+    ## Wskaźniki dodatkowe
+
+    Skuteczne wsparcie, niepotrzebne przerwania i eskalacje do opiekuna.
+
+    ## Analiza i ograniczenia
+
+    Sparowane symulacje na tych samych scenariuszach; analiza wrażliwości na błędy detekcji i preferencje pomocy. Odrębnie ocenić ryzyko niepodjęcia działania.
+
+    Jest to symulacyjna koncepcja polityki HRI, nie zweryfikowany robot opiekuńczy. Nie wolno automatyzować działań medycznych. MSC-AAL-P06 dotyczy alertów opiekunów, a MSC-AD-P01 pamięci użytkownika.
+
+    Protokół i etyka: Niepotwierdzone; plan nie upoważnia do rekrutacji, pomiarów ani publikacji. Plan maszynowy: [study.yaml](article.yaml).
+
+    ## Dedykowana analiza wrażliwości (E1.19)
+
+    Kalibracja GLMM E1.18 dotyczy innych punktów końcowych. W dedykowanej symulacji należy generować sparowane trajektorie trzech polityk w tych samych scenariuszach, różnicując częstość potrzeby pomocy, błędne rozpoznanie intencji, brak potwierdzenia i korelację okazji wewnątrz scenariusza. Bootstrap całych scenariuszy musi zachowywać wszystkie trzy polityki; obok ryzyka niewłaściwej interwencji raportować pominiętą pomoc i zakres pomocy. Liczba niezależnych scenariuszy wymaga własnej kalibracji.
+
+    ## Uściślenie projektowe (do T02)
+
+    Zaproponowano model dwuetapowy: detekcja D oraz potwierdzenie Q, warunkowo względem Y, czyli dopuszczalnej potrzeby. Pokrycie sa; przy identycznym pokryciu przewaga względem losowo ograniczonej polityki kontekstowej ma znak a−b. W [manuskrypcie](main.tex) opisano 12 okazji na scenariusz, parametry konstrukcyjne, niezależne strojenie/test, tolerancję dopasowania do zatwierdzenia i bootstrap całych scenariuszy. Odrębnie są mierzone pytania, odmowa i nierozstrzygnięta eskalacja. Brak pomiarów lub eksperymentu; T01 [audyt](protocol/novelty.md) czeka na decyzję GO.
+  provenance: ''
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # MSC-AD-P02: plan realizacji
+
+    Status: IDEA_HOLD. Właściciel naukowy: Mateusz Pomianek. Kanoniczny opis: [study.md](article.yaml). Nie zebrano danych, nie zatwierdzono protokołu ani publikacji.
+
+    | Zadanie | Zależność | Status | Rezultat i kryterium odbioru | Dowód |
+    | --- | --- | --- | --- | --- |
+    | T01 | brak | NOT_RUN | Przegląd literatury i wykonalności dla pytania: Czy robot korzystający z jawnej eskalacji i potwierdzania poleceń ogranicza niebezpieczne interwencje przy zachowaniu samodzielności użytkownika? Wskazać rzeczywiste źródła, wkład i odrębność oraz uzasadnić GO/NO-GO. | [Audyt T01](protocol/novelty.md), REVISE/HOLD do zatwierdzenia właściciela. |
+    | T02 | T01 GO | NOT_RUN | Zamrozić warunki porównania, definicję wskaźnika głównego (Niewłaściwe interwencje na zaplanowaną okazję), plan analizy, liczebność lub liczbę replikacji, kryteria wyłączeń i bramki etyczne. Uzyskać właściwą decyzję właściciela. | Brak |
+    | T03 | T02 | NOT_RUN | Zbudować minimalny benchmark w Pythonie, sprawdzić przypadki graniczne, powtarzalność i prawo do źródeł. Odbiór: testy na przypiętej wersji. | Brak |
+    | T04 | T03 | NOT_RUN | Przeprowadzić reprodukowalne porównanie metod na dopuszczonych scenariuszach i raportować niepewność. Odbiór: kompletna ewidencja i kryteria protokołu. | Brak |
+    | T05 | T04 | NOT_RUN | Ocenić ograniczenia i odporność wyników; zredagować manuskrypt z pełną bibliografią. Odbiór: odtwarzalne wyniki, rzetelne wnioski, przegląd i kompilacja PDF. | Brak |
+
+    Następne zadanie: odbiór T01 i decyzja GO/NO-GO właściciela. Nie rozpoczynać pomiarów ani publikacji w ramach tego etapu.
+
+    ## Zgłoszenie do czasopisma
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | PUB1 | Zweryfikować zakres tematyczny, aktualne wymagania, szablon i opłaty czasopisma; potwierdzić wybór z właścicielem. | Oficjalne źródła z datą, zaakceptowany format i koszty, przestrzeganie zero-spend bez odrębnej zgody. | T05 PASS | BLOCKED |
+    | PUB2 | Zakończyć niezależny odbiór naukowy oraz przygotować kompletny pakiet dla redakcji. | Recenzja i odtworzenie dowodów na dokładnej wersji, poprawny PDF, źródła i wymagane oświadczenia; akceptacja autora. | PUB1 i T05 PASS | BLOCKED |
+    | PUB3 | Autor zgłasza zaakceptowaną wersję. | Potwierdzenie redakcji: identyfikator, data, czasopismo, dokładna wersja; status zgłoszenia odnotowany bez twierdzenia o akceptacji. | PUB2, osobna decyzja autora | BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    public_summary: null
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe
+
+    Kandydat: [Assistive Technology](https://www.tandfonline.com/journals/uaty20/about-this-journal), zweryfikowany zakres 2026-12-23. Czasopismo przyjmuje badania stosowane i noty techniczne dotyczące technik wspierających osoby z niepełnosprawnościami. Potencjalny typ: nota techniczna po wykonaniu benchmarku i odbiorze wartości metody. Oczekiwany jest tekst anglojęzyczny. Koszt, format i aktualne wytyczne konkretnych typów artykułu pozostają do potwierdzenia przed decyzją o zgłoszeniu; wydawca oferuje opcjonalny Open Select. Brak decyzji o czasopiśmie, brak zgłoszenia i brak zgody na wydatki.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Historia zmian
+
+  ## 0.3.0 (2026-12-23)
+
+  Rozwinięto podstawy naukowe COACH, warunek selektywności potwierdzenia, koszt pytania, projekt i rubryki benchmarku. T01 REVISE/HOLD, bez uruchamiania symulacji ani zmiany statusu.
+
+  ## 0.1.0 (2026-12-16)
+
+  Utworzono koncepcję, pytanie badawcze, hipotezę, plan badania i metadane. Bez wyników.

@@ -1,0 +1,195 @@
+schema_version: 1
+metadata:
+  schema_version: 3
+  id: MSC-HUM-P05
+  title: Paradoks leniwego robota
+  area: assembly-automation
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-robo
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-HUM-P05/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-HUM-P05/article.yaml
+overview: |
+  # MSC-HUM-P05: Paradoks leniwego robota
+
+  *Tytuł angielski: The Lazy Robot Paradox: Strategic Inactivity in Automated Assembly Systems.*
+
+  Właściciel naukowy (scientific_owner): Mateusz Pomianek (MatPomGit). Repozytorium kanoniczne: `MatPomGit/arc-robo`.
+
+  Status: `IDEA_HOLD`. Koncepcja prospektywna, bez wyników i potwierdzonej nowości.
+
+  Kiedy celowe oczekiwanie robota ogranicza koszt realizacji zleceń montażowych bez nadmiernego wzrostu opóźnień?
+
+  [Opis badania](article.yaml) · [Plan realizacji](article.yaml) · [Szkic LaTeX](main.tex) · [Czasopisma](article.yaml).
+
+  Wersja szkicu 0.3.0: formalny przykład kosztu oczekiwania i plan sparowanego porównania. T01 REVISE/HOLD, brak badań i zamrożenia protokołu.
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-HUM-P05
+    scientific_owner: Mateusz Pomianek
+    study_type: simulation
+    research_question: Kiedy celowe oczekiwanie robota ogranicza koszt realizacji zleceń montażowych bez nadmiernego wzrostu opóźnień?
+    hypotheses:
+    - id: H1
+      statement: State-dependent waiting is expected to reduce mean job cost relative to immediate dispatch and fixed batching in some setup-cost and arrival regimes while meeting prespecified delay constraints.
+      status: proposed
+    design:
+      type: The proposed discrete-event simulation compares immediate dispatch, fixed batching with a time limit and state-dependent waiting under matched job arrivals and changeover costs. A finite workload with queue drainage is the default evaluation design; any steady-state alternative must account for stability, unfinished jobs and terminal costs in the protocol.
+      unit_of_analysis: One independently generated job-arrival replication
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: Expected total cost per completed job with complete terminal workload accounting
+        unit: normalized cost units per completed job
+        definition: Expected total cost per completed job with complete terminal workload accounting
+      secondary:
+      - name: Throughput
+        unit: jobs per unit time
+        definition: Throughput
+      - name: 95th percentile job latency
+        unit: seconds
+        definition: 95th percentile job latency
+      - name: Changeover count
+        unit: events per replication
+        definition: Changeover count
+      - name: Latency limit violation rate
+        unit: proportion
+        definition: Latency limit violation rate
+    analysis:
+      methods:
+      - Paired replication-level cost differences, throughput, tail latency and delay violations characterize performance. Exact small-instance schedules supply an offline lower bound rather than an online comparator; sensitivity analysis varies arrival intensity, setup costs and waiting penalties.
+      - 'Proposed T01 concept: explicit directional setup expenses, total flow-time and discretionary idle cost, divided by admitted jobs after drainage. Paired trace-level comparison including Balance and a matched setup-aware work-conserving policy; separate training/test traces. Cost benefit conditional on frozen delay constraints; replication count after pilot. Analytical illustration only, no simulation or GO.'
+      validation: Freeze protocol and decision thresholds after novelty and feasibility audit; use fixed seeds, matched inputs and independent limiting-case checks. Online policies share the same information about arrivals and cannot access future jobs. The study assesses simulated scheduling, with physical robotic performance outside its current scope.
+  description: |
+    # Plan badania MSC-HUM-P05
+
+    Wersja 0.3.0, 2026-12-23. Właściciel naukowy: Mateusz Pomianek.
+
+    ## Pytanie badawcze
+
+    Kiedy celowe oczekiwanie robota ogranicza koszt realizacji zleceń montażowych bez nadmiernego wzrostu opóźnień?
+
+    ## Hipoteza i metoda
+
+    State-dependent waiting is expected to reduce mean job cost relative to immediate dispatch and fixed batching in some setup-cost and arrival regimes while meeting prespecified delay constraints.
+
+    The proposed discrete-event simulation compares immediate dispatch, fixed batching with a time limit and state-dependent waiting under matched job arrivals and changeover costs. A finite workload with queue drainage is the default evaluation design; any steady-state alternative must account for stability, unfinished jobs and terminal costs in the protocol.
+
+    ## Wynik główny i analiza
+
+    Jednostka analizy: One independently generated job-arrival replication.
+
+    Wynik główny: Expected total cost per completed job with complete terminal workload accounting (normalized cost units per completed job).
+
+    Wyniki dodatkowe:
+    - Throughput (jobs per unit time).
+    - 95th percentile job latency (seconds).
+    - Changeover count (events per replication).
+    - Latency limit violation rate (proportion).
+
+    Paired replication-level cost differences, throughput, tail latency and delay violations characterize performance. Exact small-instance schedules supply an offline lower bound rather than an online comparator; sensitivity analysis varies arrival intensity, setup costs and waiting penalties.
+
+    ## Granice wnioskowania
+
+    Online policies share the same information about arrivals and cannot access future jobs. The study assesses simulated scheduling, with physical robotic performance outside its current scope.
+
+    Badanie obliczeniowe w Pythonie, bez rekrutacji i aparatury. Parametry liczbowe, liczba replikacji, koszty, progi i reguły decyzji wymagają zamrożenia w protokole po audycie nowości. Status IDEA_HOLD; wykonanie badań wymaga GO. Brak wyników.
+
+
+    ## Uzupełnienie koncepcyjne T01 (do odbioru)
+
+    Model dwóch gałęzi rozdziela przejście A→B i B→A, sumę czasów przepływu oraz celową bezczynność. Próg opłacalności w ograniczonym przykładzie wynosi q*=H/(G_A/2+H), przy G_A>0 i H=(h+c)w>0; mianownik uwzględnia dwa zlecenia w pierwszej gałęzi i jedno w drugiej. Zysk kosztowy nie oznacza spełnienia ograniczenia opóźnienia B. Przykłady rachunkowe w main.tex nie są symulacją ani wynikiem pomiarów.
+
+    Porównanie po GO: FIFO, stały limit grupowania, Balance (oryginał dla symetrycznego przypadku), strategia zależna od przezbrojeń bez dobrowolnego oczekiwania oraz odpowiadająca jej strategia z możliwością oczekiwania. Wspólne strumienie, jawny budżet strojenia, rozłączne ślady testowe, opróżnienie skończonej kolejki. Proponowany koszt: (suma bezpośrednich kosztów przezbrojeń + h·suma czasów przepływu + c·celowa bezczynność)/n; próg opóźnień i wagi wymagają zamrożenia. Podstawowa jednostka to niezależny ślad, nie pojedyncze zlecenie. Analiza sparowanych różnic i oddzielnych miar kosztowych, p95 oraz odsetka przekroczeń; bootstrap na poziomie śladów. Szczegóły projektowe i proponowane kontrole są w main.tex. Stan T01 BLOCKED, T02–T09 NOT_RUN; nie aktywowano badania.
+  provenance: ''
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # Roadmap: MSC-HUM-P05 · Paradoks leniwego robota
+
+    Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja planu 0.5.0, 2026-12-23. Status: IDEA_HOLD. Cel: Określenie, kiedy celowa bezczynność poprawia efektywność zautomatyzowanego montażu.
+
+    Źródła zakresu: [study.md](article.yaml), [study.yaml](article.yaml), [main.tex](main.tex). Niniejszy plik jest kanonicznym rejestrem wykonawczym. Wszystkie ścieżki artefaktów w tabeli są docelowymi ścieżkami w obrębie manuskryptu; katalogi tworzy się dopiero podczas realizacji odpowiednich zadań.
+
+    | ID | Zadanie | Mierzalny rezultat i kryterium odbioru | Planowany artefakt | Zależność | Stan | Dowód ukończenia |
+    | --- | --- | --- | --- | --- | --- | --- |
+    | T01 | Audyt literatury: strategic idling, non-work-conserving policies, batching, setup-dependent scheduling i robotic assembly. | Macierz źródeł; wykazać odrębność od znanych reguł grupowania zleceń; decyzja GO/NO-GO. Rejestr baz, dokładnych zapytań i dat, identyfikatorów źródeł, najbliższego komparatora oraz falsyfikowalnego wkładu; samo dopasowanie tematyczne nie uzasadnia GO. | protocol/novelty.md | brak | BLOCKED | [Audyt i rekomendacja](protocol/novelty.md); decyzja GO/NO-GO właściciela nieodnotowana |
+    | T02 | Zdefiniować proces napływu zleceń, typy operacji, przezbrojenia, koszt oczekiwania i ograniczenia opóźnień. | Estymand: różnica średniego kosztu na ukończone zlecenie; jednostka replikacja; określony sposób rozliczenia nieukończonych zleceń i stabilności kolejki. | protocol/protocol.md | T01 + GO właściciela | BLOCKED | NOT_RUN |
+    | T03 | Wyprowadzić analityczne przypadki graniczne i dokładne harmonogramy dla małych instancji. | Kontrola zerowego kosztu przezbrojenia, zerowego kosztu oczekiwania i pojedynczej klasy; orakl offline oznaczony jako uprzywilejowany dolny limit, nie uczciwy komparator online. | analysis/model.py, tests/test_scheduling.py | T02 | BLOCKED | NOT_RUN |
+    | T04 | Zaimplementować symulator zdarzeń i strategie: natychmiastowe uruchomienie, grupowanie z limitem czasu oraz oczekiwanie zależne od stanu. | Identyczne strumienie zleceń; brak dostępu do przyszłości; testy bilansu kolejki, zdarzeń jednoczesnych i blokady głodzenia. | analysis/simulate.py, tests/test_simulate.py | T03 | BLOCKED | NOT_RUN |
+    | T05 | Pilotaż i zamrożenie scenariuszy, intensywności napływu i rozkładów czasów. | Uzasadnienie liczby replikacji i horyzontu; domyślnie skończony workload z opróżnieniem kolejki; alternatywa stacjonarna wymaga reguł stabilności, rozgrzewki i rozliczenia nieukończonych zleceń; limity opóźnienia zamrożone przed testem. | protocol/frozen.json, results/pilot.json | T04 | BLOCKED | NOT_RUN |
+    | T06 | Wykonać porównanie strategii na niezależnych strumieniach zleceń. | Koszt, przepustowość, opóźnienie p95, liczba przezbrojeń i ewentualne naruszenia limitów; manifest i komplet metryk. | results/manifest.json, results/metrics.csv | T05 | BLOCKED | NOT_RUN |
+    | T07 | Wyznaczyć obszary opłacalności oraz kompromis koszt–opóźnienie. | Sparowane różnice kosztów z niepewnością, wykres Pareto i analiza wrażliwości na natężenie napływu i koszty przezbrojeń; bez twierdzeń o fizycznym robocie. | analysis/analyze.py, figures/ | T06 | BLOCKED | NOT_RUN |
+    | T08 | Opracować kompletny manuskrypt z wynikami, ograniczeniami i bibliografią; dobrać aktualny szablon TiAM po weryfikacji wymagań. | Kompilowalny PDF, podpisane rysunki z osiami i jednostkami, komplet cytowań, audyt zgodności twierdzeń z wynikami, brak fikcyjnych danych. | main.tex, references.bib, PDF | T07 | BLOCKED | NOT_RUN |
+    | T09 | Przeprowadzić niezależną recenzję naukową i odtworzenie obliczeń z przypiętej rewizji. | Udokumentowana zgodność metryk i rysunków, usunięcie błędów blokujących, decyzja o gotowości do zgłoszenia i odrębna zgoda właściciela. | protocol/review.md, results/manifest.json | T08 | BLOCKED | NOT_RUN |
+
+    ## Bramki i zasady wykonania
+
+    - T01: decyzja GO/NO-GO musi wynikać z udokumentowanej nowości, wykonalności i akceptacji właściciela. Przy NO-GO zachować HOLD i udokumentować ewentualną zmianę zakresu; nie uruchamiać badania.
+    - T02–T05: zamrozić protokół przed głównym eksperymentem; rozdzielić pilotaż i strojenie od oceny. Python, lokalne środowisko, zero-spend, syntetyczne dane, bez uczestników i aparatury. Wersjonować zależności i ziarna.
+    - T06–T09: raportować także wyniki zerowe i niekorzystne. Dowód zadania zawiera rzeczywistą ścieżkę, SHA oraz wynik testu lub odbioru. Zgłoszenie artykułu i publikacja Pages wymagają osobnej zgody.
+    - Issues służą wyłącznie konkretnym usterkom, blokadom i wspólnym zależnościom. E0–E8 opisuje wykonanie zadania, nie zastępuje jego ID.
+
+    Następne dopuszczalne zadanie: domknąć T01. NO-GO w obecnej postaci. Celowe oczekiwanie dla grupowania zleceń ma silne precedensy. T02 pozostaje zablokowane.
+
+    Uzupełnienie T01: [model i porównanie](main.tex), [matryca źródeł](protocol/novelty.md). Rekomendacja REVISE/HOLD; pełnotekstowa weryfikacja najbliższych metod online i decyzja właściciela przed T02. Bez zmiany stanów tabeli.
+
+    ## Zgłoszenie do czasopisma
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | PUB1 | Zweryfikować zakres tematyczny, aktualne wymagania, szablon i opłaty czasopisma; potwierdzić wybór z właścicielem. | Oficjalne źródła z datą, zaakceptowany format i koszty, przestrzeganie zero-spend bez odrębnej zgody. | T09 PASS | BLOCKED |
+    | PUB2 | Przygotować kompletny pakiet dla redakcji na podstawie odbioru T09. | Dowód odbioru T09 na dokładnej wersji, poprawny PDF, źródła i wymagane oświadczenia; akceptacja autora. | PUB1 i T09 PASS | BLOCKED |
+    | PUB3 | Autor zgłasza zaakceptowaną wersję. | Potwierdzenie redakcji: identyfikator, data, czasopismo, dokładna wersja; status zgłoszenia odnotowany bez twierdzenia o akceptacji. | PUB2, osobna decyzja autora | BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe
+
+    Wersja 0.1.0, 2026-12-07.
+
+    Kandydat: [Technologia i Automatyzacja Montażu (TiAM)](https://journals.prz.edu.pl/tiam). Warunek: wykazanie oryginalnego wkładu do automatyzacji i optymalizacji montażu, adekwatności metody i reprodukowalności wyników. Aktualny profil, wymagania, punktacja i opłaty wymagają potwierdzenia przed wyborem czasopisma.
+
+    Odczyt instrukcji [TiAM](https://journals.prz.edu.pl/tiam/about/submissions) 23.12.2026: limit 30 000 znaków ze spacjami i bibliografią; tabele edytowalne. [Zakres](https://journals.prz.edu.pl/tiam/AimsScope) obejmuje systemy montażu. Dopasowanie tematyczne wstępne, decyzja i aktualna zgodność pakietu po T01.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Changelog
+
+  ## 0.3.0 (2026-12-23)
+
+  - Uzupełniono T01: trzy zweryfikowane pełne teksty, formalny model kosztowy i plan porównania z Balance oraz dopasowaną polityką bez oczekiwania. Zachowano IDEA_HOLD; żadnej symulacji ani pomiarów.
+
+  ## Szkic 0.2.0 i plan realizacji 0.3.0 (2026-12-07)
+
+  - E4.0: zsynchronizowano hipotezę, komparatory, jednostkę analizy, metryki i ograniczenia wnioskowania; doprecyzowano kryteria audytu nowości i zredagowano LaTeX. Zachowano IDEA_HOLD.
+
+  ## Plan realizacji 0.2.0 (2026-12-07)
+
+  - Uszczegółowiono dziewięć zadań badawczych, artefakty, kryteria odbioru oraz zależności. Zachowano status IDEA_HOLD i wersję manuskryptu 0.1.0.
+
+  ## 0.1.0 (2026-12-07)
+
+  - Utworzono prospektywną koncepcję, metadane i plan realizacji. Status IDEA_HOLD; brak wyników.

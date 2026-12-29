@@ -1,0 +1,186 @@
+schema_version: 1
+metadata:
+  schema_version: 3
+  id: MSC-HUM-P04
+  title: Nauka o produktywnym bałaganie
+  area: assembly-automation
+  research_state: deferred
+  relation: primary
+  owner:
+    mode: local
+    repository: MatPomGit/arc-robo
+    project_id: null
+  manuscript:
+    path: manuscripts/MSC-HUM-P04/main.tex
+    format: latex
+  study_plan: manuscripts/MSC-HUM-P04/article.yaml
+overview: |
+  # MSC-HUM-P04: Nauka o produktywnym bałaganie
+
+  *Tytuł angielski: The Engineering of Disorder: Can a Messy Assembly Workstation Be More Efficient?.*
+
+  Właściciel naukowy (scientific_owner): Mateusz Pomianek (MatPomGit). Repozytorium kanoniczne: `MatPomGit/arc-robo`.
+
+  Status: `IDEA_HOLD`. Koncepcja prospektywna, bez wyników i potwierdzonej nowości. Wersja 0.3.0: warunkowa analiza kosztu korekt i niepewności decyzji relokacyjnej; REVISE/HOLD.
+
+  W jakich warunkach selektywne porządkowanie stanowiska minimalizuje łączny koszt wyszukiwania i organizacji?
+
+  [Opis badania](article.yaml) · [Plan realizacji](article.yaml) · [Szkic LaTeX](main.tex) · [Czasopisma](article.yaml).
+study:
+  formal:
+    schema_version: 1
+    paper_id: MSC-HUM-P04
+    scientific_owner: Mateusz Pomianek
+    study_type: simulation
+    research_question: W jakich warunkach selektywne porządkowanie stanowiska minimalizuje łączny koszt wyszukiwania i organizacji?
+    hypotheses:
+    - id: H1
+      statement: Demand-adaptive selective organization is expected to reduce total workload time relative to prespecified fixed organization policies in some heterogeneous demand and relocation-cost regimes.
+      status: proposed
+    design:
+      type: The proposed discrete-event simulation compares no tidying, periodic full tidying, static frequency-based placement and demand-adaptive selective placement on matched retrieval sequences. All policies account for initial organization, retrieval, relocation and the prespecified terminal condition; static placement uses training or prior frequency information rather than future test requests.
+      unit_of_analysis: One independently generated retrieval workload
+      population: null
+      sample_size: null
+    outcomes:
+      primary:
+        name: Expected total retrieval and organization time per workload
+        unit: seconds per workload
+        definition: Expected total retrieval and organization time per workload
+      secondary:
+      - name: Retrieval time
+        unit: seconds per workload
+        definition: Retrieval time
+      - name: Relocation time
+        unit: seconds per workload
+        definition: Relocation time
+      - name: Reorganization count
+        unit: events per workload
+        definition: Reorganization count
+    analysis:
+      methods:
+      - Paired workload-level time differences quantify the trade-off. Analytical limiting cases and small-layout enumeration verify the model, while sensitivity analysis varies demand skew, layout and relocation cost.
+      - 'Candidate scope extension pending T01 review: compare point-estimate quality-aware selective placement against conservative interval-based placement on matched finite workloads, with separately accounted retrieval, correction, movement and restoration costs; zero-confusion and singleton-uncertainty controls. No parameter or replication count frozen.'
+      validation: Freeze protocol and decision thresholds after novelty and feasibility audit; use fixed seeds, matched inputs and independent limiting-case checks. The simulation concerns retrieval and organization costs under specified layouts. Empirical conclusions about human ergonomics require separate evidence.
+  description: |
+    # Plan badania MSC-HUM-P04
+
+    Wersja 0.3.0, 2026-12-23. Właściciel naukowy: Mateusz Pomianek.
+
+    ## Pytanie badawcze
+
+    W jakich warunkach selektywne porządkowanie stanowiska minimalizuje łączny koszt wyszukiwania i organizacji?
+
+    ## Hipoteza i metoda
+
+    Demand-adaptive selective organization is expected to reduce total workload time relative to prespecified fixed organization policies in some heterogeneous demand and relocation-cost regimes.
+
+    The proposed discrete-event simulation compares no tidying, periodic full tidying, static frequency-based placement and demand-adaptive selective placement on matched retrieval sequences. All policies account for initial organization, retrieval, relocation and the prespecified terminal condition; static placement uses training or prior frequency information rather than future test requests.
+
+    ## Wynik główny i analiza
+
+    Jednostka analizy: One independently generated retrieval workload.
+
+    Wynik główny: Expected total retrieval and organization time per workload (seconds per workload).
+
+    Wyniki dodatkowe:
+    - Retrieval time (seconds per workload).
+    - Relocation time (seconds per workload).
+    - Reorganization count (events per workload).
+
+    Paired workload-level time differences quantify the trade-off. Analytical limiting cases and small-layout enumeration verify the model, while sensitivity analysis varies demand skew, layout and relocation cost.
+
+    ## Granice wnioskowania
+
+    The simulation concerns retrieval and organization costs under specified layouts. Empirical conclusions about human ergonomics require separate evidence.
+
+    Badanie obliczeniowe w Pythonie, bez rekrutacji i aparatury. Parametry liczbowe, liczba replikacji, koszty, progi i reguły decyzji wymagają zamrożenia w protokole po audycie nowości. Status IDEA_HOLD; wykonanie badań wymaga GO. Brak wyników.
+
+
+    ## Kandydat rozszerzenia T01 (REVISE/HOLD)
+
+    Przed akceptacją zakresu rozpatrzyć koszt oczekiwanej korekty błędu pobrania, oddzielnie od pobrania i relokacji. W modelu prospektywnym dodatkowy czas korekty jest warunkowy na pomyłkę; nie stanowi pomiaru ergonomii. Dla pary układów wartość relokacji G = B + Q - M: B to zmiana czasu pobrań, Q zmiana oczekiwanego czasu korekt, M koszt zmiany i różnica kosztów końcowych. Rozważyć politykę zachowawczą, wymagającą dodatniej dolnej granicy G, względem mocnej polityki selektywnej używającej oszacowania punktowego ryzyka, z identycznym zbiorem ruchów i informacją. Przy zerowym wpływie sąsiedztwa wykonać kontrolę ujemną; gdy zbiór niepewności jest singletonem obie polityki muszą się zgadzać. Propozycja robocza: 4/8 miejsc, 40/160 pobrań, stabilny i zmienny rozkład żądań, wspólne ślady i zmienne losowe, koszty końcowe pełnego odtworzenia układu, sparowany estymand czasu na obciążenie i precyzja po pilotażu. Parametry i N pozostają niezamrożone. Uzupełnienie precedensów znajduje się w protocol/novelty.md. Nie uruchomiono eksperymentu, T02 nadal BLOCKED.
+  provenance: ''
+dependencies:
+  tools: []
+  equipment: []
+  datasets: []
+roadmap:
+  plan: |
+    # Roadmap: MSC-HUM-P04 · Nauka o produktywnym bałaganie
+
+    Właściciel naukowy: Mateusz Pomianek (MatPomGit). Wersja planu 0.4.0, 2026-12-08. Status: IDEA_HOLD. Cel: Ocena kompromisu pomiędzy kosztem organizacji stanowiska i kosztem odnajdywania komponentów.
+
+    Źródła zakresu: [study.md](article.yaml), [study.yaml](article.yaml), [main.tex](main.tex). Niniejszy plik jest kanonicznym rejestrem wykonawczym. Wszystkie ścieżki artefaktów w tabeli są docelowymi ścieżkami w obrębie manuskryptu; katalogi tworzy się dopiero podczas realizacji odpowiednich zadań.
+
+    | ID | Zadanie | Mierzalny rezultat i kryterium odbioru | Planowany artefakt | Zależność | Stan | Dowód ukończenia |
+    | --- | --- | --- | --- | --- | --- | --- |
+    | T01 | Audyt literatury: assembly workstation design, slotting, tool retrieval, 5S i dynamic storage assignment. | Macierz źródeł i sprawdzona luka względem statycznego rozmieszczenia oraz okresowej reorganizacji; decyzja GO/NO-GO. Rejestr baz, dokładnych zapytań i dat, identyfikatorów źródeł, najbliższego komparatora oraz falsyfikowalnego wkładu; samo dopasowanie tematyczne nie uzasadnia GO. | protocol/novelty.md | brak | BLOCKED | [Audyt i rekomendacja](protocol/novelty.md); decyzja GO/NO-GO właściciela nieodnotowana |
+    | T02 | Zdefiniować stanowisko, miejsca, częstotliwości pobrań, koszty wyszukiwania i relokacji. | Estymand: różnica całkowitego czasu obsługi niezależnego obciążenia; rozdzielone koszty i jawny model informacji. | protocol/protocol.md | T01 + GO właściciela | BLOCKED | NOT_RUN |
+    | T03 | Wyprowadzić przypadki graniczne optymalnego rozmieszczenia i progu reorganizacji. | Sprawdzenie zerowych kosztów relokacji, jednorodnego popytu, statycznego rozkładu i małych układów przez enumerację. | analysis/model.py, tests/test_model.py | T02 | BLOCKED | NOT_RUN |
+    | T04 | Zaimplementować symulację zdarzeń dyskretnych: brak porządkowania, okresowe pełne porządkowanie, statyczny układ częstotliwościowy i adaptacja selektywna. | Zachowany bilans komponentów, identyczne żądania pobrań, brak wglądu w przyszły popyt, także dla statycznego układu częstotliwościowego; testy kosztów i zajętości. | analysis/simulate.py, tests/test_simulate.py | T03 | BLOCKED | NOT_RUN |
+    | T05 | Pilotaż i zamrożenie układów, horyzontów i procesów popytu. | Uzasadnienie precyzji MC; osobne sekwencje strojenia i testu; zdefiniowany koszt końcowy reorganizacji. | protocol/frozen.json, results/pilot.json | T04 | BLOCKED | NOT_RUN |
+    | T06 | Przeprowadzić sparowane symulacje przy różnym zróżnicowaniu i zmienności popytu. | Czas całkowity, czas pobrań, relokacji i liczba reorganizacji; kompletne wyniki i manifest. | results/manifest.json, results/metrics.csv | T05 | BLOCKED | NOT_RUN |
+    | T07 | Określić obszary przewagi selektywnego porządkowania. | Przedziały niepewności, mapy kosztów i analiza wrażliwości; oddzielić efekty modelu od empirycznych twierdzeń o ergonomii. | analysis/analyze.py, figures/ | T06 | BLOCKED | NOT_RUN |
+    | T08 | Opracować kompletny manuskrypt z wynikami, ograniczeniami i bibliografią; dobrać aktualny szablon TiAM po weryfikacji wymagań. | Kompilowalny PDF, podpisane rysunki z osiami i jednostkami, komplet cytowań, audyt zgodności twierdzeń z wynikami, brak fikcyjnych danych. | main.tex, references.bib, PDF | T07 | BLOCKED | NOT_RUN |
+    | T09 | Przeprowadzić niezależną recenzję naukową i odtworzenie obliczeń z przypiętej rewizji. | Udokumentowana zgodność metryk i rysunków, usunięcie błędów blokujących, decyzja o gotowości do zgłoszenia i odrębna zgoda właściciela. | protocol/review.md, results/manifest.json | T08 | BLOCKED | NOT_RUN |
+
+    ## Bramki i zasady wykonania
+
+    - T01: decyzja GO/NO-GO musi wynikać z udokumentowanej nowości, wykonalności i akceptacji właściciela. Przy NO-GO zachować HOLD i udokumentować ewentualną zmianę zakresu; nie uruchamiać badania.
+    - T02–T05: zamrozić protokół przed głównym eksperymentem; rozdzielić pilotaż i strojenie od oceny. Python, lokalne środowisko, zero-spend, syntetyczne dane, bez uczestników i aparatury. Wersjonować zależności i ziarna.
+    - T06–T09: raportować także wyniki zerowe i niekorzystne. Dowód zadania zawiera rzeczywistą ścieżkę, SHA oraz wynik testu lub odbioru. Zgłoszenie artykułu i publikacja Pages wymagają osobnej zgody.
+    - Issues służą wyłącznie konkretnym usterkom, blokadom i wspólnym zależnościom. E0–E8 opisuje wykonanie zadania, nie zastępuje jego ID.
+
+    Następne dopuszczalne zadanie: domknąć T01. NO-GO dla pierwotnego zakresu, REVISE/HOLD dla proponowanego porównania decyzji relokacji z niepewnością kosztów korekty. Audyt uzupełniono w [protocol/novelty.md](protocol/novelty.md); manuskrypt 0.3.0 zawiera model i plan, nie wyniki. T02 pozostaje zablokowane do decyzji GO.
+
+    ## Zgłoszenie do czasopisma
+
+    | ID | Zadanie | Kryterium odbioru | Zależność | Stan |
+    | --- | --- | --- | --- | --- |
+    | PUB1 | Zweryfikować zakres tematyczny, aktualne wymagania, szablon i opłaty czasopisma; potwierdzić wybór z właścicielem. | Oficjalne źródła z datą, zaakceptowany format i koszty, przestrzeganie zero-spend bez odrębnej zgody. | T09 PASS | BLOCKED |
+    | PUB2 | Przygotować kompletny pakiet dla redakcji na podstawie odbioru T09. | Dowód odbioru T09 na dokładnej wersji, poprawny PDF, źródła i wymagane oświadczenia; akceptacja autora. | PUB1 i T09 PASS | BLOCKED |
+    | PUB3 | Autor zgłasza zaakceptowaną wersję. | Potwierdzenie redakcji: identyfikator, data, czasopismo, dokładna wersja; status zgłoszenia odnotowany bez twierdzenia o akceptacji. | PUB2, osobna decyzja autora | BLOCKED |
+  todo: null
+  results_plan: null
+publication:
+  record:
+    publication_stage: concept
+    public_listing: false
+    doi: null
+    preprint_url: null
+    preregistration_url: null
+    publication_url: null
+  strategy: |
+    # Czasopisma docelowe
+
+    Wersja 0.1.0, 2026-12-07.
+
+    Kandydat: [Technologia i Automatyzacja Montażu (TiAM)](https://journals.prz.edu.pl/tiam). Warunek: wykazanie oryginalnego wkładu do automatyzacji i optymalizacji montażu, adekwatności metody i reprodukowalności wyników. Aktualny profil, wymagania, punktacja i opłaty wymagają potwierdzenia przed wyborem czasopisma.
+
+
+    Weryfikacja 2026-12-23: [wytyczne TiAM](https://journals.prz.edu.pl/tiam/about/submissions) wskazują limit 30 000 znaków ze spacjami i bibliografią oraz edytowalne tabele; [zakres](https://journals.prz.edu.pl/tiam/AimsScope) obejmuje procesy i systemy montażu. Dopasowanie tematyczne jest warunkowe; brak decyzji o zgłoszeniu, dopóki wkład i wyniki nie zostaną zatwierdzone.
+evidence:
+  study:
+    empirical_results: not_available
+    protocol_frozen: false
+  stage: null
+  stage_present: true
+history: |
+  # Changelog
+
+  ## Szkic 0.3.0 (2026-12-23)
+
+  - Uzupełniono T01: modele kosztu jakości i przedział decyzji relokacji, trzy zweryfikowane źródła (jedno abstrakt), przykłady rachunkowe, mocny komparator i warunkowy plan metodologiczny. REVISE/HOLD; bez uruchamiania badania.
+
+  ## Szkic 0.2.0 i plan realizacji 0.3.0 (2026-12-07)
+
+  - E4.0: zsynchronizowano hipotezę, komparatory, jednostkę analizy, metryki i ograniczenia wnioskowania; doprecyzowano kryteria audytu nowości i zredagowano LaTeX. Zachowano IDEA_HOLD.
+
+  ## Plan realizacji 0.2.0 (2026-12-07)
+
+  - Uszczegółowiono dziewięć zadań badawczych, artefakty, kryteria odbioru oraz zależności. Zachowano status IDEA_HOLD i wersję manuskryptu 0.1.0.
+
+  ## 0.1.0 (2026-12-07)
+
+  - Utworzono prospektywną koncepcję, metadane i plan realizacji. Status IDEA_HOLD; brak wyników.
