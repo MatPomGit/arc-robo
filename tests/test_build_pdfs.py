@@ -36,9 +36,20 @@ class LocalPdfExportTests(unittest.TestCase):
         (registered_external / "main.tex").write_text("Excluded registered fixture", encoding="utf-8")
         return local
 
+    def second_local(self, root):
+        second = root / "manuscripts/MSC-TEST-P03"
+        second.mkdir()
+        (second / "main.tex").write_text("Synthetic local plan", encoding="utf-8")
+        registry = root / "config/manuscript-owners.json"
+        owners = json.loads(registry.read_text(encoding="utf-8"))
+        owners["papers"].append({"id": second.name, "owner_repository": "example/arc",
+                                 "local_plan_path": f"manuscripts/{second.name}/main.tex"})
+        registry.write_text(json.dumps(owners), encoding="utf-8")
+        return second
+
     def test_repeat_exports_only_canonical_local_plan(self):
         with tempfile.TemporaryDirectory(prefix="arc space ") as tmp:
-            root = Path(tmp)
+            root = Path(tmp).resolve()
             local = self.fixture(root)
             pdf = b"%PDF-1.4 synthetic " + b"x" * 300
 
@@ -62,7 +73,7 @@ class LocalPdfExportTests(unittest.TestCase):
 
     def test_install_replaces_canonical_pdf_only_after_success(self):
         with tempfile.TemporaryDirectory(prefix="arc space ") as tmp:
-            root = Path(tmp)
+            root = Path(tmp).resolve()
             local = self.fixture(root)
             old = b"%PDF-1.4 old " + b"o" * 300
             new = b"%PDF-1.4 new " + b"n" * 300
@@ -80,7 +91,9 @@ class LocalPdfExportTests(unittest.TestCase):
                 self.assertEqual(old, target.read_bytes())
                 (cwd / "main.pdf").write_bytes(new)
 
-            with patch("compile_manuscripts.subprocess.run", side_effect=fake_latex):
+            with patch("compile_manuscripts.shutil.which", return_value="pdfinfo"), \
+                 patch("compile_manuscripts.validate_install_pdf"), \
+                 patch("compile_manuscripts.subprocess.run", side_effect=fake_latex):
                 compile_all(root, build, install_pdfs=True)
             self.assertEqual(new, target.read_bytes())
             self.assertEqual(old, release.read_bytes())
@@ -90,16 +103,9 @@ class LocalPdfExportTests(unittest.TestCase):
 
     def test_install_failure_preserves_old_pdf_and_continues(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
+            root = Path(tmp).resolve()
             first = self.fixture(root)
-            second = root / "manuscripts/MSC-TEST-P03"
-            second.mkdir()
-            (second / "main.tex").write_text("Synthetic local plan", encoding="utf-8")
-            registry = root / "config/manuscript-owners.json"
-            owners = json.loads(registry.read_text(encoding="utf-8"))
-            owners["papers"].append({"id": second.name, "owner_repository": "example/arc",
-                                     "local_plan_path": f"manuscripts/{second.name}/main.tex"})
-            registry.write_text(json.dumps(owners), encoding="utf-8")
+            second = self.second_local(root)
             old = b"%PDF-1.4 old " + b"o" * 300
             new = b"%PDF-1.4 new " + b"n" * 300
             for folder in (first, second):
@@ -112,7 +118,9 @@ class LocalPdfExportTests(unittest.TestCase):
                     raise subprocess.CalledProcessError(1, command)
                 (cwd / "main.pdf").write_bytes(new)
 
-            with patch("compile_manuscripts.subprocess.run", side_effect=fake_latex) as run:
+            with patch("compile_manuscripts.shutil.which", return_value="pdfinfo"), \
+                 patch("compile_manuscripts.validate_install_pdf"), \
+                 patch("compile_manuscripts.subprocess.run", side_effect=fake_latex) as run:
                 with self.assertRaisesRegex(ValueError, "1 local PDF updates failed"):
                     compile_all(root, build, install_pdfs=True)
                 self.assertEqual(2, run.call_count)
@@ -122,7 +130,7 @@ class LocalPdfExportTests(unittest.TestCase):
     def test_invalid_pdf_and_failed_replace_preserve_original(self):
         for failure in ("invalid-pdf", "locked-target"):
             with self.subTest(failure=failure), tempfile.TemporaryDirectory() as tmp:
-                root = Path(tmp)
+                root = Path(tmp).resolve()
                 local = self.fixture(root)
                 old = b"%PDF-1.4 old " + b"o" * 300
                 target = local / (local.name + ".pdf")
@@ -140,7 +148,9 @@ class LocalPdfExportTests(unittest.TestCase):
                         raise PermissionError("locked fixture")
                     return original_replace(path, destination)
 
-                with patch("compile_manuscripts.subprocess.run", side_effect=fake_latex):
+                with patch("compile_manuscripts.shutil.which", return_value="pdfinfo"), \
+                     patch("compile_manuscripts.validate_install_pdf"), \
+                     patch("compile_manuscripts.subprocess.run", side_effect=fake_latex):
                     with patch.object(Path, "replace", replace):
                         with self.assertRaisesRegex(ValueError, "1 local PDF updates failed"):
                             compile_all(root, build, install_pdfs=True)
@@ -148,9 +158,104 @@ class LocalPdfExportTests(unittest.TestCase):
                 if failure == "locked-target":
                     self.assertEqual(new, (build / target.name).read_bytes())
 
+    def test_missing_local_plan_is_a_per_file_install_failure(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            first = self.fixture(root)
+            second = self.second_local(root)
+            (first / "main.tex").unlink()
+            old = b"old"
+            new = b"%PDF-1.4 synthetic " + b"x" * 300
+            for folder in (first, second):
+                (folder / (folder.name + ".pdf")).write_bytes(old)
+            with self.assertRaisesRegex(ValueError, "inventory mismatch"):
+                local_plans(root)
+            self.assertEqual([first / "main.tex", second / "main.tex"],
+                             local_plans(root, allow_missing=True))
+
+            def fake_latex(command, *, cwd, timeout, check):
+                self.assertEqual(second.name, cwd.name)
+                (cwd / "main.pdf").write_bytes(new)
+
+            with patch("compile_manuscripts.shutil.which", return_value="pdfinfo"), \
+                 patch("compile_manuscripts.validate_install_pdf"), \
+                 patch("compile_manuscripts.subprocess.run", side_effect=fake_latex) as run:
+                with self.assertRaisesRegex(ValueError, "1 local PDF updates failed"):
+                    compile_all(root, root / "build/pdf-test", install_pdfs=True)
+                self.assertEqual(1, run.call_count)
+            self.assertEqual(old, (first / (first.name + ".pdf")).read_bytes())
+            self.assertEqual(new, (second / (second.name + ".pdf")).read_bytes())
+
+    def test_missing_pdfinfo_fails_before_build(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            self.fixture(root)
+            with patch("compile_manuscripts.shutil.which", return_value=None), \
+                 patch("compile_manuscripts.subprocess.run") as run:
+                with self.assertRaisesRegex(ValueError, "install Poppler"):
+                    compile_all(root, root / "build/pdf-test", install_pdfs=True)
+                run.assert_not_called()
+            self.assertFalse((root / "build").exists())
+
+    def test_resolved_path_escape_rejected_before_render(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp).resolve()
+            local = self.fixture(root)
+            original = Path.resolve
+
+            def resolved(path, *args, **kwargs):
+                if path == local:
+                    return root / "elsewhere"
+                return original(path, *args, **kwargs)
+
+            with patch.object(Path, "resolve", resolved), \
+                 patch("compile_manuscripts.subprocess.run") as run:
+                with self.assertRaisesRegex(ValueError, "Unsafe local manuscript path"):
+                    compile_all(root, root / "build/pdf-test", install_pdfs=True)
+                run.assert_not_called()
+
+    @unittest.skipUnless(shutil.which("pdfinfo"), "Poppler is not installed")
+    def test_pdfinfo_accepts_complete_pdf_and_rejects_truncated_header(self):
+        # A minimal, anonymous PDF with one page and a real xref table.
+        pdf = bytearray(b"%PDF-1.4\n")
+        objects = (b"<< /Type /Catalog /Pages 2 0 R >>",
+                   b"<< /Type /Pages /Kids [3 0 R] /Count 1 >>",
+                   b"<< /Type /Page /Parent 2 0 R /MediaBox [0 0 100 100] /Resources << >> >>")
+        offsets = [0]
+        for number, content in enumerate(objects, 1):
+            offsets.append(len(pdf))
+            pdf.extend(f"{number} 0 obj\n".encode() + content + b"\nendobj\n")
+        xref = len(pdf)
+        pdf.extend(b"xref\n0 4\n0000000000 65535 f \n")
+        for offset in offsets[1:]:
+            pdf.extend(f"{offset:010d} 00000 n \n".encode())
+        pdf.extend(f"trailer\n<< /Size 4 /Root 1 0 R >>\nstartxref\n{xref}\n%%EOF\n".encode())
+        truncated = b"%PDF-1.4\n" + b"x" * 400
+        actual_run = subprocess.run
+        for generated, valid in ((bytes(pdf), True), (truncated, False)):
+            with self.subTest(valid=valid), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp).resolve()
+                local = self.fixture(root)
+                old = b"old"
+                target = local / (local.name + ".pdf")
+                target.write_bytes(old)
+
+                def fake_run(command, **kwargs):
+                    if command[0] == "pdfinfo":
+                        return actual_run(command, **kwargs)
+                    (kwargs["cwd"] / "main.pdf").write_bytes(generated)
+
+                with patch("compile_manuscripts.subprocess.run", side_effect=fake_run):
+                    if valid:
+                        compile_all(root, root / "build/pdf-test", install_pdfs=True)
+                    else:
+                        with self.assertRaisesRegex(ValueError, "1 local PDF updates failed"):
+                            compile_all(root, root / "build/pdf-test", install_pdfs=True)
+                self.assertEqual(generated if valid else old, target.read_bytes())
+
     def test_ci_export_preserves_existing_canonical_pdf(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
+            root = Path(tmp).resolve()
             local = self.fixture(root)
             target = local / (local.name + ".pdf")
             target.write_bytes(b"old")
@@ -166,7 +271,7 @@ class LocalPdfExportTests(unittest.TestCase):
 
     def test_unknown_local_plan_rejected_before_render(self):
         with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
+            root = Path(tmp).resolve()
             self.fixture(root)
             other = root / "manuscripts/MSC-TEST-P03"
             other.mkdir()
