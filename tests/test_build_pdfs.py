@@ -60,6 +60,110 @@ class LocalPdfExportTests(unittest.TestCase):
                 self.assertEqual(2, run.call_count)
             self.assertFalse((local / "main.pdf").exists())
 
+    def test_install_replaces_canonical_pdf_only_after_success(self):
+        with tempfile.TemporaryDirectory(prefix="arc space ") as tmp:
+            root = Path(tmp)
+            local = self.fixture(root)
+            old = b"%PDF-1.4 old " + b"o" * 300
+            new = b"%PDF-1.4 new " + b"n" * 300
+            target = local / (local.name + ".pdf")
+            target.write_bytes(old)
+            release = local / (local.name + "-v1.pdf")
+            release.write_bytes(old)
+            external = root / "manuscripts/MSC-TEST-P02/MSC-TEST-P02.pdf"
+            external.write_bytes(old)
+            build = root / "build/pdf-test"
+
+            def fake_latex(command, *, cwd, timeout, check):
+                self.assertTrue(cwd.is_relative_to(build))
+                self.assertFalse((cwd / target.name).exists())
+                self.assertEqual(old, target.read_bytes())
+                (cwd / "main.pdf").write_bytes(new)
+
+            with patch("compile_manuscripts.subprocess.run", side_effect=fake_latex):
+                compile_all(root, build, install_pdfs=True)
+            self.assertEqual(new, target.read_bytes())
+            self.assertEqual(old, release.read_bytes())
+            self.assertEqual(old, external.read_bytes())
+            self.assertFalse((local / "main.pdf").exists())
+            self.assertEqual([], list(build.iterdir()))
+
+    def test_install_failure_preserves_old_pdf_and_continues(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            first = self.fixture(root)
+            second = root / "manuscripts/MSC-TEST-P03"
+            second.mkdir()
+            (second / "main.tex").write_text("Synthetic local plan", encoding="utf-8")
+            registry = root / "config/manuscript-owners.json"
+            owners = json.loads(registry.read_text(encoding="utf-8"))
+            owners["papers"].append({"id": second.name, "owner_repository": "example/arc",
+                                     "local_plan_path": f"manuscripts/{second.name}/main.tex"})
+            registry.write_text(json.dumps(owners), encoding="utf-8")
+            old = b"%PDF-1.4 old " + b"o" * 300
+            new = b"%PDF-1.4 new " + b"n" * 300
+            for folder in (first, second):
+                (folder / (folder.name + ".pdf")).write_bytes(old)
+            build = root / "build/pdf-test"
+
+            def fake_latex(command, *, cwd, timeout, check):
+                self.assertTrue(cwd.is_relative_to(build))
+                if cwd.name == first.name:
+                    raise subprocess.CalledProcessError(1, command)
+                (cwd / "main.pdf").write_bytes(new)
+
+            with patch("compile_manuscripts.subprocess.run", side_effect=fake_latex) as run:
+                with self.assertRaisesRegex(ValueError, "1 local PDF updates failed"):
+                    compile_all(root, build, install_pdfs=True)
+                self.assertEqual(2, run.call_count)
+            self.assertEqual(old, (first / (first.name + ".pdf")).read_bytes())
+            self.assertEqual(new, (second / (second.name + ".pdf")).read_bytes())
+
+    def test_invalid_pdf_and_failed_replace_preserve_original(self):
+        for failure in ("invalid-pdf", "locked-target"):
+            with self.subTest(failure=failure), tempfile.TemporaryDirectory() as tmp:
+                root = Path(tmp)
+                local = self.fixture(root)
+                old = b"%PDF-1.4 old " + b"o" * 300
+                target = local / (local.name + ".pdf")
+                target.write_bytes(old)
+                build = root / "build/pdf-test"
+                new = b"%PDF-1.4 new " + b"n" * 300
+
+                def fake_latex(command, *, cwd, timeout, check):
+                    (cwd / "main.pdf").write_bytes(b"invalid" if failure == "invalid-pdf" else new)
+
+                original_replace = Path.replace
+
+                def replace(path, destination):
+                    if failure == "locked-target" and destination == target:
+                        raise PermissionError("locked fixture")
+                    return original_replace(path, destination)
+
+                with patch("compile_manuscripts.subprocess.run", side_effect=fake_latex):
+                    with patch.object(Path, "replace", replace):
+                        with self.assertRaisesRegex(ValueError, "1 local PDF updates failed"):
+                            compile_all(root, build, install_pdfs=True)
+                self.assertEqual(old, target.read_bytes())
+                if failure == "locked-target":
+                    self.assertEqual(new, (build / target.name).read_bytes())
+
+    def test_ci_export_preserves_existing_canonical_pdf(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            local = self.fixture(root)
+            target = local / (local.name + ".pdf")
+            target.write_bytes(b"old")
+            new = b"%PDF-1.4 new " + b"n" * 300
+
+            def fake_latex(command, *, cwd, timeout, check):
+                (cwd / "main.pdf").write_bytes(new)
+
+            with patch("compile_manuscripts.subprocess.run", side_effect=fake_latex):
+                compile_all(root, root / "build/pdf-test")
+            self.assertEqual(b"old", target.read_bytes())
+            self.assertEqual(new, (root / "build/pdf-test" / target.name).read_bytes())
+
     def test_unknown_local_plan_rejected_before_render(self):
         with tempfile.TemporaryDirectory() as tmp:
             root = Path(tmp)
@@ -84,6 +188,7 @@ class WindowsBatchTests(unittest.TestCase):
             (root / "scripts/compile_manuscripts.py").write_text(
                 "import os, pathlib, sys\n"
                 "assert sys.argv[1] == '--pdf-dir'\n"
+                "assert sys.argv[3:] == ['--install-pdfs']\n"
                 "p = pathlib.Path(sys.argv[2])\n"
                 "assert p.parent == pathlib.Path('build')\n"
                 "p.mkdir(parents=True, exist_ok=False)\n"

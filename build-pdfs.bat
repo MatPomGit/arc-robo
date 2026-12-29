@@ -19,8 +19,8 @@ if errorlevel 1 (
 set "PDF_DIR=build\pdf-%RANDOM%-%RANDOM%"
 if exist "%PDF_DIR%" goto choose_output
 
-%PYTHON_CMD% -B scripts\compile_manuscripts.py --pdf-dir "%PDF_DIR%"
+%PYTHON_CMD% -B scripts\compile_manuscripts.py --pdf-dir "%PDF_DIR%" --install-pdfs
 set "RESULT=%ERRORLEVEL%"
-if "%RESULT%"=="0" echo PDF: "%CD%\%PDF_DIR%"
+if "%RESULT%"=="0" echo PDF updated under manuscripts\ ^(build: "%CD%\%PDF_DIR%"^)
 popd
 exit /b %RESULT%

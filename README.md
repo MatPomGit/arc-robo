@@ -28,7 +28,7 @@ ARC Robo obejmuje badania percepcji multimodalnej robotów, autonomicznej inspek
 
 ## Lokalne PDF
 
-Windows: uruchom `build-pdfs.bat` dwuklikiem lub w terminalu. Wymaga Pythona 3.11+ i `latexmk` w PATH. Każdy przebieg zapisuje PDF lokalnych planów w nowym katalogu `build/pdf-*`. Nie pobiera submodułów, nie nadpisuje poprzednich PDF i nie publikuje plików. Szczegóły: [runbook](docs/runbook.md).
+Windows: uruchom `build-pdfs.bat` dwuklikiem lub w terminalu. Wymaga Pythona 3.11+ i `latexmk` w PATH. Kompilacja odbywa się w nowym katalogu `build/pdf-*`. Poprawny PDF zastępuje atomowo `manuscripts/<MSC-ID>/<MSC-ID>.pdf`; błąd pozostawia poprzedni PDF. Skrypt nie pobiera submodułów i nie publikuje plików. Szczegóły: [runbook](docs/runbook.md).
 
 ## Publiczna witryna
 

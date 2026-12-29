@@ -22,7 +22,7 @@ Kontroluj przypięte gitlinki `manuscripts/` i `software/`. Po zmianie gitlinku 
 
 ## Eksport lokalnych PDF (Windows)
 
-Windows: uruchom `build-pdfs.bat` dwuklikiem lub w terminalu. Wymaga Pythona 3.11+ i `latexmk` w PATH. Każdy przebieg zapisuje PDF lokalnych planów w nowym katalogu `build/pdf-*`. Nie pobiera submodułów, nie nadpisuje poprzednich PDF i nie publikuje plików. Skrypt używa `py -3` lub `python`, wywołuje `scripts/compile_manuscripts.py --pdf-dir` i zwraca jego kod zakończenia. Ścieżka docelowa jest wypisywana po sukcesie. Z terminala: `build-pdfs.bat`. Eksport nie obejmuje gitlinków ani witryny Pages.
+Windows: uruchom `build-pdfs.bat` dwuklikiem lub w terminalu. Wymaga Pythona 3.11+ i `latexmk` w PATH. Kompilacja odbywa się w nowym katalogu `build/pdf-*`. Poprawny PDF zastępuje atomowo `manuscripts/<MSC-ID>/<MSC-ID>.pdf`; błąd pozostawia poprzedni PDF. Skrypt nie pobiera submodułów i nie publikuje plików. Skrypt używa `py -3` lub `python`, wywołuje `scripts/compile_manuscripts.py --pdf-dir <katalog> --install-pdfs`. Przy błędzie jednego artykułu kompiluje pozostałe i zwraca kod błędu. Tryb CI bez `--install-pdfs` nie zmienia źródeł. Nie nadpisuje wersjonowanych PDF. Z terminala: `build-pdfs.bat`. Eksport nie obejmuje gitlinków ani witryny Pages.
 
 ## Diagnostyka, zatrzymanie i rollback
 Przy błędzie zapisz SHA, wersje narzędzi, pierwszy błąd i polecenie; usuń przyczynę, powtórz kontrolę. Zatrzymuj wyłącznie własne procesy. Zabezpiecz wyniki, odtwórz poprzedni zweryfikowany SHA i przypięte zależności w osobnym katalogu. Nie usuwaj danych i nie wykonuj force-push. W PR zapisz PASS/FAIL/NOT_RUN/UNAVAILABLE oraz decyzję właściciela. Nie zapisuj sekretów i danych uczestników.
