@@ -90,7 +90,7 @@ roadmap:
   plan: |
     # Roadmap: MSC-ZAH-P05 · Naturalność ruchu robota a niesamowitość
 
-    Plan prospektywny IDEA_HOLD, rewizja 2026-12-23. ROADMAP.md jest kanonicznym rejestrem zadań, statusów i dowodów; Issues tylko dla konkretnych blokad, usterek i wspólnych zależności. Źródła: [study.md](article.yaml), [main.tex](main.tex). Odrębność: trafność zewnętrzna HRI, nie ponowna mapa psychologiczna ARC Neuro. Faza fizyczna warunkowa; rozpocząć od legalnych gotowych nagrań, bez ruchu G1.
+    Plan prospektywny IDEA_HOLD, rewizja 2026-12-23. Sekcja `roadmap.plan` w `article.yaml` jest kanonicznym rejestrem zadań, statusów i dowodów; Issues tylko dla konkretnych blokad, usterek i wspólnych zależności. Źródła: [study.md](article.yaml), [main.tex](main.tex). Odrębność: trafność zewnętrzna HRI, nie ponowna mapa psychologiczna ARC Neuro. Faza fizyczna warunkowa; rozpocząć od legalnych gotowych nagrań, bez ruchu G1.
 
     | ID | Zadanie | Kryterium odbioru | Zależność | Stan | Dowód ukończenia |
     | --- | --- | --- | --- | --- | --- |

@@ -150,7 +150,7 @@ roadmap:
   plan: |
     # ROADMAP — MSC-AFFECT-P07
 
-    Plan kanoniczny, 2026-12-01. [Protokół](article.yaml), [manuskrypt](main.tex). ROADMAP.md jest rejestrem kolejności, statusów i dowodów M0–M6. Issues wyłącznie dla konkretnych usterek, blokad i wspólnych zależności. Stan NOT_VERIFIED nie cofa wcześniejszego postępu. Następne zadanie: pierwszy niezweryfikowany dopuszczalny etap po sprawdzeniu dowodów i zgód. Raporty w results/, analizy w analysis/, oprogramowanie u właściciela. Wymagania i bramki naukowe pozostają bez zmian.
+    Plan kanoniczny, 2026-12-01. [Protokół](article.yaml), [manuskrypt](main.tex). Sekcja `roadmap.plan` w `article.yaml` jest rejestrem kolejności, statusów i dowodów M0–M6. Issues wyłącznie dla konkretnych usterek, blokad i wspólnych zależności. Stan NOT_VERIFIED nie cofa wcześniejszego postępu. Następne zadanie: pierwszy niezweryfikowany dopuszczalny etap po sprawdzeniu dowodów i zgód. Raporty w results/, analizy w analysis/, oprogramowanie u właściciela. Wymagania i bramki naukowe pozostają bez zmian.
 
     ## Zakres i bramki
 
@@ -217,7 +217,7 @@ roadmap:
     - [ ] M1-T04: Commit reproducible implementation, documentation and tests by PR; link its exact commit and available evidence (dowód: NOT_RUN w tej rekonsyliacji; status aktualizować tutaj).
 
     ### Deliverable
-    `study.md` and formal invariant tests. Restricted data/recordings stay offline and excluded from Git.
+    `article.yaml` (`study.description`) and formal invariant tests. Restricted data/recordings stay offline and excluded from Git.
 
     ### Go/no-go acceptance criteria
     Testable robot limits and independent supervisory safety authority established.
