@@ -10,10 +10,10 @@ Plik generowany przez `scripts/build_manuscripts_index.py`. Jednoznacznie oddzie
 
 | ID / Submoduł | Typ | Ścieżka / SHA | Powiązane artykuły |
 | --- | --- | --- | --- |
-| [msc-hri-safety](https://github.com/MatPomGit/msc-hri-safety) | `SUBMODULE` | `manuscripts/msc-hri-safety` @ `852810c` | MSC-HRI-P01, MSC-HRI-P02, MSC-HRI-P03, MSC-HRI-P04, MSC-HRI-P05, MSC-HRI-P06, MSC-HRI-P07, MSC-HRI-P08, MSC-HRI-P09, MSC-HRI-P10 |
-| [msc-rgbt](https://github.com/MatPomGit/msc-rgbt) | `SUBMODULE` | `manuscripts/msc-rgbt` @ `6f0d218` | MSC-RGBT-P01, MSC-RGBT-P02, MSC-RGBT-P03, MSC-RGBT-P04, MSC-RGBT-P05, MSC-RGBT-P06, MSC-RGBT-P07, MSC-RGBT-P08 |
-| [msc-rvi](https://github.com/MatPomGit/msc-rvi) | `SUBMODULE` | `manuscripts/msc-rvi` @ `39ba537` | MSC-RVI-P01, MSC-RVI-P02, MSC-RVI-P03, MSC-RVI-P04, MSC-RVI-P05, MSC-RVI-P06, MSC-RVI-P07, MSC-RVI-P08 |
-| [msc-s4d-tam](https://github.com/MatPomGit/msc-s4d-tam) | `SUBMODULE` | `manuscripts/msc-s4d-tam` @ `827e87d` | MSC-S4D-P01, MSC-S4D-P02, MSC-S4D-P03 |
+| [msc-hri-safety](https://github.com/MatPomGit/msc-hri-safety) | `SUBMODULE` | `manuscripts/msc-hri-safety` @ `5767800` | MSC-HRI-P01, MSC-HRI-P02, MSC-HRI-P03, MSC-HRI-P04, MSC-HRI-P05, MSC-HRI-P06, MSC-HRI-P07, MSC-HRI-P08, MSC-HRI-P09, MSC-HRI-P10 |
+| [msc-rgbt](https://github.com/MatPomGit/msc-rgbt) | `SUBMODULE` | `manuscripts/msc-rgbt` @ `3d18124` | MSC-RGBT-P01, MSC-RGBT-P02, MSC-RGBT-P03, MSC-RGBT-P04, MSC-RGBT-P05, MSC-RGBT-P06, MSC-RGBT-P07, MSC-RGBT-P08 |
+| [msc-rvi](https://github.com/MatPomGit/msc-rvi) | `SUBMODULE` | `manuscripts/msc-rvi` @ `6acc485` | MSC-RVI-P01, MSC-RVI-P02, MSC-RVI-P03, MSC-RVI-P04, MSC-RVI-P05, MSC-RVI-P06, MSC-RVI-P07, MSC-RVI-P08 |
+| [msc-s4d-tam](https://github.com/MatPomGit/msc-s4d-tam) | `SUBMODULE` | `manuscripts/msc-s4d-tam` @ `ff3b577` | MSC-S4D-P01, MSC-S4D-P02, MSC-S4D-P03 |
 | [MSC-AD-P02](MSC-AD-P02/article.yaml) | `LOCAL` | `manuscripts/MSC-AD-P02` | — |
 | [MSC-AFFECT-P07](MSC-AFFECT-P07/article.yaml) | `LOCAL` | `manuscripts/MSC-AFFECT-P07` | — |
 | [MSC-HUM-P01](MSC-HUM-P01/article.yaml) | `LOCAL` | `manuscripts/MSC-HUM-P01` | — |

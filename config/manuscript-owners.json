@@ -30,7 +30,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-hri-safety",
-      "source_snapshot_sha": "852810cb972b1d8e9c27777af53cc1f42ffd3329",
+      "source_snapshot_sha": "576780086ff48f4cca3e6948fc6b74553a204bcc",
       "study_plan_path": "manuscripts/MSC-HRI-P01/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -79,7 +79,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-hri-safety",
-      "source_snapshot_sha": "852810cb972b1d8e9c27777af53cc1f42ffd3329",
+      "source_snapshot_sha": "576780086ff48f4cca3e6948fc6b74553a204bcc",
       "study_plan_path": "manuscripts/MSC-HRI-P02/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -128,7 +128,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-hri-safety",
-      "source_snapshot_sha": "852810cb972b1d8e9c27777af53cc1f42ffd3329",
+      "source_snapshot_sha": "576780086ff48f4cca3e6948fc6b74553a204bcc",
       "study_plan_path": "manuscripts/MSC-HRI-P03/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -177,7 +177,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-hri-safety",
-      "source_snapshot_sha": "852810cb972b1d8e9c27777af53cc1f42ffd3329",
+      "source_snapshot_sha": "576780086ff48f4cca3e6948fc6b74553a204bcc",
       "study_plan_path": "manuscripts/MSC-HRI-P04/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -226,7 +226,7 @@
       "status": "CONDITIONAL",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-hri-safety",
-      "source_snapshot_sha": "852810cb972b1d8e9c27777af53cc1f42ffd3329",
+      "source_snapshot_sha": "576780086ff48f4cca3e6948fc6b74553a204bcc",
       "study_plan_path": "manuscripts/MSC-HRI-P05/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -275,7 +275,7 @@
       "status": "CONDITIONAL",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-hri-safety",
-      "source_snapshot_sha": "852810cb972b1d8e9c27777af53cc1f42ffd3329",
+      "source_snapshot_sha": "576780086ff48f4cca3e6948fc6b74553a204bcc",
       "study_plan_path": "manuscripts/MSC-HRI-P06/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -324,7 +324,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-hri-safety",
-      "source_snapshot_sha": "852810cb972b1d8e9c27777af53cc1f42ffd3329",
+      "source_snapshot_sha": "576780086ff48f4cca3e6948fc6b74553a204bcc",
       "study_plan_path": "manuscripts/MSC-HRI-P07/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -373,7 +373,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-hri-safety",
-      "source_snapshot_sha": "852810cb972b1d8e9c27777af53cc1f42ffd3329",
+      "source_snapshot_sha": "576780086ff48f4cca3e6948fc6b74553a204bcc",
       "study_plan_path": "manuscripts/MSC-HRI-P08/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -422,7 +422,7 @@
       "status": "IDEA_REVIEW",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-hri-safety",
-      "source_snapshot_sha": "852810cb972b1d8e9c27777af53cc1f42ffd3329",
+      "source_snapshot_sha": "576780086ff48f4cca3e6948fc6b74553a204bcc",
       "study_plan_path": "manuscripts/MSC-HRI-P09/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -471,7 +471,7 @@
       "status": "IDEA_REVIEW",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-hri-safety",
-      "source_snapshot_sha": "852810cb972b1d8e9c27777af53cc1f42ffd3329",
+      "source_snapshot_sha": "576780086ff48f4cca3e6948fc6b74553a204bcc",
       "study_plan_path": "manuscripts/MSC-HRI-P10/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -570,7 +570,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-rgbt",
-      "source_snapshot_sha": "6f0d2186080a05e7dd00a3d2197752b968368b5d",
+      "source_snapshot_sha": "3d18124cb922fefb3cd5369d13b552ffbaff3656",
       "study_plan_path": "manuscripts/MSC-RGBT-P01/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -612,7 +612,7 @@
       },
       "source_state": {
         "path": "PROJECT_STATE.yaml",
-        "commit": "0e9a8b4a621dd6003a82074fdca930b6a1329fae",
+        "commit": "3d18124cb922fefb3cd5369d13b552ffbaff3656",
         "evidence_status": "research_work_package_not_empirically_confirmed",
         "next_gate": "independent_labelled_real_data_and_uncertainty"
       }
@@ -625,7 +625,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-rgbt",
-      "source_snapshot_sha": "6f0d2186080a05e7dd00a3d2197752b968368b5d",
+      "source_snapshot_sha": "3d18124cb922fefb3cd5369d13b552ffbaff3656",
       "study_plan_path": "manuscripts/MSC-RGBT-P02/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -667,7 +667,7 @@
       },
       "source_state": {
         "path": "PROJECT_STATE.yaml",
-        "commit": "0e9a8b4a621dd6003a82074fdca930b6a1329fae",
+        "commit": "3d18124cb922fefb3cd5369d13b552ffbaff3656",
         "evidence_status": "research_work_package_not_empirically_confirmed",
         "next_gate": "non_oracle_quality_estimator_exposure_timestamps_and_holdout"
       }
@@ -680,7 +680,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-rgbt",
-      "source_snapshot_sha": "6f0d2186080a05e7dd00a3d2197752b968368b5d",
+      "source_snapshot_sha": "3d18124cb922fefb3cd5369d13b552ffbaff3656",
       "study_plan_path": "manuscripts/MSC-RGBT-P03/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -722,7 +722,7 @@
       },
       "source_state": {
         "path": "PROJECT_STATE.yaml",
-        "commit": "0e9a8b4a621dd6003a82074fdca930b6a1329fae",
+        "commit": "3d18124cb922fefb3cd5369d13b552ffbaff3656",
         "evidence_status": "research_work_package_not_empirically_confirmed",
         "next_gate": "measured_ram_flash_latency_energy_on_named_device"
       }
@@ -735,7 +735,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-rgbt",
-      "source_snapshot_sha": "6f0d2186080a05e7dd00a3d2197752b968368b5d",
+      "source_snapshot_sha": "3d18124cb922fefb3cd5369d13b552ffbaff3656",
       "study_plan_path": "manuscripts/MSC-RGBT-P04/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -777,7 +777,7 @@
       },
       "source_state": {
         "path": "PROJECT_STATE.yaml",
-        "commit": "0e9a8b4a621dd6003a82074fdca930b6a1329fae",
+        "commit": "3d18124cb922fefb3cd5369d13b552ffbaff3656",
         "evidence_status": "research_work_package_not_empirically_confirmed",
         "next_gate": "G04_independent_fault_strata_and_risk_coverage"
       }
@@ -790,7 +790,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-rgbt",
-      "source_snapshot_sha": "6f0d2186080a05e7dd00a3d2197752b968368b5d",
+      "source_snapshot_sha": "3d18124cb922fefb3cd5369d13b552ffbaff3656",
       "study_plan_path": "manuscripts/MSC-RGBT-P05/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -832,7 +832,7 @@
       },
       "source_state": {
         "path": "PROJECT_STATE.yaml",
-        "commit": "0e9a8b4a621dd6003a82074fdca930b6a1329fae",
+        "commit": "3d18124cb922fefb3cd5369d13b552ffbaff3656",
         "evidence_status": "research_work_package_not_empirically_confirmed",
         "next_gate": "G05_two_verified_independent_domains"
       }
@@ -845,7 +845,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-rgbt",
-      "source_snapshot_sha": "6f0d2186080a05e7dd00a3d2197752b968368b5d",
+      "source_snapshot_sha": "3d18124cb922fefb3cd5369d13b552ffbaff3656",
       "study_plan_path": "manuscripts/MSC-RGBT-P06/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -887,7 +887,7 @@
       },
       "source_state": {
         "path": "PROJECT_STATE.yaml",
-        "commit": "0e9a8b4a621dd6003a82074fdca930b6a1329fae",
+        "commit": "3d18124cb922fefb3cd5369d13b552ffbaff3656",
         "evidence_status": "research_work_package_not_empirically_confirmed",
         "next_gate": "G06_verified_track_ids_and_temporal_pairing"
       }
@@ -900,7 +900,7 @@
       "status": "OPTIONAL_HOLD",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-rgbt",
-      "source_snapshot_sha": "6f0d2186080a05e7dd00a3d2197752b968368b5d",
+      "source_snapshot_sha": "3d18124cb922fefb3cd5369d13b552ffbaff3656",
       "study_plan_path": "manuscripts/MSC-RGBT-P07/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -942,7 +942,7 @@
       },
       "source_state": {
         "path": "PROJECT_STATE.yaml",
-        "commit": "0e9a8b4a621dd6003a82074fdca930b6a1329fae",
+        "commit": "3d18124cb922fefb3cd5369d13b552ffbaff3656",
         "evidence_status": "optional_hold_no_hardware_energy_evidence",
         "next_gate": "G07_physical_P03_baseline_adaptive_power_and_novelty"
       }
@@ -955,7 +955,7 @@
       "status": "OPTIONAL_HOLD",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-rgbt",
-      "source_snapshot_sha": "6f0d2186080a05e7dd00a3d2197752b968368b5d",
+      "source_snapshot_sha": "3d18124cb922fefb3cd5369d13b552ffbaff3656",
       "study_plan_path": "manuscripts/MSC-RGBT-P08/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -997,7 +997,7 @@
       },
       "source_state": {
         "path": "PROJECT_STATE.yaml",
-        "commit": "0e9a8b4a621dd6003a82074fdca930b6a1329fae",
+        "commit": "3d18124cb922fefb3cd5369d13b552ffbaff3656",
         "evidence_status": "optional_hold_no_calibration_uncertainty_evidence",
         "next_gate": "G08_independent_calibration_uncertainty_coverage_and_novelty"
       }
@@ -1010,7 +1010,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-rvi",
-      "source_snapshot_sha": "39ba537b0e82639ef1a8496f40551a9e32d9a97d",
+      "source_snapshot_sha": "6acc485facd6c5db0db35ec03f3cc086125079ce",
       "study_plan_path": "manuscripts/MSC-RVI-P01/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -1052,7 +1052,7 @@
       },
       "source_state": {
         "path": "manuscripts/MSC-RVI-P01/README.md",
-        "commit": "d4438fa645c50f640ded31a80094d30ea54ed292",
+        "commit": "6acc485facd6c5db0db35ec03f3cc086125079ce",
         "stage": "planned",
         "target_venue": "ICAISC 2027",
         "evidence_status": "simulation_only",
@@ -1067,7 +1067,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-rvi",
-      "source_snapshot_sha": "39ba537b0e82639ef1a8496f40551a9e32d9a97d",
+      "source_snapshot_sha": "6acc485facd6c5db0db35ec03f3cc086125079ce",
       "study_plan_path": "manuscripts/MSC-RVI-P02/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -1116,7 +1116,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-rvi",
-      "source_snapshot_sha": "39ba537b0e82639ef1a8496f40551a9e32d9a97d",
+      "source_snapshot_sha": "6acc485facd6c5db0db35ec03f3cc086125079ce",
       "study_plan_path": "manuscripts/MSC-RVI-P03/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -1165,7 +1165,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-rvi",
-      "source_snapshot_sha": "39ba537b0e82639ef1a8496f40551a9e32d9a97d",
+      "source_snapshot_sha": "6acc485facd6c5db0db35ec03f3cc086125079ce",
       "study_plan_path": "manuscripts/MSC-RVI-P04/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -1214,7 +1214,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-rvi",
-      "source_snapshot_sha": "39ba537b0e82639ef1a8496f40551a9e32d9a97d",
+      "source_snapshot_sha": "6acc485facd6c5db0db35ec03f3cc086125079ce",
       "study_plan_path": "manuscripts/MSC-RVI-P05/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -1263,7 +1263,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-rvi",
-      "source_snapshot_sha": "39ba537b0e82639ef1a8496f40551a9e32d9a97d",
+      "source_snapshot_sha": "6acc485facd6c5db0db35ec03f3cc086125079ce",
       "study_plan_path": "manuscripts/MSC-RVI-P06/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -1312,7 +1312,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-rvi",
-      "source_snapshot_sha": "39ba537b0e82639ef1a8496f40551a9e32d9a97d",
+      "source_snapshot_sha": "6acc485facd6c5db0db35ec03f3cc086125079ce",
       "study_plan_path": "manuscripts/MSC-RVI-P07/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -1361,7 +1361,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-rvi",
-      "source_snapshot_sha": "39ba537b0e82639ef1a8496f40551a9e32d9a97d",
+      "source_snapshot_sha": "6acc485facd6c5db0db35ec03f3cc086125079ce",
       "study_plan_path": "manuscripts/MSC-RVI-P08/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -1420,7 +1420,7 @@
       "status": "DRAFT",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-s4d-tam",
-      "source_snapshot_sha": "827e87d4ed205adfee6cc48ac712b39b806cc1a9",
+      "source_snapshot_sha": "ff3b577d574d3f9df22e33fbae9c1f09fdce4f78",
       "study_plan_path": "manuscripts/MSC-S4D-P01/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -1462,7 +1462,7 @@
       },
       "source_state": {
         "path": "PROJECT_STATE.yaml",
-        "commit": "d8ef40890cc6f92647fbe0889622afc5fcede928",
+        "commit": "ff3b577d574d3f9df22e33fbae9c1f09fdce4f78",
         "stage": "writing_pre_results",
         "target_venue": "Journal of Field Robotics",
         "next_gate": "frozen_offline_confirmatory_benchmark"
@@ -1476,7 +1476,7 @@
       "status": "IDEA_HOLD",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-s4d-tam",
-      "source_snapshot_sha": "827e87d4ed205adfee6cc48ac712b39b806cc1a9",
+      "source_snapshot_sha": "ff3b577d574d3f9df22e33fbae9c1f09fdce4f78",
       "study_plan_path": "manuscripts/MSC-S4D-P02/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -1525,7 +1525,7 @@
       "status": "IDEA_HOLD",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-s4d-tam",
-      "source_snapshot_sha": "827e87d4ed205adfee6cc48ac712b39b806cc1a9",
+      "source_snapshot_sha": "ff3b577d574d3f9df22e33fbae9c1f09fdce4f78",
       "study_plan_path": "manuscripts/MSC-S4D-P03/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
