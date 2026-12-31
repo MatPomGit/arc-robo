@@ -68,7 +68,10 @@ def audit(root: Path = ROOT, strict: bool = False):
         errors.append("LEGACY VERSION mismatch")
     exceptions = legacy["missing"]
     schema = read_json(root / "program.json").get("schema_version")
-    packages = sorted(set(root.glob("manuscripts/MSC-*")) | set(root.glob("papers/*/MSC-*")))
+    packages = sorted(
+        p for p in (set(root.glob("manuscripts/MSC-*")) | set(root.glob("papers/*/MSC-*")))
+        if p.name.startswith("MSC-")
+    )
     for folder in packages:
         if not folder.is_dir() or folder.is_symlink():
             errors.append(f"INVALID PACKAGE: {folder.relative_to(root)}")
