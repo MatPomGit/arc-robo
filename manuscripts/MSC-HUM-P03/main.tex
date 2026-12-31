@@ -6,7 +6,7 @@
 \usepackage[round,authoryear]{natbib}
 \usepackage[hidelinks]{hyperref}
 \title{To Read or Not to Read: Optimization of Instruction Consultation in Assembly Processes}
-\author{Mateusz Pomianek}
+\author{Mateusz Pomianek \\ ORCID: 0000-0001-7769-8919}
 \date{Prospective manuscript, version 0.3.0, 23 December 2026}
 % scientific_owner: Mateusz Pomianek (MatPomGit)
 \begin{document}
@@ -14,6 +14,8 @@
 \begin{abstract}
 Consulting assembly instructions consumes time but may avert costly errors. The value of a given consultation depends on both the probability of error at the current operation and the downstream work that such an error would invalidate. This manuscript defines a finite, directed-acyclic assembly model in which multiple defects can invalidate the same operation. It derives the marginal value of consultation from the union of affected operations and proposes a direct comparison between local-risk and dependency-aware decisions, using exhaustive enumeration as a small-instance reference. The planned experiments vary task structure, instruction time, effectiveness, delayed detection, and misspecification of estimated risks. The primary endpoint is total episode time, including consultation, rework, and a prespecified penalty for incomplete episodes. No experimental measurements or simulation results are reported. The model covers optional guidance for non-hazardous assembly tasks, not the omission of mandatory instructions or safety checks.
 \end{abstract}
+\noindent\textbf{Keywords:} assembly instructions, information value, decision optimization, human error, simulation
+
 
 \section{Introduction}
 Reading an instruction is useful only insofar as it contributes to successful task performance. In conventional household or light industrial assembly, an instruction may clarify a part's orientation, reveal a prerequisite for a subsequent operation, or reduce ambiguity between similar components. Making the instruction available, however, does not imply that consulting it at every operation is efficient. When the task is familiar, information retrieval and the transition between the instruction and the workpiece consume time without necessarily preventing an error. When verification is delayed, an initially inexpensive mistake can instead invalidate several otherwise correct operations.
@@ -148,6 +150,12 @@ The model assumes a known, fixed assembly order, correct instructions, and a com
 
 \section{Conclusion}
 The analytical model separates the intrinsic cost of an assembly error from the downstream work that it invalidates, recovering the local expected-cost decision as a limiting case. Shared dependencies demand more careful accounting because preventing one error may not avoid a repair when another source error occurs. The proposed benchmark tests whether that distinction alters consultation choices and total cost under transparent assumptions against meaningful competing policies. This is a prospective study; no empirical or simulated performance claims are made.
+
+\section{Discussion}
+Separating the intrinsic cost of an assembly error from downstream rework highlights when consulting instructions yields net operational value. Beyond the fixed-order baseline, real workstations may also involve adaptive interruptions and partial operator familiarity.
+
+\section{Ethics statement}
+This simulation study uses only synthetic data and involves no human participants or personal data; institutional ethics approval is therefore not required.
 
 \bibliographystyle{plainnat}
 \bibliography{references}

@@ -4,7 +4,7 @@
 \usepackage[margin=27mm]{geometry}
 \usepackage{amsmath,amssymb}
 \title{The Lazy Robot Paradox: Strategic Inactivity in Automated Assembly Systems}
-\author{Mateusz Pomianek}
+\author{Mateusz Pomianek \\ ORCID: 0000-0001-7769-8919}
 \date{Version 0.3.0, 23 December 2026}
 % scientific_owner: Mateusz Pomianek (MatPomGit)
 \begin{document}
@@ -12,6 +12,8 @@
 \begin{abstract}
 A temporarily idle assembly cell can avoid reconfiguration costs, yet delaying an available order increases its flow time and may violate delivery constraints. Intentional waiting is not a new scheduling principle. This conceptual manuscript develops an analytical illustration separating the value of an avoided directional setup from the cost of delaying an order across two arrival scenarios. It identifies a probability threshold for favorable expected cost within this restricted setting and shows why cost superiority alone is insufficient when delay limits bind. A prospective paired finite-workload experiment is specified to compare immediate dispatch, fixed batching, and state-dependent waiting against stronger release-time and setup-aware comparators. No simulation, industrial measurement, or hypothesis test has been conducted; the distinct contribution remains to be demonstrated before execution.
 \end{abstract}
+\noindent\textbf{Keywords:} automated assembly, strategic inactivity, latency constraints, robotic cell, simulation
+
 \section{Introduction and related work}
 A flexible civilian assembly cell may produce several variants of a component at a single station. Changing tooling, fixture, or material-handling configurations occupies capacity that would otherwise support productive work. Conversely, favoring a run of compatible orders can leave a readily available but different order waiting. This creates a joint sequencing and timing problem: reducing changeovers does not necessarily reduce total economic cost, particularly when delays trigger consequences such as downstream shortages.
 
@@ -85,6 +87,21 @@ The independent statistical unit is the input trace rather than the individual o
 For settings deemed feasible under the latency criterion, the analysis will report a cost--delay Pareto diagram alongside differences in setup, flow, and idle components. A candidate falsification criterion is that the waiting-enabled policy fails to outperform its matched work-conserving counterpart under the constraints after equal tuning. If any cost gain stems solely from a poorly tuned baseline or depends on one particular cost weight, the proposed interpretation fails. Vanishing advantage under the zero-transition control with equal durations supports mechanism specificity rather than empirical validity. If gains persist when setup is eliminated, they must be attributed separately to priority or other modeled mechanisms.
 
 No empirical observations, completed simulation metrics, or physical-cell behavior are claimed. Exact analytical examples serve strictly to clarify the proposed causal comparison. Because the scheduling literature already establishes purposeful idling, batching, and setup-aware priority, the specific conditioned cost--delay comparison requires further review against sequence-dependent online methods. This study therefore remains on hold pending the owner's decision at T01; completing a well-formed concept does not constitute acceptance of the hypothesis.
+
+\section{Discussion}
+Treating strategic inactivity as a constrained optimization choice under latency thresholds reframes idle cycles as potential energy-, wear-, or collision-avoidance buffers rather than pure inefficiency. Any operational claim requires testing under realistic cell timing and safety constraints.
+
+\section{Limitations}
+No empirical observations, completed simulation metrics, or physical-cell measurements are available yet. Simplified latency and cost assumptions may not generalize to heterogeneous multi-robot cells.
+
+\section{Conclusions}
+This prospective formulation defines the feasibility criteria and cost trade-offs needed to analyze strategic inactivity in automated assembly cells. Confirmatory evaluation awaits frozen simulation execution and, subsequently, controlled physical-cell validation.
+
+\section{Data and code availability}
+No human-subjects data or completed physical-cell logs were collected. Future simulation scripts and parameter files will be frozen and versioned prior to evaluation.
+
+\section{Ethics statement}
+This simulation study uses only synthetic data and involves no human participants or personal data; institutional ethics approval is therefore not required.
 
 \bibliographystyle{plain}
 \bibliography{references}

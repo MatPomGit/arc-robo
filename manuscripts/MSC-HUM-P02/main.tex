@@ -3,7 +3,7 @@
 \usepackage{lmodern}
 \usepackage[margin=27mm]{geometry}
 \title{The Missing Sock Problem: Optimization of Pair Matching under Incomplete Information}
-\author{Mateusz Pomianek}
+\author{Mateusz Pomianek \\ ORCID: 0000-0001-7769-8919}
 \date{Version 0.2.0, 7 December 2026}
 % scientific_owner: Mateusz Pomianek (MatPomGit)
 \begin{document}
@@ -11,6 +11,8 @@
 \begin{abstract}
 Pairing visually similar items when partners may be missing provides an illustrative model of incomplete assembly kitting. This proposed benchmark compares three strategies on the same admissible undirected graph: greedy matching, maximum-cardinality matching with a common observable scoring rule, and minimum-observable-cost matching with optional rejection. Every strategy accounts for structurally unmatched items, including odd-sized batches and graphs lacking a perfect matching. True pair identities remain hidden from all algorithms. The primary endpoint is the expected total cost of matching errors and unmatched items per batch.
 \end{abstract}
+\noindent\textbf{Keywords:} pair matching, graph matching, incomplete information, optimization, synthetic benchmark
+
 \section{Research question and hypothesis}
 We hypothesize that global matching with an explicit unmatched-item option reduces ground-truth error cost relative to greedy and maximum-cardinality matching when descriptors are ambiguous and partners are missing.
 \section{Proposed method}
@@ -23,4 +25,19 @@ For each generated batch, the benchmark stores admissible edges, observable desc
 
 \section{Scope}
 The planned evaluation consists of computational experiments in Python, using socks as an illustrative proxy for generic parts kitting. A bipartite formulation applies only where a genuine partition is justified. Observable scores and ground-truth error costs play distinct roles, and tuning and evaluation use separate batches.
+\section{Discussion}
+Formulating pair matching under incomplete information as a constrained graph-matching problem cleanly separates structural feasibility from noisy observable evidence. Synthetic diagnostics can isolate failure modes before generalizing to real industrial sorting or assembly contexts.
+
+\section{Limitations}
+All proposed evaluations rely on synthetic batch generators and idealized edge weights. Real-world occlusions, deformable-object descriptors, and nonstationary arrival rates are not captured in the current formulation.
+
+\section{Conclusions}
+The proposed benchmark establishes a reproducible computational framework for evaluating pair-matching optimization under incomplete information. No empirical performance claims are made until the frozen Python experiments are executed.
+
+\section{Data and code availability}
+No human-subjects data were collected. Generator scripts, diagnostic cases, and random seeds will be frozen and versioned prior to executing confirmatory benchmark runs.
+
+\section{Ethics statement}
+This simulation study uses only synthetic data and involves no human participants or personal data; institutional ethics approval is therefore not required.
+
 \end{document}

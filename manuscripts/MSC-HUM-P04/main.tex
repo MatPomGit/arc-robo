@@ -5,7 +5,7 @@
 \usepackage[hidelinks]{hyperref}
 \usepackage[margin=27mm]{geometry}
 \title{The Engineering of Disorder: Can a Messy Assembly Workstation Be More Efficient?}
-\author{Mateusz Pomianek}
+\author{Mateusz Pomianek \\ ORCID: 0000-0001-7769-8919}
 \date{Version 0.3.0, 23 December 2026}
 % scientific_owner: Mateusz Pomianek (MatPomGit)
 \begin{document}
@@ -13,6 +13,8 @@
 \begin{abstract}
 Organizing an assembly workstation consumes time while potentially accelerating retrieval and reducing component confusion. Prior research has already addressed dynamic storage assignment and the separation of similar-looking parts; neither selective organization nor adjacency alone constitutes a new method. We propose a conditional extension that incorporates uncertain error-correction costs into a finite-workload estimate of relocation value. An analytical decision boundary relates retrieval savings to expected correction savings and relocation overhead, defining a region in which the choice cannot be justified from available knowledge. The prospective comparison will use matched retrieval sequences and include a strong cost-aware selective placement comparator. No simulated or observed workload outcomes are reported, and the proposed extension requires methodological and literature review before authorization.
 \end{abstract}
+\noindent\textbf{Keywords:} assembly workstation, storage assignment, disorder, retrieval cost, simulation
+
 
 \section{Introduction}
 
@@ -131,6 +133,15 @@ The original claim that selective placement may be worthwhile overlaps clearly w
 
 \section{Conclusion}
 The value of relocating components depends jointly on anticipated retrieval, error correction, and movement costs rather than visual order alone. The derived decision interval identifies when an advantage remains unidentified because error costs cannot be calibrated. A prospective matched comparison against a strong quality-aware baseline can quantify both the usefulness and the cost of retaining layouts under uncertainty. Approval and verification of this contribution precede any benchmark.
+
+\section{Discussion}
+Evaluating component relocation jointly across anticipated retrieval, error correction, and transition costs clarifies why strict ordering is not universally optimal. Empirical workstation studies are needed to verify whether predicted trade-offs persist under real ergonomic constraints.
+
+\section{Data and code availability}
+No human-subjects data were collected. Simulation scripts, parameter grids, and random seeds will be frozen and versioned prior to confirmatory runs.
+
+\section{Ethics statement}
+This simulation study uses only synthetic data and involves no human participants or personal data; institutional ethics approval is therefore not required.
 
 \begin{thebibliography}{9}
 \bibitem{kofler2010} M. Kofler, A. Beham, S. Wagner, M. Affenzeller and C. Reitinger, Reassigning storage locations in a warehouse to optimize the order picking process, Proceedings of EMSS, 2010. \url{https://www.msc-les.org/proceedings/emss/2010/EMSS2010_77.pdf}.

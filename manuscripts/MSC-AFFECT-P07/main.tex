@@ -7,7 +7,7 @@
 \usepackage{microtype}
 \usepackage[hidelinks]{hyperref}
 \title{Intent-Aware Hand and Gaze Interaction With an Independent Deterministic Robot Safety Governor}
-\author{Mateusz Pomianek}
+\author{Mateusz Pomianek \\ ORCID: 0000-0001-7769-8919}
 \date{Version 0.3.0 -- 21 November 2026}
 \begin{document}
 \maketitle
@@ -15,6 +15,8 @@
 \begin{abstract}
 Hand gestures and screen-based gaze can make teleoperation more intuitive, yet uncertain intent estimates must never bypass an independent motion-safety governor. We propose a ROS~2 and Gazebo evaluation that compares multimodal and unimodal request interfaces under identical governor constraints while injecting conflicting commands, packet loss, and missing observations. Only configurations with zero independently detected safety-invariant violations across the prespecified simulation envelope qualify for the primary comparison of episode-level task-completion probabilities. Command-to-abort latency at the 99th percentile serves as a secondary outcome. This manuscript reports a prospective protocol only; no experimental estimates have been collected.
 \end{abstract}
+\noindent\textbf{Keywords:} hand gesture, eye tracking, intent awareness, deterministic safety governor, ISO 10218-1, simulation
+
 
 \section{Introduction}
 Multimodal hand and screen-based gaze inputs may streamline teleoperation commands, provided that ambiguous intent cannot reach the actuators without passing an independent motion-safety governor. This prospective study is designed as a falsifiable comparison that tests alternative explanations, documents measurement limits, and distinguishes its hypotheses from related ARC Robo work. Before any confirmatory run, both the observation sources and the interpretive assumptions must be fixed in advance.
@@ -88,6 +90,9 @@ This protocol defines a falsifiable comparison, matched controls, and a safety-g
 
 \section{Data and code availability}
 The canonical manuscript and prospective protocol are maintained in \texttt{MatPomGit/arc-robo}. The archived \texttt{MatPomGit/arc-affective} project is retained as historical provenance; no empirical data or physical safety validation is claimed.
+\section{Limitations}
+The proposed framework has not yet been evaluated on physical hardware or human participants. Real-world sensor latency, tracking dropouts, and operator behavior under safety-governor overrides require dedicated hardware-in-the-loop and empirical validation.
+
 \begin{thebibliography}{9}
 \bibitem{source1} Uncertainty-aware hand gesture recognition for safety-critical and emergency human-robot interaction. Sensors and Actuators A: Physical (2025). DOI: 10.1016/j.sna.2024.116178 \url{https://doi.org/10.1016/j.sna.2024.116178}.
 \bibitem{source2} ISO 10218-1:2025. Robotics -- Safety requirements -- Part 1: Industrial robots. ISO. \url{https://www.iso.org/standard/73933.html}.

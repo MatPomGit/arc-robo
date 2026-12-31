@@ -9,7 +9,7 @@
 \setlength{\emergencystretch}{3em}
 \usepackage[hidelinks]{hyperref}
 \title{Robot asystujący osobom z otępieniem w czynnościach życia codziennego}
-\author{Mateusz Pomianek}
+\author{Mateusz Pomianek \\ ORCID: 0000-0001-7769-8919}
 \date{Wersja 0.3.0, 2026-12-23}
 % scientific_owner: Mateusz Pomianek (MatPomGit)
 \begin{document}
@@ -17,6 +17,12 @@
 \begin{abstract}
 Wspomaganie czynności dnia codziennego wymaga ograniczenia niepotrzebnych podpowiedzi bez redukcji dostępnej pomocy. W pracy sformalizowano decyzję o podpowiedzi jako dwuetapowe rozpoznanie potrzeby oraz jej potwierdzenie. Przy identycznej czułości końcowej dodatkowy kanał potwierdzający poprawia swoistość względem losowo ograniczanej polityki kontekstowej wtedy, gdy prawdopodobieństwo pozytywnego potwierdzenia po detekcji jest większe w przypadku rzeczywistej potrzeby niż przy fałszywym alarmie. W modelu rozdzielono brak odpowiedzi, odmowę, koszt pytania oraz eskalację do człowieka. Zaproponowano procedurę porównania trzech polityk przypominania na wspólnych scenariuszach oraz analizę z rozłącznymi zbiorami strojenia i testowania. Wyprowadzenie opisuje warunki działania reguły decyzyjnej, a nie skuteczność kliniczną. Badanie symulacyjne pozostaje na etapie projektu.
 \end{abstract}
+\noindent\textbf{Słowa kluczowe:} robot asystujący, otępienie, czynności życia codziennego, model decyzyjny, bezpieczeństwo
+
+\section{Wprowadzenie}
+Wspieranie osób z otępieniem w codziennych czynnościach za pomocą robotów asystujących wymaga równoważenia skuteczności pomocy z autonomią użytkownika i kosztem błędu. Niniejszy szkic formalizuje prospektywny model decyzyjny dla pojedynczej okazji wsparcia bez fabrykowania danych klinicznych.
+
+
 \section{Cel pomocy i tło kliniczne}
 Czynności życia codziennego obejmują pozornie proste, wieloetapowe sekwencje, które angażują pamięć celu, inicjowanie kolejnych działań oraz rozpoznawanie zakończenia zadania. W otępieniu problemy mogą dotyczyć każdego z tych elementów. Wspomaganie nie musi oznaczać przejęcia czynności przez urządzenie. Właściwa interwencja może polegać na pojedynczym przypomnieniu, powtórzeniu informacji lub udostępnieniu kontaktu z człowiekiem. Pomoc udzielona za wcześnie lub po zakończeniu czynności może natomiast utrudnić samodzielne wykonanie kolejnego kroku. W ocenie polityki należy więc oddzielić jej techniczną trafność od sprawności klinicznej człowieka i od akceptacji urządzenia.
 
@@ -105,6 +111,15 @@ Przy hipotetycznych $\sigma_{\delta}=0{,}10$, 0,20 i 0,30 oraz $h=0{,}03$ daje t
 Model analityczny celowo ogranicza się do pojedynczej okazji i nie uwzględnia wpływu wcześniejszych przypomnień na kolejne stany użytkownika. Statyczny replay nie zweryfikuje zaufania, długofalowego uczenia się, faktycznej samodzielności ani działania w domu. Czułość detekcji, jakość potwierdzania oraz konsekwencje braku odpowiedzi nie są skalibrowane danymi pacjentów. Jawna odmowa może odzwierciedlać preferencję, a nie błąd detekcji. Nie wolno traktować jej automatycznie jako objawu ani wymuszać ponawiania odpowiedzi. Wyniki benchmarku, gdy powstaną, mogą służyć wyłącznie do identyfikacji sprzecznych założeń i ograniczeń decyzji.
 
 Wartość pracy zależy od porównania przy zachowanym zakresie potrzeb oraz uwzględnieniu kosztu dodatkowego pytania. Dowód matematyczny daje warunek, w którym potwierdzanie dostarcza użytecznej informacji, i wskazuje kontrprzypadek bez przewagi. Następny krok stanowi odbiór wykonalności i zamrożenie rubryk przed wykonaniem porównania. Kod symulatora, wyniki i dane uczestników nie zostały wytworzone. Status pozostaje IDEA\_HOLD.
+\section{Dyskusja}
+Ograniczenie analizy do pojedynczej okazji pozwala wyraźnie wyodrębnić wpływ kosztów interwencji i błędu, jednak nie uwzględnia adaptacji długoterminowej ani zmęczenia opiekuna. Przed włączeniem do oceny empirycznej model należy zweryfikować względem sekwencyjnych scenariuszy wsparcia.
+
+\section{Wnioski}
+Proponowane ujęcie dostarcza czytelnego punktu wyjścia do porównywania strategii pomocy robota asystującego przy stałym zakresie potrzeb użytkownika. Dalszy krok wymaga rozszerzenia o zależności wielokrokowe, walidacji klinicznej i uzyskania wymaganych zgód etycznych.
+
+\section{Dostępność danych i kodu}
+Nie zebrano danych od uczestników ludzkich. Założenia modelu i przyszłe skrypty symulacyjne będą wersjonowane przed wykonaniem analiz potwierdzających.
+
 \bibliographystyle{plain}
 \bibliography{references}
 \end{document}
