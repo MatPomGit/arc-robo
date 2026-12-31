@@ -13,7 +13,7 @@
       "visibility": "private",
       "public_listing": false,
       "default_branch": "main",
-      "snapshot_sha": "5971aadc5f655cb609bc19947d433431051c6b8b",
+      "snapshot_sha": "852810cb972b1d8e9c27777af53cc1f42ffd3329",
       "pages_url": null,
       "submodule_path": "manuscripts/msc-hri-safety"
     },
@@ -53,11 +53,11 @@
       "visibility": "public",
       "public_listing": false,
       "default_branch": "main",
-      "snapshot_sha": "660b025c43e48e824627cdce680c8da07a9b7890",
+      "snapshot_sha": "39ba537b0e82639ef1a8496f40551a9e32d9a97d",
       "pages_url": null,
       "submodule_path": "manuscripts/msc-rvi",
       "source_state": {
-        "commit": "660b025c43e48e824627cdce680c8da07a9b7890",
+        "commit": "39ba537b0e82639ef1a8496f40551a9e32d9a97d",
         "updated": "2026-11-02",
         "research_phase": "exploratory_p01_p02_factorial_simulation",
         "next_action": null,

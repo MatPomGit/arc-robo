@@ -12,6 +12,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 REGISTRY = ROOT / "config" / "public-projects.json"
+OWNERS = ROOT / "config" / "manuscript-owners.json"
 
 
 def _gitlink_sha(path: str) -> str:
@@ -31,12 +32,14 @@ def _gitlink_sha(path: str) -> str:
 
 def main() -> int:
     data = json.loads(REGISTRY.read_text(encoding="utf-8"))
+    by_repo: dict[str, str] = {}
     changed = 0
     for proj in data.get("projects", []):
         sub = proj.get("submodule_path")
         if not sub:
             continue
         sha = _gitlink_sha(sub)
+        by_repo[proj["repository"]] = sha
         if proj.get("snapshot_sha") != sha:
             proj["snapshot_sha"] = sha
             changed += 1
@@ -49,6 +52,17 @@ def main() -> int:
         print(f"Updated {changed} SHA field(s) in {REGISTRY.relative_to(ROOT)}")
     else:
         print("config/public-projects.json is already in sync with submodule gitlinks")
+    if OWNERS.is_file():
+        owners = json.loads(OWNERS.read_text(encoding="utf-8"))
+        o_changed = 0
+        for row in owners.get("papers", []):
+            repo = row.get("owner_repository")
+            if repo in by_repo and row.get("source_snapshot_sha") != by_repo[repo]:
+                row["source_snapshot_sha"] = by_repo[repo]
+                o_changed += 1
+        if o_changed:
+            OWNERS.write_text(json.dumps(owners, indent=2) + "\n", encoding="utf-8")
+            print(f"Updated {o_changed} SHA field(s) in {OWNERS.relative_to(ROOT)}")
     for script in ("update_programme_state.py", "build_manuscripts_index.py"):
         subprocess.run([sys.executable, str(ROOT / "scripts" / script)], check=True)
     return 0
