@@ -30,7 +30,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-hri-safety",
-      "source_snapshot_sha": "576780086ff48f4cca3e6948fc6b74553a204bcc",
+      "source_snapshot_sha": "4551d9e1c97678cc973bd2415cf1dc8979997f7a",
       "study_plan_path": "manuscripts/MSC-HRI-P01/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -79,7 +79,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-hri-safety",
-      "source_snapshot_sha": "576780086ff48f4cca3e6948fc6b74553a204bcc",
+      "source_snapshot_sha": "4551d9e1c97678cc973bd2415cf1dc8979997f7a",
       "study_plan_path": "manuscripts/MSC-HRI-P02/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -128,7 +128,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-hri-safety",
-      "source_snapshot_sha": "576780086ff48f4cca3e6948fc6b74553a204bcc",
+      "source_snapshot_sha": "4551d9e1c97678cc973bd2415cf1dc8979997f7a",
       "study_plan_path": "manuscripts/MSC-HRI-P03/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -177,7 +177,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-hri-safety",
-      "source_snapshot_sha": "576780086ff48f4cca3e6948fc6b74553a204bcc",
+      "source_snapshot_sha": "4551d9e1c97678cc973bd2415cf1dc8979997f7a",
       "study_plan_path": "manuscripts/MSC-HRI-P04/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -226,7 +226,7 @@
       "status": "CONDITIONAL",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-hri-safety",
-      "source_snapshot_sha": "576780086ff48f4cca3e6948fc6b74553a204bcc",
+      "source_snapshot_sha": "4551d9e1c97678cc973bd2415cf1dc8979997f7a",
       "study_plan_path": "manuscripts/MSC-HRI-P05/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -275,7 +275,7 @@
       "status": "CONDITIONAL",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-hri-safety",
-      "source_snapshot_sha": "576780086ff48f4cca3e6948fc6b74553a204bcc",
+      "source_snapshot_sha": "4551d9e1c97678cc973bd2415cf1dc8979997f7a",
       "study_plan_path": "manuscripts/MSC-HRI-P06/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -324,7 +324,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-hri-safety",
-      "source_snapshot_sha": "576780086ff48f4cca3e6948fc6b74553a204bcc",
+      "source_snapshot_sha": "4551d9e1c97678cc973bd2415cf1dc8979997f7a",
       "study_plan_path": "manuscripts/MSC-HRI-P07/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -373,7 +373,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-hri-safety",
-      "source_snapshot_sha": "576780086ff48f4cca3e6948fc6b74553a204bcc",
+      "source_snapshot_sha": "4551d9e1c97678cc973bd2415cf1dc8979997f7a",
       "study_plan_path": "manuscripts/MSC-HRI-P08/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -422,7 +422,7 @@
       "status": "IDEA_REVIEW",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-hri-safety",
-      "source_snapshot_sha": "576780086ff48f4cca3e6948fc6b74553a204bcc",
+      "source_snapshot_sha": "4551d9e1c97678cc973bd2415cf1dc8979997f7a",
       "study_plan_path": "manuscripts/MSC-HRI-P09/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -471,7 +471,7 @@
       "status": "IDEA_REVIEW",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-hri-safety",
-      "source_snapshot_sha": "576780086ff48f4cca3e6948fc6b74553a204bcc",
+      "source_snapshot_sha": "4551d9e1c97678cc973bd2415cf1dc8979997f7a",
       "study_plan_path": "manuscripts/MSC-HRI-P10/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -1010,7 +1010,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-rvi",
-      "source_snapshot_sha": "6acc485facd6c5db0db35ec03f3cc086125079ce",
+      "source_snapshot_sha": "e4b39028a5bbd3b4bbfce0e882ea9f05b7f95438",
       "study_plan_path": "manuscripts/MSC-RVI-P01/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -1051,8 +1051,8 @@
         ]
       },
       "source_state": {
-        "path": "manuscripts/MSC-RVI-P01/README.md",
-        "commit": "6acc485facd6c5db0db35ec03f3cc086125079ce",
+        "path": "manuscripts/MSC-RVI-P01/article.yaml",
+        "commit": "e4b39028a5bbd3b4bbfce0e882ea9f05b7f95438",
         "stage": "planned",
         "target_venue": "ICAISC 2027",
         "evidence_status": "simulation_only",
@@ -1067,7 +1067,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-rvi",
-      "source_snapshot_sha": "6acc485facd6c5db0db35ec03f3cc086125079ce",
+      "source_snapshot_sha": "e4b39028a5bbd3b4bbfce0e882ea9f05b7f95438",
       "study_plan_path": "manuscripts/MSC-RVI-P02/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -1116,7 +1116,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-rvi",
-      "source_snapshot_sha": "6acc485facd6c5db0db35ec03f3cc086125079ce",
+      "source_snapshot_sha": "e4b39028a5bbd3b4bbfce0e882ea9f05b7f95438",
       "study_plan_path": "manuscripts/MSC-RVI-P03/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -1165,7 +1165,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-rvi",
-      "source_snapshot_sha": "6acc485facd6c5db0db35ec03f3cc086125079ce",
+      "source_snapshot_sha": "e4b39028a5bbd3b4bbfce0e882ea9f05b7f95438",
       "study_plan_path": "manuscripts/MSC-RVI-P04/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -1214,7 +1214,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-rvi",
-      "source_snapshot_sha": "6acc485facd6c5db0db35ec03f3cc086125079ce",
+      "source_snapshot_sha": "e4b39028a5bbd3b4bbfce0e882ea9f05b7f95438",
       "study_plan_path": "manuscripts/MSC-RVI-P05/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -1263,7 +1263,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-rvi",
-      "source_snapshot_sha": "6acc485facd6c5db0db35ec03f3cc086125079ce",
+      "source_snapshot_sha": "e4b39028a5bbd3b4bbfce0e882ea9f05b7f95438",
       "study_plan_path": "manuscripts/MSC-RVI-P06/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -1312,7 +1312,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-rvi",
-      "source_snapshot_sha": "6acc485facd6c5db0db35ec03f3cc086125079ce",
+      "source_snapshot_sha": "e4b39028a5bbd3b4bbfce0e882ea9f05b7f95438",
       "study_plan_path": "manuscripts/MSC-RVI-P07/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
@@ -1361,7 +1361,7 @@
       "status": "PLANNED",
       "local_plan_path": null,
       "submodule_path": "manuscripts/msc-rvi",
-      "source_snapshot_sha": "6acc485facd6c5db0db35ec03f3cc086125079ce",
+      "source_snapshot_sha": "e4b39028a5bbd3b4bbfce0e882ea9f05b7f95438",
       "study_plan_path": "manuscripts/MSC-RVI-P08/arc-study-plan/main.tex",
       "transfer": {
         "origin_repository": "MatPomGit/arc-robo",
