@@ -4,7 +4,7 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
-from article_metadata import assemble, document, dumps, load_article, parse, paper_record, study_record
+from article_metadata import assemble, document, dumps, load_article, parse, paper_record, study_record, validate
 from migrate_article import apply, legacy_targets, prepare
 
 
@@ -29,6 +29,36 @@ class ArticleMetadataTests(unittest.TestCase):
             (folder / name).write_text(body)
         (folder / "protocol.md").write_text("Frozen protocol")
         return folder, paper, study, docs
+
+    def test_completion_percent(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            folder, _, _, _ = self.fixture(tmp)
+            data, _ = prepare(folder)
+            self.assertIsNone(data["metadata"]["completion_percent"])
+            projected = paper_record(data)
+            for value in (0, 25, 100, None):
+                data["metadata"]["completion_percent"] = value
+                validate(data, folder.name)
+                self.assertEqual(paper_record(parse(dumps(data))), projected)
+            for value in (True, False, -1, 101, "40", 12.5):
+                data["metadata"]["completion_percent"] = value
+                with self.subTest(value=value), self.assertRaisesRegex(ValueError, "completion_percent"):
+                    validate(data, folder.name)
+            del data["metadata"]["completion_percent"]
+            validate(data, folder.name)
+            self.assertEqual(paper_record(data), projected)
+
+    def test_completion_mixed_migration(self):
+        for value in (None, 40):
+            with self.subTest(value=value), tempfile.TemporaryDirectory() as tmp:
+                folder, _, _, _ = self.fixture(tmp)
+                data, paths = prepare(folder)
+                if value is None:
+                    del data["metadata"]["completion_percent"]
+                else:
+                    data["metadata"]["completion_percent"] = value
+                apply(folder, data, paths, False)
+                self.assertEqual(data, prepare(folder, compare_existing=True)[0])
 
     def test_roundtrip_and_removal(self):
         with tempfile.TemporaryDirectory() as tmp:

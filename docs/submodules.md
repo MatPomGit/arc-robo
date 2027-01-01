@@ -1,6 +1,6 @@
 # Submoduły, historia i aktualność
 
-ARC Robo integruje publiczne projekty `msc-rgbt`, `msc-rvi` i `msc-s4d-tam` oraz opcjonalny prywatny submoduł `manuscripts/msc-hri-safety`. Publiczne repozytorium przechowuje tylko adres i gitlink, a dostęp do kodu pozostaje kontrolowany przez GitHub. Nazwa repozytorium i SHA są publiczne; jego treść nie jest kopiowana.
+ARC Robo integruje publiczne projekty `msc-rgbt`, `msc-rvi` i `msc-s4d-tam` oraz stały prywatny submoduł `manuscripts/msc-hri-safety` (pobranie wymaga uprawnień). Publiczne repozytorium przechowuje tylko adres i gitlink, a dostęp do kodu pozostaje kontrolowany przez GitHub. Nazwa repozytorium i SHA są publiczne; jego treść nie jest kopiowana.
 
 Zwykły klon nie wymaga prywatnego dostępu:
 
@@ -23,6 +23,8 @@ Użyj wcześniej skonfigurowanego uwierzytelnienia GitHub z prawem odczytu HRI. 
 Rejestry `config/public-projects.json` i `config/legacy-dependencies.json` zawierają `submodule_path` i dokładny `snapshot_sha` zgodny z gitlinkiem. Aktualizacja migawki wymaga osobnego commitu obu wartości. Historyczne SHA źródeł poszczególnych manuskryptów pozostają w manifeście i nie są automatycznie nadpisywane. Nie używaj `submodule update --remote` w katalogu eksperymentu.
 
 `python scripts/bootstrap.py --mode audit-live` porównuje aktualny zdalny HEAD z migawką bez zmiany checkoutu. Brak uprawnień jest raportowany jako UNAVAILABLE, nie CURRENT.
+
+Po scaleniu zmian manuskryptów HRI lub RVI sprawdź ich zdalny `main` i przygotuj aktualizację przypiętego commitu w ARC-Robo, jeżeli jest nieaktualny. Zachowaj dokładną migawkę i przegląd PR; użyj procedury z [runbooka](runbook.md). Nie zmieniaj statusu badań na podstawie samego SHA.
 
 Prywatny submoduł nie jest publikowany w katalogu Pages. Danych, wygenerowanych plików ani kodu z niego nie należy kopiować do publicznego repozytorium.
 
