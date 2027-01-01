@@ -1,5 +1,6 @@
 schema_version: 1
 metadata:
+  completion_percent: 20
   schema_version: 3
   id: MSC-HUM-P02
   title: Problem zaginionej skarpetki

@@ -1,5 +1,6 @@
 schema_version: 1
 metadata:
+  completion_percent: 25
   id: MSC-AD-P02
   title: Robot asystujący osobom z otępieniem w czynnościach życia codziennego
   area: hri-safety

@@ -1,5 +1,6 @@
 schema_version: 1
 metadata:
+  completion_percent: 20
   schema_version: 3
   id: MSC-AFFECT-P07
   title: Intencje dłoni i gaze dla bezpiecznej teleoperacji robota
